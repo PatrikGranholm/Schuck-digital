@@ -192,3 +192,12 @@ body.marknames .name.low { outline: 1px dashed var(--muted); }
 .result-entry { background: var(--accent-soft); }
 .links { display: flex; gap: 10px; flex-wrap: wrap; font: 13px var(--sans); }
 .entries .links { margin-top: 2px; }
+
+/* IIIF viewer (Mirador), loaded on demand in the facsimile pane: body.mirador switches it in for OpenSeadragon */
+.mirador-host { display: none; flex: 1; position: relative; min-height: 0; }
+.mirador-host > div { position: absolute; inset: 0; }
+body.mirador .mirador-host { display: block; }
+body.mirador .osd { display: none; }
+body:not(.mirador) #mirclose { display: none; }
+a.shelfmark.iiif { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; cursor: pointer; color: inherit; }
+a.iiifbtn { font: 12px var(--sans); margin-left: 4px; color: var(--source); }
