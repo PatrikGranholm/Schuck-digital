@@ -41,7 +41,8 @@ async function loadVol(vol) {
   const V = { meta, doc, surfaces: {}, pages: [], quotes: [], sources: [], paras: [], notes: [], names: {}, nameN: 0 };
   for (const s of tei(doc, "surface")) {
     const g = s.getElementsByTagNameNS(TEI, "graphic")[0];
-    V.surfaces[s.getAttribute("xml:id")] = { url: g.getAttribute("url"), n: s.getAttribute("n") };
+    V.surfaces[s.getAttribute("xml:id")] = { url: g.getAttribute("url"), n: s.getAttribute("n"),
+      w: parseInt(g.getAttribute("width"), 10), h: parseInt(g.getAttribute("height"), 10) };   // size: for the IIIF canvas
   }
   V.root = h("div", "volume");
   const ctx = { V, page: null, chapter: "", p: 0 };
@@ -163,11 +164,14 @@ function render(node, parent, ctx) {
       renderKids(node, e, ctx);
       const org = node.getElementsByTagNameNS(TEI, "orgName")[0];
       const ms = [node, ...node.getElementsByTagNameNS(TEI, "idno")].filter((x) => x.getAttribute("corresp"))
-        .map((x) => ({ url: x.getAttribute("corresp"), facs: !!x.getAttribute("facs") }));
-      if (a("corresp")) {                    // a cited volume without shelfmark (De la Gardie collection): link after it
+        .map((x) => ({ url: x.getAttribute("corresp"), facs: x.getAttribute("facs") || "" }));
+      if (a("corresp")) {
+        // a cited volume without shelfmark: the academy's minutes or royal letters (digitised: open in the
+        // viewer, with the record after it), a De la Gardie volume (not digitised: the record)
+        if (a("facs")) e.appendChild(viewerLink(h("a", "iiifbtn", "visa"), a("facs"), a("corresp")));
         const l = h("a", "shelfmark ms srclink");
         l.href = a("corresp"); l.target = "_blank"; l.rel = "noopener";
-        l.title = extTitle(a("corresp"), !!a("facs"));
+        l.title = a("facs") ? recordTitle(a("corresp")) : extTitle(a("corresp"), false);
         l.onclick = (ev) => ev.stopPropagation();
         e.appendChild(l);
       }
@@ -178,10 +182,23 @@ function render(node, parent, ctx) {
     case "idno": {
       // a shelfmark linked to manuscripta.se (scripts/manuscripta.py) or a Riksarkivet volume (scripts/riksarkivet.py):
       // @corresp = the catalogue record, @facs = IIIF manifest where digitised
+      // Digitised (@facs): the shelfmark opens the manuscript in the viewer beside Schück's page, and a ↗ after
+      // it opens the record
+      if (a("corresp") && a("facs")) {
+        e = h("span", "shelfwrap");
+        const sm = viewerLink(h("a", "shelfmark iiif"), a("facs"), a("corresp"));
+        renderKids(node, sm, ctx);
+        const rec = h("a", "shelfmark ms srclink");
+        rec.href = a("corresp"); rec.target = "_blank"; rec.rel = "noopener";
+        rec.title = recordTitle(a("corresp"));
+        rec.onclick = (ev) => ev.stopPropagation();
+        e.append(sm, rec);
+        break;
+      }
       if (a("corresp")) {
         e = h("a", "shelfmark ms");
         e.href = a("corresp"); e.target = "_blank"; e.rel = "noopener";
-        e.title = extTitle(a("corresp"), !!a("facs"));
+        e.title = extTitle(a("corresp"), false);
         e.onclick = (ev) => ev.stopPropagation();
       } else e = h("span", "shelfmark");
       renderKids(node, e, ctx);
@@ -241,6 +258,7 @@ function render(node, parent, ctx) {
 // ---------------------------------------------------------------- reading view
 async function openVol(vol) {
   if (S.cur && S.cur.meta.vol === vol) return S.cur;
+  closeMirador();                                   // its Schück window belongs to the volume being left
   $("text").innerHTML = '<p class="loading">Laddar…</p>';
   const V = await loadVol(vol);
   S.cur = V;
@@ -392,6 +410,7 @@ function showPage(i) {
     textlayer: "Texten på denna sida kommer från PDF-filens textlager (okorrigerad).",
     edit: "Texten på denna sida är rättad mot faksimilet och handkodad: poster, nummer och senare tillägg (mindre stil) är uppmärkta." }[p.resp] || "";
   if (!surf || document.body.classList.contains("nofacs")) return;
+  if (S.mir) { miradorFollow(p); return; }      // the IIIF viewer is open: its Schück window follows instead
   if (!S.osd && window.OpenSeadragon) {
     S.osd = OpenSeadragon({
       element: $("osd"), prefixUrl: "https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/",
@@ -403,6 +422,137 @@ function showPage(i) {
     S.osdUrl = surf.url;
     S.osd.open({ type: "image", url: surf.url });
   }
+}
+
+// ---------------------------------------------------------------- IIIF viewer (Mirador), loaded on demand
+// A digitised source (@facs: a IIIF manifest on manuscripta.se or Riksarkivet) opens in Mirador in the facsimile
+// pane, beside a window with Schück's own pages, which keeps following the text. OpenSeadragon stays the default
+// viewer; "Enkel vy", or closing every manuscript window, goes back to it. Pattern from the NordicLaw database
+// (js/render/mirador.js, js/render/iiif-pane.js). Below 760 px (no facsimile pane) the record opens instead.
+const MIRADOR_SRC = "https://cdn.jsdelivr.net/npm/mirador@4.3.0/dist/mirador.min.js";   // ~2 MB, loaded once
+let miradorLoad = null, miradorQueue = Promise.resolve();
+function getMirador() {
+  if (window.Mirador) return Promise.resolve(window.Mirador);
+  if (!miradorLoad) {
+    miradorLoad = new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = MIRADOR_SRC;
+      s.async = true;
+      s.onload = () => (window.Mirador ? ok(window.Mirador) : fail(new Error("Mirador did not load")));
+      s.onerror = () => { s.remove(); fail(new Error("Mirador did not load")); };
+      document.head.appendChild(s);
+    }).catch((err) => { miradorLoad = null; throw err; });   // a later click tries again
+  }
+  return miradorLoad;
+}
+const canView = () => innerWidth >= 760;
+const recordTitle = (url) => (url.includes("riksarkivet") ? "Volymen i Riksarkivets arkivkatalog" : "Posten på manuscripta.se");
+// a link that opens a manifest in the viewer (the record when there is no facsimile pane)
+function viewerLink(el, manifest, record) {
+  el.href = record; el.target = "_blank"; el.rel = "noopener";
+  el.title = "Visa handskriften bredvid Schücks sida";
+  el.onclick = (ev) => {
+    ev.stopPropagation();
+    if (!canView()) return;
+    ev.preventDefault();
+    openManuscript(manifest, record);
+  };
+  return el;
+}
+
+// Schück's volume as a IIIF Presentation 3 manifest, built from the TEI's surfaces (plain images, no image service)
+const schuckId = (V) => new URL(`iiif/${V.meta.vol}/manifest`, document.baseURI).href;
+const schuckCanvas = (V, facs) => `${schuckId(V)}/canvas/${facs}`;
+function schuckManifest(V) {
+  const items = [], seen = new Set();
+  for (const p of V.pages) {
+    const s = V.surfaces[p.facs];
+    if (!s || seen.has(p.facs)) continue;
+    seen.add(p.facs);
+    const id = schuckCanvas(V, p.facs);
+    const label = p.n ? `s. ${p.n}` : `bild ${p.facs.split("-").pop().replace(/^0+/, "")}`;
+    items.push({ id, type: "Canvas", label: { sv: [label] }, width: s.w, height: s.h,
+      items: [{ id: `${id}/page`, type: "AnnotationPage", items: [{ id: `${id}/image`, type: "Annotation", motivation: "painting",
+        target: id, body: { id: new URL(s.url, document.baseURI).href, type: "Image", format: "image/webp", width: s.w, height: s.h } }] }] });
+  }
+  return { "@context": "http://iiif.io/api/presentation/3/context.json", id: schuckId(V), type: "Manifest",
+    label: { sv: [`Schück, ${partLabel(V.meta)}`] }, items };
+}
+
+// Mirador's type scaled to 0.85 (NordicLaw, js/render/mirador.js), so its windows sit with the reader's 15px text
+const MIRADOR_TYPE = { body1: 1, body2: 0.875, button: 0.875, caption: 0.75, h1: 2.75, h2: 1.75, h3: 1.6, h4: 1.25, h5: 1, h6: 1,
+  subtitle1: 0.875, subtitle2: 0.75, overline: 0.75 };
+const miradorTheme = () => ({ typography: Object.fromEntries(Object.entries(MIRADOR_TYPE).map(([k, v]) => [k, { fontSize: `${(v * 0.85).toFixed(3)}rem` }])) });
+const isDark = () => (document.documentElement.dataset.theme
+  ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+const miradorWindow = (manifestId, canvasId) => ({ manifestId, ...(canvasId ? { canvasId } : {}), view: "single", thumbnailNavigationPosition: "off" });
+
+// calls run one after another, so two quick clicks never mount two viewers
+function openManuscript(manifest, record) {
+  miradorQueue = miradorQueue.then(() => openManuscriptNow(manifest)).catch((err) => {
+    console.error(err);
+    closeMirador();
+    window.open(record, "_blank", "noopener");     // the viewer failed: the record, as before
+  });
+  return miradorQueue;
+}
+async function openManuscriptNow(manifest) {
+  const M = await getMirador();
+  const V = S.cur;
+  document.body.classList.remove("nofacs");
+  let fresh = false;
+  if (!S.mir || S.mir.vol !== V.meta.vol) {
+    closeMirador();
+    document.body.classList.add("mirador");
+    const host = h("div");
+    host.id = "mirador-viewer";
+    $("mirador").appendChild(host);
+    const viewer = M.viewer({
+      id: "mirador-viewer", selectedTheme: isDark() ? "dark" : "light", theme: miradorTheme(),
+      // OpenSeadragon 5 tries WebGL first; on some GPUs it swapped red and blue on Schück's WebP pages after a
+      // page change (the user saw blue-toned images). The canvas drawer is what the reader's own viewer uses.
+      osdConfig: { drawer: "canvas" },
+      windows: [],
+      window: { allowClose: true, allowMaximize: true, allowFullscreen: true, sideBarOpen: false, defaultView: "single" },
+      workspace: { showZoomControls: true },
+      workspaceControlPanel: { enabled: false },
+    });
+    const sid = schuckId(V), page = V.pages[Math.max(0, S.page)];
+    viewer.store.dispatch(M.receiveManifest(sid, schuckManifest(V)));   // built here: Mirador never fetches it
+    viewer.store.dispatch(M.addWindow(miradorWindow(sid, page ? schuckCanvas(V, page.facs) : null)));
+    S.mir = { M, viewer, vol: V.meta.vol, sid };
+    fresh = true;
+  }
+  const { viewer, sid } = S.mir;
+  const wins = Object.values(viewer.store.getState().windows || {});
+  const open = wins.find((w) => w.manifestId === manifest);
+  if (open) viewer.store.dispatch(M.focusWindow(open.id, true));
+  else viewer.store.dispatch(M.addWindow(miradorWindow(manifest)));
+  if (fresh) {
+    // back to the simple view when the last manuscript window is closed (deferred: not inside a dispatch)
+    S.mir.unsub = viewer.store.subscribe(() => {
+      const ws = Object.values(viewer.store.getState().windows || {});
+      if (!ws.some((w) => w.manifestId !== sid)) setTimeout(() => { if (S.mir && S.mir.viewer === viewer) closeMirador(); }, 0);
+    });
+  }
+}
+function miradorFollow(p) {
+  const { M, viewer, sid } = S.mir;
+  if (S.mir.vol !== S.cur.meta.vol) return;
+  const win = Object.values(viewer.store.getState().windows || {}).find((w) => w.manifestId === sid);
+  const canvas = schuckCanvas(S.cur, p.facs);
+  if (win && win.canvasId !== canvas) viewer.store.dispatch(M.setCanvas(win.id, canvas));
+}
+function closeMirador() {
+  if (!S.mir) return;
+  const { viewer, unsub } = S.mir;
+  S.mir = null;
+  if (unsub) unsub();
+  try { viewer.unmount(); } catch { /* already gone */ }
+  $("mirador").innerHTML = "";
+  document.body.classList.remove("mirador");
+  S.osdUrl = null;
+  if (S.cur && S.page >= 0) showPage(S.page);
 }
 
 // ---------------------------------------------------------------- popovers (footnotes)
@@ -527,6 +677,18 @@ async function renderSources() {
         m.title = extTitle(x.url, x.facs);
         m.onclick = (ev) => ev.stopPropagation();
         item.lastChild.append(" ", m);
+        if (x.facs && canView()) {           // digitised: go to the citation and open the manuscript beside the page
+          const v = h("a", "mslink", "visa");
+          v.href = `#${V.meta.vol}/${s.id}`;
+          v.title = "Visa handskriften bredvid Schücks sida";
+          v.onclick = (ev) => {
+            ev.stopPropagation();
+            ev.preventDefault();
+            S.pendingIIIF = x;
+            if (location.hash === v.getAttribute("href")) route(); else location.hash = v.getAttribute("href");
+          };
+          item.lastChild.append(" ", v);
+        }
       }
       ol.appendChild(item);
     }
@@ -725,6 +887,11 @@ async function route() {
   await openVol(m[1]);
   if (m[2]) goTo(decodeURIComponent(m[2]));
   else setView("read");
+  if (S.pendingIIIF) {                             // "visa" in Källor: the manuscript beside the citation's page
+    const x = S.pendingIIIF;
+    S.pendingIIIF = null;
+    openManuscript(x.facs, x.url);
+  }
 }
 
 function initUI() {
@@ -782,7 +949,9 @@ function initUI() {
       ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.dataset.theme = dark ? "light" : "dark";
     store.set("theme", document.documentElement.dataset.theme);
+    if (S.mir) S.mir.viewer.store.dispatch(S.mir.M.updateConfig({ selectedTheme: dark ? "light" : "dark" }));
   };
+  $("mirclose").onclick = () => closeMirador();
   // resizable facsimile pane
   const div = $("divider"), view = $("view-read");
   const w = store.get("facsw");
