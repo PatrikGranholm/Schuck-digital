@@ -934,6 +934,28 @@
   }
  },
  {
+  "id": "plac-angeby",
+  "name": "Angeby",
+  "forms": {
+   "Angeby": 1
+  },
+  "n": 1,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1936": {
+    "forms": {
+     "Angeby": 1
+    },
+    "n": 1,
+    "units": [
+     "u02542"
+    ]
+   }
+  }
+ },
+ {
   "id": "plac-angereds-socken",
   "name": "Angereds socken",
   "forms": {
@@ -1590,19 +1612,20 @@
   "id": "plac-askanäs",
   "name": "Askanäs",
   "forms": {
-   "Askanäs": 2
+   "Askanäs": 3
   },
-  "n": 2,
+  "n": 3,
   "candidates": [],
   "wikidata": null,
   "status": "none",
   "vols": {
    "1933a": {
     "forms": {
-     "Askanäs": 2
+     "Askanäs": 3
     },
-    "n": 2,
+    "n": 3,
     "units": [
+     "u02242",
      "u02281"
     ]
    }
@@ -5067,6 +5090,28 @@
   }
  },
  {
+  "id": "plac-brabant",
+  "name": "Brabant",
+  "forms": {
+   "Brabant": 1
+  },
+  "n": 1,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1933a": {
+    "forms": {
+     "Brabant": 1
+    },
+    "n": 1,
+    "units": [
+     "u02332"
+    ]
+   }
+  }
+ },
+ {
   "id": "plac-brahelunds",
   "name": "Brahelunds",
   "forms": {
@@ -7355,6 +7400,28 @@
   }
  },
  {
+  "id": "plac-carlstads-gymnasium",
+  "name": "Carlstads Gymnasium",
+  "forms": {
+   "Carlstads Gymnasium": 1
+  },
+  "n": 1,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1933a": {
+    "forms": {
+     "Carlstads Gymnasium": 1
+    },
+    "n": 1,
+    "units": [
+     "u01296"
+    ]
+   }
+  }
+ },
+ {
   "id": "plac-carlstads-län",
   "name": "Carlstads Län",
   "forms": {
@@ -7750,9 +7817,9 @@
   "id": "plac-christianstad",
   "name": "Christianstad",
   "forms": {
-   "Christianstad": 8
+   "Christianstad": 7
   },
-  "n": 8,
+  "n": 7,
   "candidates": [
    {
     "qid": "Q26937",
@@ -7766,9 +7833,9 @@
   "vols": {
    "1936": {
     "forms": {
-     "Christianstad": 4
+     "Christianstad": 3
     },
-    "n": 4,
+    "n": 3,
     "units": [
      "u01930",
      "u02329",
@@ -8554,7 +8621,7 @@
      "u02352",
      "u02354",
      "u02406",
-     "u02450"
+     "u02451"
     ]
    },
    "1933b": {
@@ -9142,28 +9209,6 @@
     "n": 1,
     "units": [
      "u01446"
-    ]
-   }
-  }
- },
- {
-  "id": "plac-donau",
-  "name": "Donau",
-  "forms": {
-   "Donau": 1
-  },
-  "n": 1,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1943b": {
-    "forms": {
-     "Donau": 1
-    },
-    "n": 1,
-    "units": [
-     "u01056"
     ]
    }
   }
@@ -12362,28 +12407,6 @@
   }
  },
  {
-  "id": "plac-fre",
-  "name": "Fre",
-  "forms": {
-   "Fre": 1
-  },
-  "n": 1,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1932": {
-    "forms": {
-     "Fre": 1
-    },
-    "n": 1,
-    "units": [
-     "u00485"
-    ]
-   }
-  }
- },
- {
   "id": "plac-fredenheims-sterbhus",
   "name": "Fredenheims Sterbhus",
   "forms": {
@@ -14707,23 +14730,14 @@
   "id": "plac-gottland",
   "name": "Gottland",
   "forms": {
-   "Gottland": 19,
+   "Gottland": 18,
    "Gottlands": 2
   },
-  "n": 21,
+  "n": 20,
   "status": "none",
   "candidates": [],
   "wikidata": null,
   "vols": {
-   "1935": {
-    "forms": {
-     "Gottland": 1
-    },
-    "n": 1,
-    "units": [
-     "u01509"
-    ]
-   },
    "1936": {
     "forms": {
      "Gottland": 3
@@ -15595,28 +15609,6 @@
     "n": 1,
     "units": [
      "u00313"
-    ]
-   }
-  }
- },
- {
-  "id": "plac-grönlands",
-  "name": "Grönlands",
-  "forms": {
-   "Grönlands": 1
-  },
-  "n": 1,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933a": {
-    "forms": {
-     "Grönlands": 1
-    },
-    "n": 1,
-    "units": [
-     "u01851"
     ]
    }
   }
@@ -23479,9 +23471,9 @@
   "id": "plac-jylland",
   "name": "Jylland",
   "forms": {
-   "Jylland": 2
+   "Jylland": 3
   },
-  "n": 2,
+  "n": 3,
   "candidates": [
    {
     "qid": "Q25389",
@@ -23501,10 +23493,11 @@
   "vols": {
    "1932": {
     "forms": {
-     "Jylland": 2
+     "Jylland": 3
     },
-    "n": 2,
+    "n": 3,
     "units": [
+     "u00251",
      "u00392"
     ]
    }
@@ -25141,9 +25134,9 @@
   "id": "plac-kiöpenhamn",
   "name": "Kiöpenhamn",
   "forms": {
-   "Kiöpenhamn": 13
+   "Kiöpenhamn": 14
   },
-  "n": 13,
+  "n": 14,
   "status": "none",
   "candidates": [],
   "wikidata": null,
@@ -25177,10 +25170,11 @@
    },
    "1935": {
     "forms": {
-     "Kiöpenhamn": 1
+     "Kiöpenhamn": 2
     },
-    "n": 1,
+    "n": 2,
     "units": [
+     "u01103",
      "u02017"
     ]
    },
@@ -26653,9 +26647,9 @@
   "id": "plac-kungl",
   "name": "Kungl",
   "forms": {
-   "Kungl": 15
+   "Kungl": 16
   },
-  "n": 15,
+  "n": 16,
   "status": "none",
   "candidates": [],
   "wikidata": null,
@@ -26693,11 +26687,12 @@
    },
    "1935": {
     "forms": {
-     "Kungl": 2
+     "Kungl": 3
     },
-    "n": 2,
+    "n": 3,
     "units": [
      "u00949",
+     "u01189",
      "u02044"
     ]
    },
@@ -28096,9 +28091,9 @@
   "id": "plac-ladugårdslandet",
   "name": "Ladugårdslandet",
   "forms": {
-   "Ladugårdslandet": 1
+   "Ladugårdslandet": 2
   },
-  "n": 1,
+  "n": 2,
   "status": "skipped",
   "candidates": [],
   "wikidata": null,
@@ -28110,6 +28105,15 @@
     "n": 1,
     "units": [
      "u02776"
+    ]
+   },
+   "1944": {
+    "forms": {
+     "Ladugårdslandet": 1
+    },
+    "n": 1,
+    "units": [
+     "u01482"
     ]
    }
   }
@@ -28284,9 +28288,9 @@
   "id": "plac-landsvägen",
   "name": "Landsvägen",
   "forms": {
-   "Landsvägen": 3
+   "Landsvägen": 4
   },
-  "n": 3,
+  "n": 4,
   "candidates": [
    {
     "qid": "Q26253218",
@@ -28298,6 +28302,15 @@
   "wikidata": "Q26253218",
   "status": "auto",
   "vols": {
+   "1936": {
+    "forms": {
+     "Landsvägen": 1
+    },
+    "n": 1,
+    "units": [
+     "u02441"
+    ]
+   },
    "1943b": {
     "forms": {
      "Landsvägen": 3
@@ -36233,10 +36246,10 @@
   "id": "plac-norrland",
   "name": "Norrland",
   "forms": {
-   "Norrland": 45,
+   "Norrland": 46,
    "Norrlands": 5
   },
-  "n": 50,
+  "n": 51,
   "candidates": [
    {
     "qid": "Q203505",
@@ -36325,16 +36338,17 @@
    },
    "1944": {
     "forms": {
-     "Norrland": 24,
+     "Norrland": 25,
      "Norrlands": 4
     },
-    "n": 28,
+    "n": 29,
     "units": [
      "u00890",
      "u00892",
      "u00915",
      "u00917",
      "u00957",
+     "u00963",
      "u00969",
      "u00972",
      "u00973",
@@ -42859,9 +42873,9 @@
   "id": "plac-rönö",
   "name": "Rönö",
   "forms": {
-   "Rönö": 2
+   "Rönö": 1
   },
-  "n": 2,
+  "n": 1,
   "candidates": [
    {
     "qid": "Q5400241",
@@ -42899,11 +42913,10 @@
   "vols": {
    "1936": {
     "forms": {
-     "Rönö": 2
+     "Rönö": 1
     },
-    "n": 2,
+    "n": 1,
     "units": [
-     "u02257",
      "u02585"
     ]
    }
@@ -45650,7 +45663,7 @@
     "units": [
      "u02211",
      "u02424",
-     "u02450"
+     "u02451"
     ]
    },
    "1933b": {
@@ -48234,28 +48247,6 @@
   }
  },
  {
-  "id": "plac-stock-holm",
-  "name": "Stock-holm",
-  "forms": {
-   "Stock-holm": 1
-  },
-  "n": 1,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933b": {
-    "forms": {
-     "Stock-holm": 1
-    },
-    "n": 1,
-    "units": [
-     "u01038"
-    ]
-   }
-  }
- },
- {
   "id": "plac-stockh",
   "name": "Stockh",
   "forms": {
@@ -48336,8 +48327,8 @@
   "id": "plac-stockholm",
   "name": "Stockholm",
   "forms": {
-   "Stockholm": 782,
-   "Stockholms": 35,
+   "Stockholm": 783,
+   "Stockholms": 34,
    "STOCKHOLM": 10
   },
   "n": 827,
@@ -48440,9 +48431,9 @@
    "1933a": {
     "forms": {
      "Stockholm": 156,
-     "Stockholms": 2
+     "Stockholms": 1
     },
-    "n": 158,
+    "n": 157,
     "units": [
      "u00011",
      "u00031",
@@ -48512,7 +48503,6 @@
      "u01202",
      "u01246",
      "u01290",
-     "u01294",
      "u01296",
      "u01302",
      "u01373",
@@ -48567,16 +48557,16 @@
      "u02435",
      "u02441",
      "u02449",
-     "u02450"
+     "u02451"
     ]
    },
    "1933b": {
     "forms": {
      "STOCKHOLM": 3,
-     "Stockholm": 115,
+     "Stockholm": 116,
      "Stockholms": 7
     },
-    "n": 125,
+    "n": 126,
     "units": [
      "u00001",
      "u00006",
@@ -48660,6 +48650,7 @@
      "u01013",
      "u01031",
      "u01032",
+     "u01038",
      "u01043",
      "u01061",
      "u01063",
@@ -50361,9 +50352,9 @@
   "id": "plac-strängnäs",
   "name": "Strängnäs",
   "forms": {
-   "Strängnäs": 29
+   "Strängnäs": 30
   },
-  "n": 29,
+  "n": 30,
   "candidates": [
    {
     "qid": "Q106909",
@@ -50407,7 +50398,7 @@
      "u02363",
      "u02425",
      "u02427",
-     "u02450"
+     "u02451"
     ]
    },
    "1933b": {
@@ -50422,10 +50413,11 @@
    },
    "1936": {
     "forms": {
-     "Strängnäs": 5
+     "Strängnäs": 6
     },
-    "n": 5,
+    "n": 6,
     "units": [
+     "u01408",
      "u02039",
      "u02224",
      "u02298",
@@ -55526,7 +55518,7 @@
     "units": [
      "u02322",
      "u02324",
-     "u02450"
+     "u02451"
     ]
    },
    "1933b": {
@@ -58025,9 +58017,9 @@
   "id": "plac-upland",
   "name": "Upland",
   "forms": {
-   "Upland": 10
+   "Upland": 9
   },
-  "n": 10,
+  "n": 9,
   "status": "review",
   "candidates": [
    {
@@ -58090,13 +58082,12 @@
    },
    "1935": {
     "forms": {
-     "Upland": 3
+     "Upland": 2
     },
-    "n": 3,
+    "n": 2,
     "units": [
      "u00721",
-     "u00949",
-     "u00965"
+     "u00949"
     ]
    },
    "1936": {
@@ -58319,11 +58310,11 @@
   "id": "plac-uppsala",
   "name": "Uppsala",
   "forms": {
-   "Uppsala": 331,
+   "Uppsala": 329,
    "Uppsalas": 3,
    "UPPSALA": 8
   },
-  "n": 342,
+  "n": 340,
   "candidates": [
    {
     "qid": "Q25286",
@@ -58367,11 +58358,11 @@
   "vols": {
    "1932": {
     "forms": {
-     "Uppsala": 63,
+     "Uppsala": 62,
      "Uppsalas": 1,
      "UPPSALA": 1
     },
-    "n": 65,
+    "n": 64,
     "units": [
      "u00026",
      "u00028",
@@ -58379,7 +58370,6 @@
      "u00055",
      "u00075",
      "u00133",
-     "u00134",
      "u00137",
      "u00189",
      "u00292",
@@ -58488,7 +58478,7 @@
      "u02354",
      "u02427",
      "u02449",
-     "u02461"
+     "u02456"
     ]
    },
    "1933b": {
@@ -58560,15 +58550,14 @@
    },
    "1935": {
     "forms": {
-     "Uppsala": 40,
+     "Uppsala": 39,
      "UPPSALA": 1
     },
-    "n": 41,
+    "n": 40,
     "units": [
      "u00053",
      "u00081",
      "u00099",
-     "u00174",
      "u00301",
      "u00537",
      "u00559",
@@ -58919,6 +58908,28 @@
     "n": 1,
     "units": [
      "u01362"
+    ]
+   }
+  }
+ },
+ {
+  "id": "plac-uppsalatrakten",
+  "name": "Uppsalatrakten",
+  "forms": {
+   "Uppsalatrakten": 1
+  },
+  "n": 1,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1932": {
+    "forms": {
+     "Uppsalatrakten": 1
+    },
+    "n": 1,
+    "units": [
+     "u00134"
     ]
    }
   }
@@ -59902,7 +59913,7 @@
      "u02226",
      "u02419",
      "u02422",
-     "u02450"
+     "u02451"
     ]
    },
    "1933b": {
@@ -60459,6 +60470,28 @@
     "n": 1,
     "units": [
      "u00773"
+    ]
+   }
+  }
+ },
+ {
+  "id": "plac-vattjum",
+  "name": "Vattjum",
+  "forms": {
+   "Vattjum": 1
+  },
+  "n": 1,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1936": {
+    "forms": {
+     "Vattjum": 1
+    },
+    "n": 1,
+    "units": [
+     "u02439"
     ]
    }
   }
@@ -63927,10 +63960,10 @@
   }
  },
  {
-  "id": "plac-wessmanlands-lands",
-  "name": "Wessmanlands Lands",
+  "id": "plac-wessmanlands",
+  "name": "Wessmanlands",
   "forms": {
-   "Wessmanlands Lands": 1
+   "Wessmanlands": 1
   },
   "n": 1,
   "status": "skipped",
@@ -63939,7 +63972,7 @@
   "vols": {
    "1935": {
     "forms": {
-     "Wessmanlands Lands": 1
+     "Wessmanlands": 1
     },
     "n": 1,
     "units": [
@@ -64329,9 +64362,9 @@
   "id": "plac-westmanland",
   "name": "Westmanland",
   "forms": {
-   "Westmanland": 2
+   "Westmanland": 1
   },
-  "n": 2,
+  "n": 1,
   "status": "review",
   "candidates": [
    {
@@ -64343,15 +64376,6 @@
   ],
   "wikidata": null,
   "vols": {
-   "1943b": {
-    "forms": {
-     "Westmanland": 1
-    },
-    "n": 1,
-    "units": [
-     "u01056"
-    ]
-   },
    "1944": {
     "forms": {
      "Westmanland": 1
@@ -64359,6 +64383,28 @@
     "n": 1,
     "units": [
      "u01169"
+    ]
+   }
+  }
+ },
+ {
+  "id": "plac-westra-wingåker",
+  "name": "Westra Wingåker",
+  "forms": {
+   "Westra Wingåker": 1
+  },
+  "n": 1,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1944": {
+    "forms": {
+     "Westra Wingåker": 1
+    },
+    "n": 1,
+    "units": [
+     "u01183"
     ]
    }
   }
@@ -64721,28 +64767,6 @@
     "n": 1,
     "units": [
      "u01296"
-    ]
-   }
-  }
- },
- {
-  "id": "plac-wingåker",
-  "name": "Wingåker",
-  "forms": {
-   "Wingåker": 1
-  },
-  "n": 1,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1944": {
-    "forms": {
-     "Wingåker": 1
-    },
-    "n": 1,
-    "units": [
-     "u01183"
     ]
    }
   }
@@ -68498,9 +68522,9 @@
   "id": "plac-österbotten",
   "name": "Österbotten",
   "forms": {
-   "Österbotten": 6
+   "Österbotten": 7
   },
-  "n": 6,
+  "n": 7,
   "candidates": [
    {
     "qid": "Q5702",
@@ -68520,11 +68544,12 @@
   "vols": {
    "1933a": {
     "forms": {
-     "Österbotten": 1
+     "Österbotten": 2
     },
-    "n": 1,
+    "n": 2,
     "units": [
-     "u01002"
+     "u01002",
+     "u01294"
     ]
    },
    "1935": {
@@ -69162,28 +69187,6 @@
   }
  },
  {
-  "id": "plac-österåkers",
-  "name": "Österåkers",
-  "forms": {
-   "Österåkers": 1
-  },
-  "n": 1,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1944": {
-    "forms": {
-     "Österåkers": 1
-    },
-    "n": 1,
-    "units": [
-     "u01183"
-    ]
-   }
-  }
- },
- {
   "id": "plac-österåkers-kyrka",
   "name": "Österåkers kyrka",
   "forms": {
@@ -69197,6 +69200,28 @@
    "1944": {
     "forms": {
      "Österåkers kyrka": 1
+    },
+    "n": 1,
+    "units": [
+     "u01183"
+    ]
+   }
+  }
+ },
+ {
+  "id": "plac-österåkers-socken",
+  "name": "Österåkers Socken",
+  "forms": {
+   "Österåkers Socken": 1
+  },
+  "n": 1,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1944": {
+    "forms": {
+     "Österåkers Socken": 1
     },
     "n": 1,
     "units": [

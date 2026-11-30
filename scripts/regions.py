@@ -4,6 +4,7 @@ A page is a dict {head, body, margin, foot, pageno, other} of strings, one
 paragraph per line, end-of-line hyphenation removed. Markup as in the
 conventions: {italic}, <letterspaced>, ^1 footnote reference.
 """
+import functools
 import json
 import re
 import statistics
@@ -18,10 +19,29 @@ SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 # printer's sheet signature at the foot of the first page of a gathering, e.g. "18—3264. II."
 SIGNATURE = re.compile(r"[\dIl]{1,2}\s*[—–-]\s*\d{3,5}\.?(\s+[IVX]+\.?)?")
 NS = {"a": "http://www.loc.gov/standards/alto/ns-v4#"}
+INNER_HYPHEN = re.compile(r"(?<![\w-])(\w+)-([a-z\u00e5\u00e4\u00f6\u00e6\u00f8\u00e9\u00fc]\w*)")
+
+
+@functools.cache
+def hyphen_compounds():
+    """{(left, right)} lowercased: compounds the print hyphenates inside a line somewhere in the
+    text layer ("Vitterhets-academien", "belles-lettres"). A line-end break at such a hyphen keeps it."""
+    out = set()
+    for f in (OCR / "textlayer").glob("*/p*.xml"):
+        for w in re.findall(r'CONTENT="([^"]*\w-\w[^"]*)"', f.read_text(encoding="utf-8")):
+            out.update((a.lower(), b.lower()) for a, b in re.findall(r"(\w+)-(\w+)", w))
+    return out
+
+
+def keep_hyphen(left, right):
+    """Whether a line-end hyphen between two word halves belongs to the word ("1600-talet")."""
+    a, b = re.sub(r"^.*\W", "", left), re.sub(r"\W.*$", "", right)
+    return bool(a) and (a[-1].isdigit() or (a.lower(), b.lower()) in hyphen_compounds())
 
 
 def dehyphenate(lines):
-    """Join print lines into one string; a line-end '-' before a lowercase letter is a break."""
+    """Join print lines into one string; a line-end '-' before a lowercase letter is a break,
+    unless the hyphen is part of the word (keep_hyphen)."""
     out = ""
     for ln in lines:
         ln = ln.strip()
@@ -30,10 +50,35 @@ def dehyphenate(lines):
         if out.endswith("\u00ad"):  # soft hyphen = always a line-end break
             out = out[:-1] + ln
         elif out.endswith("-") and ln[0].islower() and not out.endswith(" -"):
-            out = out[:-1] + ln
+            out = (out if keep_hyphen(out[:-1], ln) else out[:-1]) + ln
         else:
             out = (out + " " + ln) if out else ln
     return out
+
+
+def textlayer_breaks(vol, index):
+    """{(left, right)}: the word halves around each line-end hyphen on a page of the PDF text layer."""
+    path = OCR / "textlayer" / vol / f"p{index:04d}.xml"
+    if not path.exists():
+        return set()
+    out = set()
+    for blk in etree.parse(str(path)).iterfind(".//a:TextBlock", NS):
+        lines = [[s.get("CONTENT") for s in l.iterfind("a:String", NS)] for l in blk.iterfind("a:TextLine", NS)]
+        for a, b in zip(lines, lines[1:]):
+            if a and b and len(a[-1]) > 1 and a[-1][-1] in "-\u00ad" and b[0][:1].islower():
+                out.add((re.sub(r"^\W+", "", a[-1][:-1]), re.sub(r"\W+$", "", b[0])))
+    return out
+
+
+def unbreak_inline(text, breaks):
+    """Remove a line-end hyphen dots.mocr kept inside a joined word ("er-h\u00e5llit", "v\u00e4lskri-ven"):
+    a word 'a-b' whose halves match a line-end break in the text layer on the same page."""
+    def fix(m):
+        a, b = m.groups()
+        if any(a.endswith(x) and b.startswith(y) for x, y in breaks) and not keep_hyphen(a, b):
+            return a + b
+        return m.group(0)
+    return INNER_HYPHEN.sub(fix, text) if breaks else text
 
 
 # ---- ground truth ----------------------------------------------------------
@@ -171,6 +216,7 @@ def dots_blocks(vol, index, mode="dots-layout"):
     left = statistics.median(b["bbox"][0] for b in wide) if wide else 0
     right = statistics.median(b["bbox"][2] for b in wide) if wide else 10**6
     top_text = min((b["bbox"][1] for b in texts), default=10**6)
+    breaks = textlayer_breaks(vol, index)
     out = []
     for i, b in enumerate(blocks):
         cat, txt, bb = b.get("category"), md_to_markup(b.get("text") or ""), b.get("bbox") or [0, 0, 0, 0]
@@ -208,6 +254,8 @@ def dots_blocks(vol, index, mode="dots-layout"):
             kind = "caption"
         else:
             kind = "other"
+        if kind in ("body", "heading", "margin", "foot", "caption"):
+            blk["text"] = unbreak_inline(blk["text"], breaks)
         out.append(blk | {"kind": kind})
     return out
 

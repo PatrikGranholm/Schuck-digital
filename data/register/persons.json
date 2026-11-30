@@ -1286,11 +1286,11 @@
   "name": "Adler",
   "surname": "Adler",
   "forms": {
-   "Adler": 3
+   "Adler": 1
   },
   "n_full": 0,
-  "n_bare": 3,
-  "context_year": 1789,
+  "n_bare": 1,
+  "context_year": 1787,
   "candidates": [
    {
     "qid": "Q152393",
@@ -1332,24 +1332,6 @@
   "vols": {
    "1943a": {
     "forms": {
-     "Adler": 2
-    },
-    "names": {
-     "Adler": 2
-    },
-    "n_full": 0,
-    "n_bare": 2,
-    "units": [
-     "u00722",
-     "u01606"
-    ],
-    "years": {
-     "1785": 1,
-     "1789": 2
-    }
-   },
-   "1943b": {
-    "forms": {
      "Adler": 1
     },
     "names": {
@@ -1358,51 +1340,11 @@
     "n_full": 0,
     "n_bare": 1,
     "units": [
-     "u00526"
+     "u01606"
     ],
     "years": {
-     "1789": 1,
-     "1802": 1,
-     "1803": 2
-    }
-   }
-  }
- },
- {
-  "id": "pers-adler-beths",
-  "name": "Adler-beths",
-  "surname": "Adler-beths",
-  "forms": {
-   "Adler-beths": 2
-  },
-  "n_full": 0,
-  "n_bare": 2,
-  "context_year": 1790,
-  "candidates": [],
-  "wikidata": null,
-  "status": "none",
-  "manuscripta": null,
-  "vols": {
-   "1943a": {
-    "forms": {
-     "Adler-beths": 2
-    },
-    "names": {
-     "Adler-beths": 2
-    },
-    "n_full": 0,
-    "n_bare": 2,
-    "units": [
-     "u00083",
-     "u00463"
-    ],
-    "years": {
-     "1700": 1,
-     "1755": 1,
-     "1789": 1,
-     "1791": 1,
-     "1793": 1,
-     "1795": 1
+     "1785": 1,
+     "1789": 1
     }
    }
   }
@@ -1548,8 +1490,8 @@
    "Gudmund Adlerbeth": 8,
    "Gudmund Adlerbeths": 3,
    "GUDMUND GÖRAN ADLERBETH": 1,
-   "Adlerbeth": 262,
-   "Adlerbeths": 68,
+   "Adlerbeth": 263,
+   "Adlerbeths": 70,
    "Herr Adlerbeth": 12,
    "Cantzlie Rådet Adlerbeth": 1,
    "Herr Adlerbeths": 1,
@@ -1557,7 +1499,7 @@
    "Herr Cancellie Rådet Adlerbeth": 1
   },
   "n_full": 12,
-  "n_bare": 346,
+  "n_bare": 349,
   "context_year": 1787,
   "candidates": [
    {
@@ -1671,8 +1613,8 @@
     "forms": {
      "Gudmund Adlerbeth": 2,
      "Gudmund Adlerbeths": 1,
-     "Adlerbeths": 64,
-     "Adlerbeth": 205,
+     "Adlerbeths": 66,
+     "Adlerbeth": 206,
      "Herr Adlerbeth": 12,
      "Cantzlie Rådet Adlerbeth": 1,
      "Herr Adlerbeths": 1,
@@ -1683,12 +1625,13 @@
      "Gudmund Adlerbeth": 3
     },
     "n_full": 3,
-    "n_bare": 285,
-    "bare_probable": 285,
+    "n_bare": 288,
+    "bare_probable": 288,
     "units": [
      "u00021",
      "u00045",
      "u00062",
+     "u00083",
      "u00110",
      "u00111",
      "u00118",
@@ -1730,6 +1673,7 @@
      "u00448",
      "u00455",
      "u00458",
+     "u00463",
      "u00469",
      "u00491",
      "u00492",
@@ -1755,6 +1699,7 @@
      "u00708",
      "u00714",
      "u00716",
+     "u00722",
      "u00794",
      "u00802",
      "u00846",
@@ -1886,13 +1831,13 @@
     "years": {
      "1600": 1,
      "1676": 2,
-     "1700": 6,
+     "1700": 7,
      "1725": 1,
      "1731": 1,
      "1734": 1,
      "1746": 2,
      "1752": 1,
-     "1755": 1,
+     "1755": 2,
      "1756": 1,
      "1769": 1,
      "1770": 1,
@@ -1910,13 +1855,13 @@
      "1786": 38,
      "1787": 23,
      "1788": 26,
-     "1789": 18,
+     "1789": 20,
      "1790": 15,
-     "1791": 10,
+     "1791": 11,
      "1792": 7,
-     "1793": 24,
+     "1793": 25,
      "1794": 6,
-     "1795": 5,
+     "1795": 6,
      "1796": 2,
      "1798": 1,
      "1799": 1,
@@ -1943,7 +1888,7 @@
     },
     "n_full": 4,
     "n_bare": 0,
-    "n_ambiguous": 182,
+    "n_ambiguous": 183,
     "units": [
      "u00824",
      "u01442",
@@ -1977,7 +1922,7 @@
     "years": {}
    }
   },
-  "n_ambiguous": 182
+  "n_ambiguous": 183
  },
  {
   "id": "pers-adlerbeth-hrr",
@@ -2032,7 +1977,7 @@
   },
   "n_full": 34,
   "n_bare": 163,
-  "n_ambiguous": 182,
+  "n_ambiguous": 183,
   "context_year": 1826,
   "candidates": [
    {
@@ -2065,7 +2010,7 @@
     },
     "n_full": 26,
     "n_bare": 0,
-    "n_ambiguous": 182,
+    "n_ambiguous": 183,
     "units": [
      "u00817",
      "u00820",
@@ -5131,6 +5076,41 @@
      "u01937"
     ],
     "years": {}
+   }
+  }
+ },
+ {
+  "id": "pers-af-hittaren",
+  "name": "af Hittaren",
+  "surname": "Hittaren",
+  "forms": {
+   "af Hittaren": 1
+  },
+  "n_full": 0,
+  "n_bare": 1,
+  "context_year": 1821,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1944": {
+    "forms": {
+     "af Hittaren": 1
+    },
+    "names": {
+     "af Hittaren": 1
+    },
+    "n_full": 0,
+    "n_bare": 1,
+    "units": [
+     "u01183"
+    ],
+    "years": {
+     "1816": 1,
+     "1819": 1,
+     "1823": 1,
+     "1826": 1
+    }
    }
   }
  },
@@ -15427,7 +15407,7 @@
      "1651": 1,
      "1655": 2,
      "1658": 1,
-     "1660": 1,
+     "1660": 2,
      "1662": 1,
      "1663": 1,
      "1665": 3,
@@ -18296,11 +18276,11 @@
   "name": "Auctor",
   "surname": "Auctor",
   "forms": {
-   "Auctor": 9
+   "Auctor": 10
   },
   "n_full": 0,
-  "n_bare": 9,
-  "context_year": 1691,
+  "n_bare": 10,
+  "context_year": 1759,
   "status": "review",
   "candidates": [
    {
@@ -18336,18 +18316,23 @@
    },
    "1936": {
     "forms": {
-     "Auctor": 2
+     "Auctor": 3
     },
     "names": {
-     "Auctor": 2
+     "Auctor": 3
     },
     "n_full": 0,
-    "n_bare": 2,
+    "n_bare": 3,
     "units": [
+     "u00686",
      "u03123",
      "u03125"
     ],
-    "years": {}
+    "years": {
+     "1717": 1,
+     "1759": 1,
+     "1760": 2
+    }
    },
    "1943a": {
     "forms": {
@@ -19535,13 +19520,13 @@
    "Jahan Henrichsson Axehiälm": 1,
    "Johan Axehiälm": 2,
    "Axehiälms": 10,
-   "Axehiälm": 34,
+   "Axehiälm": 36,
    "Hr Jahan Axehiälm": 1,
    "Johannes Axehiälm": 1
   },
   "n_full": 5,
-  "n_bare": 44,
-  "context_year": 1665,
+  "n_bare": 46,
+  "context_year": 1666,
   "candidates": [],
   "wikidata": null,
   "status": "none",
@@ -19613,7 +19598,7 @@
     "forms": {
      "Hr Jahan Axehiälm": 1,
      "Johan Axehiälm": 1,
-     "Axehiälm": 12,
+     "Axehiälm": 13,
      "Axehiälms": 2
     },
     "names": {
@@ -19621,13 +19606,14 @@
      "Johan Axehiälm": 1
     },
     "n_full": 2,
-    "n_bare": 14,
+    "n_bare": 15,
     "units": [
      "u00029",
      "u00120",
      "u00136",
      "u00142",
      "u00208",
+     "u00252",
      "u00259",
      "u00624",
      "u00728",
@@ -19647,8 +19633,9 @@
      "1670": 2,
      "1671": 1,
      "1672": 1,
+     "1675": 2,
      "1676": 2,
-     "1677": 2,
+     "1677": 3,
      "1679": 5,
      "1680": 3,
      "1682": 2,
@@ -19661,13 +19648,13 @@
     "forms": {
      "Johannes Axehiälm": 1,
      "Axehiälms": 6,
-     "Axehiälm": 11
+     "Axehiälm": 12
     },
     "names": {
      "Johannes Axehiälm": 1
     },
     "n_full": 1,
-    "n_bare": 17,
+    "n_bare": 18,
     "units": [
      "u00245",
      "u00586",
@@ -25245,7 +25232,7 @@
    "Carl Reinh: Berch": 7,
    "Carl Rein: Berch": 1,
    "Berchs": 151,
-   "Berch": 393,
+   "Berch": 392,
    "Herr Berch": 1,
    "BERCHS": 2,
    "Herr CantzliRådet Berchs": 1,
@@ -25254,6 +25241,7 @@
    "herr Berch": 1,
    "herr CantzlieRådet Berch": 1,
    "herr Cantzlie Rådet Berch": 1,
+   "herr Cantzli Rådet Berch": 1,
    "herr Cantzli Rådet Berchs": 1,
    "CantzliRådet Berch": 1,
    "herr CantzliRådet Berch": 2
@@ -25328,7 +25316,7 @@
      "Carl Reinh: Berch": 7,
      "Carl Rein: Berch": 1,
      "Berchs": 151,
-     "Berch": 393,
+     "Berch": 392,
      "Herr Berch": 1,
      "BERCHS": 2,
      "Herr CantzliRådet Berchs": 1,
@@ -25337,6 +25325,7 @@
      "herr Berch": 1,
      "herr CantzlieRådet Berch": 1,
      "herr Cantzlie Rådet Berch": 1,
+     "herr Cantzli Rådet Berch": 1,
      "herr Cantzli Rådet Berchs": 1,
      "CantzliRådet Berch": 1,
      "herr CantzliRådet Berch": 2
@@ -26958,7 +26947,7 @@
     ],
     "years": {
      "1500": 1,
-     "1600": 1,
+     "1600": 2,
      "1658": 1,
      "1700": 1,
      "1717": 1,
@@ -30771,28 +30760,31 @@
   "name": "Bierkén",
   "surname": "Bierkén",
   "forms": {
-   "Bierkén": 1
+   "Bierkén": 2
   },
   "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1777,
+  "n_bare": 2,
+  "context_year": 1776,
   "status": "skipped",
   "candidates": [],
   "wikidata": null,
   "vols": {
    "1936": {
     "forms": {
-     "Bierkén": 1
+     "Bierkén": 2
     },
     "names": {
-     "Bierkén": 1
+     "Bierkén": 2
     },
     "n_full": 0,
-    "n_bare": 1,
+    "n_bare": 2,
     "units": [
+     "u02214",
      "u02635"
     ],
     "years": {
+     "1774": 2,
+     "1775": 1,
      "1777": 2,
      "1778": 1
     }
@@ -34913,8 +34905,9 @@
    "Gustaf Bondes": 3,
    "Gustavi Bonde": 1,
    "Bondes": 10,
+   "Grefwe Bonde": 1,
    "Grefwe Bondes": 1,
-   "Grefve Bonde": 2,
+   "Grefve Bonde": 1,
    "Grefve Gustaf Bonde": 2,
    "Grefwe Gustaf Bonde": 1,
    "grefve Gustaf Bonde": 1
@@ -35004,6 +34997,7 @@
      "Gustavi Bonde": 1,
      "Bonde": 41,
      "Bondes": 8,
+     "Grefwe Bonde": 1,
      "Grefwe Bondes": 1,
      "Grefve Bonde": 1
     },
@@ -35012,7 +35006,7 @@
      "Gustav Bonde": 1
     },
     "n_full": 9,
-    "n_bare": 51,
+    "n_bare": 52,
     "units": [
      "u00579",
      "u00644",
@@ -35156,14 +35150,13 @@
      "Gustaf Bondes": 1,
      "Grefve Gustaf Bonde": 1,
      "Bonde": 5,
-     "Bondes": 2,
-     "Grefve Bonde": 1
+     "Bondes": 2
     },
     "names": {
      "Gustaf Bonde": 3
     },
     "n_full": 3,
-    "n_bare": 8,
+    "n_bare": 7,
     "units": [
      "u00521",
      "u00983",
@@ -35796,38 +35789,6 @@
    }
   },
   "manuscripta": null
- },
- {
-  "id": "pers-borgen",
-  "name": "Borgen",
-  "surname": "Borgen",
-  "forms": {
-   "Borgen": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1673,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933a": {
-    "forms": {
-     "Borgen": 1
-    },
-    "names": {
-     "Borgen": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u02242"
-    ],
-    "years": {
-     "1673": 1
-    }
-   }
-  }
  },
  {
   "id": "pers-borger",
@@ -38428,28 +38389,40 @@
   "name": "Stockholms Brefwen",
   "surname": "Brefwen",
   "forms": {
-   "Stockholms Brefwen": 1
+   "Stockholms Brefwen": 1,
+   "Brefwen": 1
   },
   "n_full": 1,
-  "n_bare": 0,
-  "context_year": null,
+  "n_bare": 1,
+  "context_year": 1681,
   "status": "skipped",
   "candidates": [],
   "wikidata": null,
   "vols": {
    "1933a": {
     "forms": {
-     "Stockholms Brefwen": 1
+     "Stockholms Brefwen": 1,
+     "Brefwen": 1
     },
     "names": {
      "Stockholms Brefwen": 1
     },
     "n_full": 1,
-    "n_bare": 0,
+    "n_bare": 1,
     "units": [
+     "u01955",
      "u01994"
     ],
-    "years": {}
+    "years": {
+     "1667": 1,
+     "1673": 1,
+     "1679": 1,
+     "1680": 1,
+     "1682": 1,
+     "1683": 1,
+     "1685": 1,
+     "1689": 1
+    }
    }
   }
  },
@@ -38960,13 +38933,13 @@
   "forms": {
    "Elias Brenner": 31,
    "Brenner": 32,
-   "Brenners": 14,
+   "Brenners": 13,
    "Monsieur Elias Brenner": 1,
    "Elias Brenners": 2,
    "ELIAS BRENNER": 1
   },
   "n_full": 35,
-  "n_bare": 46,
+  "n_bare": 45,
   "context_year": 1673,
   "candidates": [
    {
@@ -39159,14 +39132,14 @@
     "forms": {
      "Elias Brenner": 2,
      "Brenner": 9,
-     "Brenners": 9
+     "Brenners": 8
     },
     "names": {
      "Elias Brenner": 2
     },
     "n_full": 2,
-    "n_bare": 18,
-    "bare_probable": 18,
+    "n_bare": 17,
+    "bare_probable": 17,
     "units": [
      "u00109",
      "u00556",
@@ -39480,10 +39453,11 @@
   "name": "Thesaurus Brenneriano",
   "surname": "Brenneriano",
   "forms": {
-   "Thesauro Brenneriano": 2
+   "Thesauro Brenneriano": 1,
+   "Brenneriano": 1
   },
-  "n_full": 2,
-  "n_bare": 0,
+  "n_full": 1,
+  "n_bare": 1,
   "context_year": 1739,
   "candidates": [],
   "wikidata": null,
@@ -39492,13 +39466,14 @@
   "vols": {
    "1935": {
     "forms": {
-     "Thesauro Brenneriano": 2
+     "Thesauro Brenneriano": 1,
+     "Brenneriano": 1
     },
     "names": {
-     "Thesaurus Brenneriano": 2
+     "Thesaurus Brenneriano": 1
     },
-    "n_full": 2,
-    "n_bare": 0,
+    "n_full": 1,
+    "n_bare": 1,
     "units": [
      "u01506",
      "u01514"
@@ -40923,7 +40898,7 @@
   },
   "n_full": 2,
   "n_bare": 0,
-  "n_ambiguous": 70,
+  "n_ambiguous": 72,
   "context_year": 1766,
   "candidates": [
    {
@@ -40951,7 +40926,7 @@
     },
     "n_full": 2,
     "n_bare": 0,
-    "n_ambiguous": 70,
+    "n_ambiguous": 72,
     "units": [
      "u01169",
      "u01224"
@@ -41009,7 +40984,7 @@
   },
   "n_full": 17,
   "n_bare": 0,
-  "n_ambiguous": 70,
+  "n_ambiguous": 72,
   "context_year": 1759,
   "candidates": [
    {
@@ -41043,7 +41018,7 @@
     },
     "n_full": 17,
     "n_bare": 0,
-    "n_ambiguous": 70,
+    "n_ambiguous": 72,
     "units": [
      "u00567",
      "u00730",
@@ -41212,13 +41187,11 @@
   "name": "Brokman",
   "surname": "Brokman",
   "forms": {
-   "Brokman": 6,
-   "Magister Brokman": 1,
-   "Brokmans": 1
+   "Brokman": 1
   },
   "n_full": 0,
-  "n_bare": 8,
-  "context_year": 1745,
+  "n_bare": 1,
+  "context_year": 1733,
   "status": "none",
   "candidates": [],
   "wikidata": null,
@@ -41244,18 +41217,39 @@
      "1736": 1,
      "1739": 1
     }
-   },
+   }
+  },
+  "manuscripta": null
+ },
+ {
+  "id": "pers-brokman-amanuenserne",
+  "name": "Amanuenserne Brokman",
+  "surname": "Brokman",
+  "forms": {
+   "Amanuenserne Brokman": 1,
+   "Brokman": 4,
+   "Magister Brokman": 1,
+   "Brokmans": 1
+  },
+  "n_full": 1,
+  "n_bare": 6,
+  "context_year": 1758,
+  "candidates": [],
+  "status": "skipped",
+  "wikidata": null,
+  "vols": {
    "1936": {
     "forms": {
-     "Brokman": 5,
+     "Amanuenserne Brokman": 1,
+     "Brokman": 4,
      "Magister Brokman": 1,
      "Brokmans": 1
     },
     "names": {
-     "Brokman": 7
+     "Amanuenserne Brokman": 1
     },
-    "n_full": 0,
-    "n_bare": 7,
+    "n_full": 1,
+    "n_bare": 6,
     "units": [
      "u00302",
      "u00686",
@@ -41274,8 +41268,7 @@
      "1760": 4
     }
    }
-  },
-  "manuscripta": null
+  }
  },
  {
   "id": "pers-broks-herning",
@@ -41722,11 +41715,11 @@
    "Magnus von Bromell": 2,
    "von Bromell": 2,
    "Fru von Bromell": 1,
-   "Bromell": 6,
+   "Bromell": 5,
    "Fru Bromell": 1
   },
   "n_full": 2,
-  "n_bare": 10,
+  "n_bare": 9,
   "context_year": 1731,
   "candidates": [],
   "wikidata": null,
@@ -41757,14 +41750,14 @@
      "Magnus von Bromell": 1,
      "von Bromell": 2,
      "Fru von Bromell": 1,
-     "Bromell": 6,
+     "Bromell": 5,
      "Fru Bromell": 1
     },
     "names": {
      "Magnus von Bromell": 1
     },
     "n_full": 1,
-    "n_bare": 10,
+    "n_bare": 9,
     "units": [
      "u01724",
      "u01735",
@@ -41774,7 +41767,6 @@
      "u01761",
      "u01763",
      "u01764",
-     "u01879",
      "u01880"
     ],
     "years": {
@@ -41788,7 +41780,7 @@
      "1734": 3,
      "1735": 1,
      "1741": 1,
-     "1744": 2,
+     "1744": 1,
      "1802": 1
     }
    }
@@ -44523,13 +44515,13 @@
   "name": "Andreas Bureus",
   "surname": "Bureus",
   "forms": {
-   "Anders Bureus": 1,
-   "Andreas Bureus": 1
+   "Andreas Bureus": 2,
+   "Anders Bureus": 1
   },
-  "n_full": 2,
+  "n_full": 3,
   "n_bare": 0,
-  "n_ambiguous": 34,
-  "context_year": 1713,
+  "n_ambiguous": 35,
+  "context_year": 1655,
   "candidates": [
    {
     "qid": "Q3655969",
@@ -44537,7 +44529,7 @@
     "desc": "svensk matematiker, krigsråd och kartograf",
     "birth": 1571,
     "death": 1646,
-    "score": 7,
+    "score": 9,
     "viaf": "122192587",
     "sbl": "17153",
     "libris": "179693"
@@ -44549,21 +44541,24 @@
   "vols": {
    "1933b": {
     "forms": {
-     "Anders Bureus": 1,
-     "Andreas Bureus": 1
+     "Andreas Bureus": 2,
+     "Anders Bureus": 1
     },
     "names": {
-     "Anders Bureus": 1,
-     "Andreas Bureus": 1
+     "Andreas Bureus": 2,
+     "Anders Bureus": 1
     },
-    "n_full": 2,
+    "n_full": 3,
     "n_bare": 0,
-    "n_ambiguous": 34,
+    "n_ambiguous": 35,
     "units": [
+     "u01228",
      "u01235",
      "u01278"
     ],
     "years": {
+     "1631": 1,
+     "1650": 1,
      "1661": 1,
      "1765": 1
     }
@@ -44656,7 +44651,7 @@
   },
   "n_full": 58,
   "n_bare": 0,
-  "n_ambiguous": 350,
+  "n_ambiguous": 352,
   "context_year": 1648,
   "candidates": [
    {
@@ -44704,7 +44699,7 @@
     },
     "n_full": 25,
     "n_bare": 0,
-    "n_ambiguous": 296,
+    "n_ambiguous": 297,
     "units": [
      "u00131",
      "u00134",
@@ -44858,7 +44853,7 @@
     },
     "n_full": 9,
     "n_bare": 0,
-    "n_ambiguous": 34,
+    "n_ambiguous": 35,
     "units": [
      "u00583",
      "u00597",
@@ -44926,7 +44921,7 @@
   },
   "n_full": 3,
   "n_bare": 0,
-  "n_ambiguous": 296,
+  "n_ambiguous": 297,
   "context_year": 1608,
   "candidates": [],
   "wikidata": null,
@@ -44942,7 +44937,7 @@
     },
     "n_full": 3,
     "n_bare": 0,
-    "n_ambiguous": 296,
+    "n_ambiguous": 297,
     "units": [
      "u00292",
      "u00393"
@@ -44970,7 +44965,7 @@
   },
   "n_full": 71,
   "n_bare": 0,
-  "n_ambiguous": 350,
+  "n_ambiguous": 352,
   "context_year": 1664,
   "candidates": [
    {
@@ -45000,7 +44995,7 @@
     },
     "n_full": 37,
     "n_bare": 0,
-    "n_ambiguous": 296,
+    "n_ambiguous": 297,
     "units": [
      "u00235",
      "u00448",
@@ -45150,7 +45145,7 @@
     },
     "n_full": 15,
     "n_bare": 0,
-    "n_ambiguous": 34,
+    "n_ambiguous": 35,
     "units": [
      "u00026",
      "u00585",
@@ -48576,14 +48571,14 @@
   "surname": "Cancellie",
   "forms": {
    "Calmar Lands Cancellie": 2,
-   "Cancellie": 18,
+   "Cancellie": 16,
    "herr Cancellie": 3,
    "Hr Cancellie": 1,
    "Herr Cancellie": 3
   },
   "n_full": 2,
-  "n_bare": 25,
-  "context_year": 1763,
+  "n_bare": 23,
+  "context_year": 1764,
   "candidates": [],
   "wikidata": null,
   "status": "none",
@@ -48592,7 +48587,7 @@
    "1936": {
     "forms": {
      "Calmar Lands Cancellie": 2,
-     "Cancellie": 18,
+     "Cancellie": 16,
      "herr Cancellie": 3,
      "Hr Cancellie": 1,
      "Herr Cancellie": 3
@@ -48601,8 +48596,8 @@
      "Calmar Lands Cancellie": 2
     },
     "n_full": 2,
-    "n_bare": 25,
-    "bare_probable": 25,
+    "n_bare": 23,
+    "bare_probable": 23,
     "units": [
      "u00231",
      "u00232",
@@ -48615,12 +48610,10 @@
      "u01134",
      "u02192",
      "u02254",
-     "u02257",
      "u02534",
      "u02560",
      "u02628",
      "u02780",
-     "u02792",
      "u02796",
      "u02797",
      "u03318",
@@ -48630,14 +48623,12 @@
     ],
     "years": {
      "1696": 1,
-     "1700": 1,
      "1747": 1,
      "1748": 1,
      "1749": 2,
-     "1755": 2,
-     "1756": 1,
+     "1755": 1,
      "1758": 3,
-     "1760": 3,
+     "1760": 2,
      "1762": 1,
      "1763": 2,
      "1764": 1,
@@ -50496,11 +50487,11 @@
   "name": "Carlscrona",
   "surname": "CarlsCrona",
   "forms": {
-   "CarlsCrona": 1,
-   "Carlscrona": 1
+   "Carlscrona": 2,
+   "CarlsCrona": 1
   },
   "n_full": 0,
-  "n_bare": 2,
+  "n_bare": 3,
   "context_year": 1828,
   "status": "none",
   "candidates": [],
@@ -50508,17 +50499,23 @@
   "vols": {
    "1936": {
     "forms": {
+     "Carlscrona": 1,
      "CarlsCrona": 1
     },
     "names": {
-     "CarlsCrona": 1
+     "Carlscrona": 1
     },
     "n_full": 0,
-    "n_bare": 1,
+    "n_bare": 2,
     "units": [
+     "u02052",
      "u02325"
     ],
-    "years": {}
+    "years": {
+     "1764": 1,
+     "1767": 1,
+     "1770": 1
+    }
    },
    "1944": {
     "forms": {
@@ -53097,11 +53094,11 @@
   "name": "Celse",
   "surname": "Celse",
   "forms": {
-   "Celse": 4,
+   "Celse": 5,
    "Celses": 4
   },
   "n_full": 0,
-  "n_bare": 8,
+  "n_bare": 9,
   "context_year": 1765,
   "candidates": [
    {
@@ -53122,15 +53119,16 @@
   "vols": {
    "1936": {
     "forms": {
-     "Celse": 4,
+     "Celse": 5,
      "Celses": 4
     },
     "names": {
-     "Celse": 8
+     "Celse": 9
     },
     "n_full": 0,
-    "n_bare": 8,
+    "n_bare": 9,
     "units": [
+     "u00786",
      "u00802",
      "u00829",
      "u03096",
@@ -53140,6 +53138,7 @@
     ],
     "years": {
      "1760": 1,
+     "1763": 1,
      "1765": 4,
      "1769": 1
     }
@@ -53444,7 +53443,7 @@
   },
   "n_full": 15,
   "n_bare": 0,
-  "n_ambiguous": 92,
+  "n_ambiguous": 91,
   "context_year": 1729,
   "candidates": [
    {
@@ -53474,7 +53473,7 @@
     },
     "n_full": 14,
     "n_bare": 0,
-    "n_ambiguous": 79,
+    "n_ambiguous": 78,
     "units": [
      "u01017",
      "u01019",
@@ -53700,6 +53699,7 @@
     ],
     "years": {
      "1655": 1,
+     "1660": 1,
      "1663": 1,
      "1666": 1,
      "1668": 2,
@@ -53792,7 +53792,7 @@
     },
     "n_full": 3,
     "n_bare": 0,
-    "n_ambiguous": 79,
+    "n_ambiguous": 78,
     "units": [
      "u02075",
      "u02076"
@@ -53815,7 +53815,7 @@
     },
     "n_full": 5,
     "n_bare": 0,
-    "n_ambiguous": 48,
+    "n_ambiguous": 47,
     "units": [
      "u00655",
      "u00656",
@@ -53832,7 +53832,7 @@
     }
    }
   },
-  "n_ambiguous": 151
+  "n_ambiguous": 149
  },
  {
   "id": "pers-celsius-nicolaus",
@@ -53995,7 +53995,7 @@
     },
     "n_full": 12,
     "n_bare": 0,
-    "n_ambiguous": 79,
+    "n_ambiguous": 78,
     "units": [
      "u01016",
      "u01017",
@@ -54045,7 +54045,7 @@
     },
     "n_full": 5,
     "n_bare": 0,
-    "n_ambiguous": 48,
+    "n_ambiguous": 47,
     "units": [
      "u00124",
      "u00243",
@@ -54081,7 +54081,7 @@
    }
   },
   "manuscripta": null,
-  "n_ambiguous": 140
+  "n_ambiguous": 138
  },
  {
   "id": "pers-celsius-oluf",
@@ -60019,38 +60019,6 @@
   }
  },
  {
-  "id": "pers-corvin",
-  "name": "Corvin",
-  "surname": "Corvin",
-  "forms": {
-   "Corvin": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1760,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1936": {
-    "forms": {
-     "Corvin": 1
-    },
-    "names": {
-     "Corvin": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u02257"
-    ],
-    "years": {
-     "1760": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-corylander-byrger",
   "name": "Byrger Corylander",
   "surname": "Corylander",
@@ -61134,12 +61102,12 @@
   "name": "Cronstedt",
   "surname": "Cronstedt",
   "forms": {
-   "Cronstedts": 5,
+   "Cronstedts": 4,
    "Cronstedt": 24,
    "Grefve Cronstedt": 1
   },
   "n_full": 0,
-  "n_bare": 30,
+  "n_bare": 29,
   "context_year": 1731,
   "candidates": [
    {
@@ -61182,14 +61150,14 @@
   "vols": {
    "1935": {
     "forms": {
-     "Cronstedts": 5,
+     "Cronstedts": 4,
      "Cronstedt": 21
     },
     "names": {
-     "Cronstedt": 26
+     "Cronstedt": 25
     },
     "n_full": 0,
-    "n_bare": 26,
+    "n_bare": 25,
     "units": [
      "u01660",
      "u01683",
@@ -63069,10 +63037,10 @@
    "Nils Hufwedsson Dahl": 1,
    "Nils Hufwudzson Dahl": 1,
    "Nils Hufvudson Dahl": 1,
-   "Dahl": 3
+   "Dahl": 2
   },
   "n_full": 4,
-  "n_bare": 3,
+  "n_bare": 2,
   "context_year": 1724,
   "candidates": [
    {
@@ -63130,7 +63098,7 @@
      "Nils Hufwedsson Dahl": 1,
      "Nils Hufwudzson Dahl": 1,
      "Nils Hufvudson Dahl": 1,
-     "Dahl": 3
+     "Dahl": 2
     },
     "names": {
      "Nils Hufwudson Dahl": 1,
@@ -63139,16 +63107,14 @@
      "Nils Hufvudson Dahl": 1
     },
     "n_full": 4,
-    "n_bare": 3,
+    "n_bare": 2,
     "units": [
-     "u00796",
      "u00880",
      "u00896",
      "u00900",
      "u01132"
     ],
     "years": {
-     "1694": 1,
      "1720": 1,
      "1724": 3,
      "1735": 1
@@ -63310,13 +63276,13 @@
    "Ericus Dahlberg": 1,
    "Erich Dahlberg": 1,
    "Herr Erich Dahlberg": 1,
-   "Dahlbergs": 9,
+   "Dahlbergs": 10,
    "Major Dahlberg": 1,
    "Grefve Dahlberg": 1,
    "Grefve Dahlbergs": 1
   },
   "n_full": 8,
-  "n_bare": 60,
+  "n_bare": 61,
   "context_year": 1683,
   "candidates": [
    {
@@ -63408,7 +63374,7 @@
      "Erich Dahlberg": 1,
      "Herr Erich Dahlberg": 1,
      "Dahlberg": 43,
-     "Dahlbergs": 8,
+     "Dahlbergs": 9,
      "Major Dahlberg": 1
     },
     "names": {
@@ -63417,7 +63383,7 @@
      "Erich Dahlberg": 2
     },
     "n_full": 5,
-    "n_bare": 52,
+    "n_bare": 53,
     "units": [
      "u00036",
      "u01230",
@@ -65371,29 +65337,30 @@
   "manuscripta": null
  },
  {
-  "id": "pers-danici",
-  "name": "Danici",
+  "id": "pers-danici-fasti",
+  "name": "Fasti Danici",
   "surname": "Danici",
   "forms": {
-   "Danici": 2
+   "Fasti Danici": 1,
+   "Danici": 1
   },
-  "n_full": 0,
-  "n_bare": 2,
+  "n_full": 1,
+  "n_bare": 1,
   "context_year": 1627,
   "candidates": [],
+  "status": "skipped",
   "wikidata": null,
-  "status": "none",
-  "manuscripta": null,
   "vols": {
    "1932": {
     "forms": {
-     "Danici": 2
+     "Fasti Danici": 1,
+     "Danici": 1
     },
     "names": {
-     "Danici": 2
+     "Fasti Danici": 1
     },
-    "n_full": 0,
-    "n_bare": 2,
+    "n_full": 1,
+    "n_bare": 1,
     "units": [
      "u00250",
      "u00251"
@@ -66519,40 +66486,6 @@
      "u02097"
     ],
     "years": {}
-   }
-  }
- },
- {
-  "id": "pers-de-riant",
-  "name": "de Riant",
-  "surname": "Riant",
-  "forms": {
-   "de Riant": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1717,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1936": {
-    "forms": {
-     "de Riant": 1
-    },
-    "names": {
-     "de Riant": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u02269"
-    ],
-    "years": {
-     "1645": 2,
-     "1789": 1,
-     "1889": 1
-    }
    }
   }
  },
@@ -68389,11 +68322,12 @@
   "name": "Doctoren",
   "surname": "Doctoren",
   "forms": {
-   "Herr Doctoren": 2
+   "Herr Doctoren": 2,
+   "Doctoren": 1
   },
   "n_full": 0,
-  "n_bare": 2,
-  "context_year": null,
+  "n_bare": 3,
+  "context_year": 1821,
   "status": "none",
   "candidates": [],
   "wikidata": null,
@@ -68414,17 +68348,24 @@
    },
    "1944": {
     "forms": {
-     "Herr Doctoren": 1
-    },
-    "names": {
+     "Herr Doctoren": 1,
      "Doctoren": 1
     },
+    "names": {
+     "Doctoren": 2
+    },
     "n_full": 0,
-    "n_bare": 1,
+    "n_bare": 2,
     "units": [
-     "u00096"
+     "u00096",
+     "u01183"
     ],
-    "years": {}
+    "years": {
+     "1816": 1,
+     "1819": 1,
+     "1823": 1,
+     "1826": 1
+    }
    }
   },
   "manuscripta": null
@@ -71218,39 +71159,6 @@
     "n_ambiguous": 2,
     "units": [
      "u02035"
-    ],
-    "years": {}
-   }
-  }
- },
- {
-  "id": "pers-edda-sämunder",
-  "name": "Sämunder Edda",
-  "surname": "Edda",
-  "forms": {
-   "Sämunder Edda": 1
-  },
-  "n_full": 1,
-  "n_bare": 0,
-  "n_ambiguous": 2,
-  "context_year": null,
-  "candidates": [],
-  "wikidata": null,
-  "status": "none",
-  "manuscripta": null,
-  "vols": {
-   "1935": {
-    "forms": {
-     "Sämunder Edda": 1
-    },
-    "names": {
-     "Sämunder Edda": 1
-    },
-    "n_full": 1,
-    "n_bare": 0,
-    "n_ambiguous": 2,
-    "units": [
-     "u00191"
     ],
     "years": {}
    }
@@ -78574,7 +78482,7 @@
   },
   "n_full": 3,
   "n_bare": 0,
-  "n_ambiguous": 143,
+  "n_ambiguous": 144,
   "context_year": 1816,
   "candidates": [
    {
@@ -78604,7 +78512,7 @@
     },
     "n_full": 3,
     "n_bare": 0,
-    "n_ambiguous": 143,
+    "n_ambiguous": 144,
     "units": [
      "u01007",
      "u01021",
@@ -78632,7 +78540,7 @@
   },
   "n_full": 14,
   "n_bare": 0,
-  "n_ambiguous": 293,
+  "n_ambiguous": 294,
   "context_year": 1797,
   "candidates": [
    {
@@ -78697,7 +78605,7 @@
     },
     "n_full": 10,
     "n_bare": 0,
-    "n_ambiguous": 143,
+    "n_ambiguous": 144,
     "units": [
      "u00100",
      "u00118",
@@ -78744,7 +78652,7 @@
   },
   "n_full": 25,
   "n_bare": 3,
-  "n_ambiguous": 293,
+  "n_ambiguous": 294,
   "context_year": 1810,
   "candidates": [
    {
@@ -78806,7 +78714,7 @@
     },
     "n_full": 17,
     "n_bare": 0,
-    "n_ambiguous": 143,
+    "n_ambiguous": 144,
     "units": [
      "u00086",
      "u00098",
@@ -85910,8 +85818,7 @@
   "name": "Faxe",
   "surname": "Faxe",
   "forms": {
-   "Biskop Faxe": 1,
-   "Faxe": 17,
+   "Faxe": 18,
    "Faxes": 4,
    "Herr Doctor Faxe": 1
   },
@@ -85948,8 +85855,7 @@
   "vols": {
    "1943b": {
     "forms": {
-     "Biskop Faxe": 1,
-     "Faxe": 1
+     "Faxe": 2
     },
     "names": {
      "Faxe": 2
@@ -91077,14 +90983,14 @@
   "surname": "Fredrik",
   "forms": {
    "Adolf Fredrik": 13,
-   "Fredrik": 5,
    "Konung Fredrik": 1,
    "kung Fredrik": 1,
-   "Adolf Fredriks": 8
+   "Adolf Fredriks": 8,
+   "Fredrik": 4
   },
   "n_full": 21,
-  "n_bare": 7,
-  "context_year": 1754,
+  "n_bare": 6,
+  "context_year": 1756,
   "candidates": [
    {
     "qid": "Q52931",
@@ -91105,7 +91011,6 @@
    "1935": {
     "forms": {
      "Adolf Fredrik": 2,
-     "Fredrik": 1,
      "Konung Fredrik": 1,
      "kung Fredrik": 1
     },
@@ -91113,22 +91018,16 @@
      "Adolf Fredrik": 2
     },
     "n_full": 2,
-    "n_bare": 3,
+    "n_bare": 2,
     "units": [
      "u01201",
      "u01504",
-     "u01655",
      "u01905",
      "u01906"
     ],
     "years": {
      "1470": 1,
-     "1693": 1,
-     "1696": 1,
-     "1719": 2,
-     "1726": 2,
      "1727": 1,
-     "1731": 1,
      "1738": 1,
      "1739": 1,
      "1744": 2,
@@ -92765,13 +92664,13 @@
   "name": "Friesendorff",
   "surname": "Friesendorff",
   "forms": {
-   "Baron Friesendorff": 2,
+   "Baron Friesendorff": 3,
    "Friesendorff": 3,
    "Friesendorff Brocmans": 1
   },
   "n_full": 0,
-  "n_bare": 6,
-  "context_year": 1768,
+  "n_bare": 7,
+  "context_year": 1748,
   "candidates": [
    {
     "qid": "Q108742444",
@@ -92789,6 +92688,23 @@
   "status": "review",
   "manuscripta": null,
   "vols": {
+   "1935": {
+    "forms": {
+     "Baron Friesendorff": 1
+    },
+    "names": {
+     "Friesendorff": 1
+    },
+    "n_full": 0,
+    "n_bare": 1,
+    "units": [
+     "u01649"
+    ],
+    "years": {
+     "1747": 1,
+     "1748": 2
+    }
+   },
    "1936": {
     "forms": {
      "Baron Friesendorff": 2,
@@ -96025,11 +95941,11 @@
   "surname": "Garde",
   "forms": {
    "Svea Garde": 1,
-   "Garde": 1
+   "Garde": 2
   },
   "n_full": 1,
-  "n_bare": 1,
-  "context_year": null,
+  "n_bare": 2,
+  "context_year": 1821,
   "candidates": [
    {
     "qid": "Q318769",
@@ -96037,7 +95953,7 @@
     "desc": "italiensk konstnär, 1712-93",
     "birth": 1712,
     "death": 1793,
-    "score": 1,
+    "score": 3,
     "viaf": "27073465",
     "sbl": null,
     "libris": "188809"
@@ -96050,18 +95966,24 @@
    "1944": {
     "forms": {
      "Svea Garde": 1,
-     "Garde": 1
+     "Garde": 2
     },
     "names": {
      "Svea Garde": 1
     },
     "n_full": 1,
-    "n_bare": 1,
+    "n_bare": 2,
     "units": [
+     "u01183",
      "u01278",
      "u01322"
     ],
-    "years": {}
+    "years": {
+     "1816": 1,
+     "1819": 1,
+     "1823": 1,
+     "1826": 1
+    }
    }
   }
  },
@@ -96564,12 +96486,12 @@
   "forms": {
    "Magnus Gabriel de la Gardie": 3,
    "Magnus Gabriel De la Gardie": 21,
-   "De la Gardie": 180,
+   "De la Gardie": 181,
    "De la Gardies": 39,
    "la Gardie": 4,
    "Magnus Gabriel De la Gardies": 3,
    "Grefwe Magnus Gabriel De la Gardie": 1,
-   "Gardie": 12,
+   "Gardie": 11,
    "Gardies": 2,
    "Gref Magnus Gabriel De la Gardie": 1,
    "Magno De la Gardie": 1,
@@ -96714,9 +96636,9 @@
      "Magnus Gabriel De la Gardie": 8,
      "Magnus Gabriel De la Gardies": 3,
      "Grefwe Magnus Gabriel De la Gardie": 1,
-     "De la Gardie": 141,
+     "De la Gardie": 142,
      "De la Gardies": 29,
-     "Gardie": 12,
+     "Gardie": 11,
      "Gardies": 2,
      "la Gardie": 2
     },
@@ -103062,40 +102984,6 @@
   }
  },
  {
-  "id": "pers-grefl-ers",
-  "name": "Ers Grefl",
-  "surname": "Grefl",
-  "forms": {
-   "Ers Grefl": 1
-  },
-  "n_full": 1,
-  "n_bare": 0,
-  "context_year": 1692,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933a": {
-    "forms": {
-     "Ers Grefl": 1
-    },
-    "names": {
-     "Ers Grefl": 1
-    },
-    "n_full": 1,
-    "n_bare": 0,
-    "units": [
-     "u00344"
-    ],
-    "years": {
-     "1691": 1,
-     "1692": 1,
-     "1693": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-grefl-johannes",
   "name": "Hans Grefl",
   "surname": "Grefl",
@@ -105268,36 +105156,6 @@
      "1819": 1,
      "1821": 1
     }
-   }
-  }
- },
- {
-  "id": "pers-gråfelds-harald",
-  "name": "Harald gråfelds",
-  "surname": "gråfelds",
-  "forms": {
-   "Harald gråfelds": 1
-  },
-  "n_full": 1,
-  "n_bare": 0,
-  "context_year": null,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1935": {
-    "forms": {
-     "Harald gråfelds": 1
-    },
-    "names": {
-     "Harald gråfelds": 1
-    },
-    "n_full": 1,
-    "n_bare": 0,
-    "units": [
-     "u00191"
-    ],
-    "years": {}
    }
   }
  },
@@ -108518,14 +108376,14 @@
   "surname": "Gustav",
   "forms": {
    "Karl Gustav": 2,
-   "Gustav": 4,
+   "Gustav": 3,
    "Gustavs": 1,
    "Karl Gustavs": 8,
-   "Gustavi": 3
+   "Gustavi": 2
   },
   "n_full": 10,
-  "n_bare": 8,
-  "context_year": 1672,
+  "n_bare": 6,
+  "context_year": 1670,
   "candidates": [
    {
     "qid": "Q61793498",
@@ -108650,21 +108508,20 @@
    "1933b": {
     "forms": {
      "Karl Gustavs": 5,
-     "Gustavi": 3
+     "Gustavi": 2
     },
     "names": {
      "Karl Gustav": 5
     },
     "n_full": 5,
-    "n_bare": 3,
-    "bare_probable": 3,
+    "n_bare": 2,
+    "bare_probable": 2,
     "units": [
      "u00366",
      "u00880",
      "u00963",
      "u01155",
      "u01189",
-     "u01210",
      "u01257",
      "u01262"
     ],
@@ -108685,8 +108542,6 @@
      "1674": 3,
      "1675": 1,
      "1676": 1,
-     "1678": 1,
-     "1679": 2,
      "1681": 1,
      "1682": 3,
      "1683": 1,
@@ -108701,17 +108556,16 @@
     "forms": {
      "Karl Gustavs": 1,
      "Karl Gustav": 1,
-     "Gustav": 2
+     "Gustav": 1
     },
     "names": {
      "Karl Gustav": 2
     },
     "n_full": 2,
-    "n_bare": 2,
+    "n_bare": 1,
     "units": [
      "u00358",
      "u00602",
-     "u00710",
      "u01641"
     ],
     "years": {
@@ -110147,9 +110001,8 @@
   "surname": "Gyllenborg",
   "forms": {
    "Carl Gyllenborg": 5,
-   "Gyllenborg": 22,
+   "Gyllenborg": 23,
    "Gyllenborgs": 1,
-   "greve Gyllenborg": 1,
    "gref Gyllenborg": 1,
    "Cantzleren Grefwe Gyllenborg": 1,
    "Cantzleren Gref Gyllenborg": 1,
@@ -110178,9 +110031,8 @@
    "1935": {
     "forms": {
      "Carl Gyllenborg": 4,
-     "Gyllenborg": 5,
+     "Gyllenborg": 6,
      "Gyllenborgs": 1,
-     "greve Gyllenborg": 1,
      "gref Gyllenborg": 1
     },
     "names": {
@@ -111616,11 +111468,11 @@
   "name": "Gödel",
   "surname": "Gödel",
   "forms": {
-   "Gödel": 52,
+   "Gödel": 53,
    "Gödels": 7
   },
   "n_full": 0,
-  "n_bare": 59,
+  "n_bare": 60,
   "context_year": 1666,
   "candidates": [],
   "wikidata": null,
@@ -111715,14 +111567,14 @@
    },
    "1933a": {
     "forms": {
-     "Gödel": 15,
+     "Gödel": 16,
      "Gödels": 2
     },
     "names": {
-     "Gödel": 17
+     "Gödel": 18
     },
     "n_full": 0,
-    "n_bare": 17,
+    "n_bare": 18,
     "units": [
      "u00310",
      "u00314",
@@ -113622,36 +113474,6 @@
   }
  },
  {
-  "id": "pers-ha-antiquarius",
-  "name": "Antiquarius Johan Ha",
-  "surname": "Ha",
-  "forms": {
-   "Antiquarius Johan Ha": 1
-  },
-  "n_full": 1,
-  "n_bare": 0,
-  "context_year": null,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933a": {
-    "forms": {
-     "Antiquarius Johan Ha": 1
-    },
-    "names": {
-     "Antiquarius Johan Ha": 1
-    },
-    "n_full": 1,
-    "n_bare": 0,
-    "units": [
-     "u01429"
-    ],
-    "years": {}
-   }
-  }
- },
- {
   "id": "pers-habington",
   "name": "Habington",
   "surname": "Habington",
@@ -114321,6 +114143,36 @@
   }
  },
  {
+  "id": "pers-hadorph-antiquarius",
+  "name": "Antiquarius Johan Hadorph",
+  "surname": "Hadorph",
+  "forms": {
+   "Antiquarius Johan Hadorph": 1
+  },
+  "n_full": 1,
+  "n_bare": 0,
+  "context_year": null,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1933a": {
+    "forms": {
+     "Antiquarius Johan Hadorph": 1
+    },
+    "names": {
+     "Antiquarius Johan Hadorph": 1
+    },
+    "n_full": 1,
+    "n_bare": 0,
+    "units": [
+     "u01429"
+    ],
+    "years": {}
+   }
+  }
+ },
+ {
   "id": "pers-hadorph-daniel",
   "name": "Daniel Hadorph",
   "surname": "Hadorph",
@@ -114329,7 +114181,7 @@
   },
   "n_full": 2,
   "n_bare": 0,
-  "n_ambiguous": 77,
+  "n_ambiguous": 76,
   "context_year": 1689,
   "candidates": [
    {
@@ -114357,7 +114209,7 @@
     },
     "n_full": 2,
     "n_bare": 0,
-    "n_ambiguous": 77,
+    "n_ambiguous": 76,
     "units": [
      "u00300"
     ],
@@ -114425,7 +114277,7 @@
   "surname": "Hadorph",
   "forms": {
    "Johan Hadorph": 21,
-   "Hadorphs": 177,
+   "Hadorphs": 178,
    "Hadorph": 500,
    "Monsieur Hadorphi": 2,
    "JOHAN HADORPH": 1,
@@ -114436,7 +114288,7 @@
    "Hadorphi": 1
   },
   "n_full": 29,
-  "n_bare": 681,
+  "n_bare": 682,
   "context_year": 1675,
   "candidates": [
    {
@@ -114557,7 +114409,7 @@
      "Johan Hadorphs": 1,
      "Joh. Hadorph": 1,
      "Hadorph": 278,
-     "Hadorphs": 90,
+     "Hadorphs": 91,
      "Monsieur Hadorphi": 1,
      "Hadorph Sparfwenfeldt": 1
     },
@@ -114566,7 +114418,8 @@
      "Joh. Hadorph": 1
     },
     "n_full": 10,
-    "n_bare": 370,
+    "n_bare": 371,
+    "bare_probable": 371,
     "units": [
      "u00017",
      "u00018",
@@ -114608,6 +114461,7 @@
      "u00294",
      "u00297",
      "u00299",
+     "u00303",
      "u00311",
      "u00314",
      "u00315",
@@ -114705,6 +114559,7 @@
      "u01830",
      "u01832",
      "u01848",
+     "u01851",
      "u01891",
      "u01893",
      "u01895",
@@ -114781,7 +114636,7 @@
      "u02431",
      "u02432",
      "u02441",
-     "u02450"
+     "u02451"
     ],
     "years": {
      "1300": 1,
@@ -114799,7 +114654,7 @@
      "1551": 1,
      "1554": 1,
      "1570": 1,
-     "1584": 1,
+     "1584": 2,
      "1600": 10,
      "1611": 2,
      "1620": 3,
@@ -114815,15 +114670,15 @@
      "1647": 1,
      "1648": 2,
      "1650": 1,
-     "1651": 2,
+     "1651": 4,
      "1652": 1,
      "1655": 1,
      "1658": 2,
      "1660": 2,
      "1661": 1,
-     "1662": 3,
+     "1662": 4,
      "1664": 2,
-     "1665": 8,
+     "1665": 9,
      "1666": 24,
      "1667": 19,
      "1668": 29,
@@ -114847,7 +114702,7 @@
      "1686": 11,
      "1687": 20,
      "1688": 16,
-     "1689": 15,
+     "1689": 16,
      "1690": 8,
      "1691": 17,
      "1692": 7,
@@ -115142,7 +114997,7 @@
     },
     "n_full": 5,
     "n_bare": 0,
-    "n_ambiguous": 77,
+    "n_ambiguous": 76,
     "units": [
      "u00018",
      "u00023"
@@ -115155,7 +115010,7 @@
     }
    }
   },
-  "n_ambiguous": 77
+  "n_ambiguous": 76
  },
  {
   "id": "pers-hadorphij-johannes",
@@ -116486,44 +116341,6 @@
   }
  },
  {
-  "id": "pers-hallen-berg-jonas",
-  "name": "Jonas Hallen-berg",
-  "surname": "Hallen-berg",
-  "forms": {
-   "Jonas Hallen-berg": 1,
-   "Hallen-berg": 1
-  },
-  "n_full": 1,
-  "n_bare": 1,
-  "context_year": 1818,
-  "candidates": [],
-  "wikidata": null,
-  "status": "none",
-  "manuscripta": null,
-  "vols": {
-   "1943b": {
-    "forms": {
-     "Jonas Hallen-berg": 1,
-     "Hallen-berg": 1
-    },
-    "names": {
-     "Jonas Hallen-berg": 1
-    },
-    "n_full": 1,
-    "n_bare": 1,
-    "units": [
-     "u00251",
-     "u01056"
-    ],
-    "years": {
-     "1738": 1,
-     "1818": 1,
-     "1819": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-hallenberg-c",
   "name": "C. R. Hallenberg",
   "surname": "Hallenberg",
@@ -116539,7 +116356,7 @@
   },
   "n_full": 4,
   "n_bare": 26,
-  "n_ambiguous": 337,
+  "n_ambiguous": 338,
   "context_year": 1824,
   "candidates": [],
   "wikidata": null,
@@ -116557,7 +116374,7 @@
     },
     "n_full": 3,
     "n_bare": 0,
-    "n_ambiguous": 337,
+    "n_ambiguous": 338,
     "units": [
      "u01084",
      "u01368"
@@ -116675,12 +116492,12 @@
   "name": "Jonas Hallenberg",
   "surname": "HALLENBERG",
   "forms": {
-   "Jonas Hallenberg": 4,
+   "Jonas Hallenberg": 5,
    "Jonas Hallenbergs": 1
   },
-  "n_full": 5,
+  "n_full": 6,
   "n_bare": 0,
-  "context_year": 1816,
+  "context_year": 1817,
   "status": "auto",
   "candidates": [
    {
@@ -116699,29 +116516,33 @@
   "vols": {
    "1943b": {
     "forms": {
-     "Jonas Hallenberg": 4,
+     "Jonas Hallenberg": 5,
      "Jonas Hallenbergs": 1
     },
     "names": {
-     "Jonas Hallenberg": 5
+     "Jonas Hallenberg": 6
     },
-    "n_full": 5,
+    "n_full": 6,
     "n_bare": 0,
-    "n_ambiguous": 337,
+    "n_ambiguous": 338,
     "units": [
      "u00502",
      "u01022",
+     "u01056",
      "u01079",
      "u01393"
     ],
     "years": {
+     "1738": 1,
      "1816": 1,
-     "1817": 1
+     "1817": 1,
+     "1818": 1,
+     "1819": 1
     }
    }
   },
-  "manuscripta": null,
-  "n_ambiguous": 337
+  "manuscripta": "https://www.manuscripta.se/person/102547",
+  "n_ambiguous": 338
  },
  {
   "id": "pers-hallenberg-k",
@@ -118764,11 +118585,12 @@
   "name": "Harald",
   "surname": "Harald",
   "forms": {
+   "Harald": 1,
    "Konung Harald": 1,
    "Haralds": 1
   },
   "n_full": 0,
-  "n_bare": 2,
+  "n_bare": 3,
   "context_year": 1731,
   "candidates": [
    {
@@ -118811,15 +118633,17 @@
   "vols": {
    "1935": {
     "forms": {
+     "Harald": 1,
      "Konung Harald": 1,
      "Haralds": 1
     },
     "names": {
-     "Harald": 2
+     "Harald": 3
     },
     "n_full": 0,
-    "n_bare": 2,
+    "n_bare": 3,
     "units": [
+     "u00191",
      "u00211",
      "u02044"
     ],
@@ -125998,36 +125822,6 @@
   "manuscripta": null
  },
  {
-  "id": "pers-hil",
-  "name": "Hil",
-  "surname": "Hil",
-  "forms": {
-   "Hil": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": null,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1944": {
-    "forms": {
-     "Hil": 1
-    },
-    "names": {
-     "Hil": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u01482"
-    ],
-    "years": {}
-   }
-  }
- },
- {
   "id": "pers-hilde-harald",
   "name": "Harald Hilde",
   "surname": "Hilde",
@@ -126071,7 +125865,7 @@
   },
   "n_full": 20,
   "n_bare": 0,
-  "n_ambiguous": 80,
+  "n_ambiguous": 81,
   "context_year": 1814,
   "candidates": [
    {
@@ -126200,7 +125994,7 @@
     },
     "n_full": 11,
     "n_bare": 0,
-    "n_ambiguous": 72,
+    "n_ambiguous": 73,
     "units": [
      "u00046",
      "u00314",
@@ -126238,7 +126032,7 @@
   },
   "n_full": 36,
   "n_bare": 13,
-  "n_ambiguous": 80,
+  "n_ambiguous": 81,
   "context_year": 1815,
   "candidates": [
    {
@@ -126427,7 +126221,7 @@
     },
     "n_full": 19,
     "n_bare": 0,
-    "n_ambiguous": 72,
+    "n_ambiguous": 73,
     "units": [
      "u00030",
      "u00044",
@@ -126579,7 +126373,7 @@
     },
     "n_full": 3,
     "n_bare": 0,
-    "n_ambiguous": 72,
+    "n_ambiguous": 73,
     "units": [
      "u00251",
      "u00546",
@@ -126594,7 +126388,7 @@
     }
    }
   },
-  "n_ambiguous": 72
+  "n_ambiguous": 73
  },
  {
   "id": "pers-hildebrand-jacobina",
@@ -126804,7 +126598,7 @@
     },
     "n_full": 2,
     "n_bare": 0,
-    "n_ambiguous": 72,
+    "n_ambiguous": 73,
     "units": [
      "u00164",
      "u00492"
@@ -126817,7 +126611,7 @@
     }
    }
   },
-  "n_ambiguous": 80
+  "n_ambiguous": 81
  },
  {
   "id": "pers-hilderich",
@@ -128431,10 +128225,10 @@
   "surname": "Hof",
   "forms": {
    "Herr Krigs Hof": 1,
-   "Herr Hof": 2
+   "Herr Hof": 1
   },
   "n_full": 1,
-  "n_bare": 2,
+  "n_bare": 1,
   "context_year": 1826,
   "candidates": [],
   "wikidata": null,
@@ -128444,17 +128238,16 @@
    "1944": {
     "forms": {
      "Herr Krigs Hof": 1,
-     "Herr Hof": 2
+     "Herr Hof": 1
     },
     "names": {
      "Krigs Hof": 1
     },
     "n_full": 1,
-    "n_bare": 2,
+    "n_bare": 1,
     "units": [
      "u00468",
-     "u00639",
-     "u01192"
+     "u00639"
     ],
     "years": {
      "1822": 2,
@@ -128634,11 +128427,11 @@
   "name": "HofCantzleren",
   "surname": "HofCantzleren",
   "forms": {
-   "Herr HofCantzleren": 5,
+   "Herr HofCantzleren": 6,
    "herr Baron HofCantzleren": 1
   },
   "n_full": 0,
-  "n_bare": 6,
+  "n_bare": 7,
   "context_year": 1751,
   "candidates": [],
   "wikidata": null,
@@ -128647,13 +128440,13 @@
   "vols": {
    "1935": {
     "forms": {
-     "Herr HofCantzleren": 2
+     "Herr HofCantzleren": 3
     },
     "names": {
-     "HofCantzleren": 2
+     "HofCantzleren": 3
     },
     "n_full": 0,
-    "n_bare": 2,
+    "n_bare": 3,
     "units": [
      "u01110",
      "u01142"
@@ -132744,43 +132537,6 @@
   }
  },
  {
-  "id": "pers-hålland",
-  "name": "Hålland",
-  "surname": "Hålland",
-  "forms": {
-   "Hålland": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1675,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933b": {
-    "forms": {
-     "Hålland": 1
-    },
-    "names": {
-     "Hålland": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u00928"
-    ],
-    "years": {
-     "1673": 1,
-     "1674": 3,
-     "1675": 3,
-     "1680": 2,
-     "1682": 1,
-     "1687": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-hård-eric",
   "name": "Eric Hård",
   "surname": "Hård",
@@ -134260,11 +134016,11 @@
   "name": "Fredrik I",
   "surname": "I",
   "forms": {
-   "Fredrik I": 12
+   "Fredrik I": 13
   },
-  "n_full": 12,
+  "n_full": 13,
   "n_bare": 0,
-  "context_year": 1740,
+  "context_year": 1731,
   "candidates": [
    {
     "qid": "Q52932",
@@ -134295,27 +134051,31 @@
   "vols": {
    "1935": {
     "forms": {
-     "Fredrik I": 5
+     "Fredrik I": 6
     },
     "names": {
-     "Fredrik I": 5
+     "Fredrik I": 6
     },
-    "n_full": 5,
+    "n_full": 6,
     "n_bare": 0,
     "units": [
      "u00949",
      "u01092",
+     "u01655",
      "u01735",
      "u01761",
      "u01914"
     ],
     "years": {
      "1438": 1,
+     "1693": 1,
+     "1696": 1,
+     "1719": 2,
      "1724": 2,
-     "1726": 2,
+     "1726": 4,
      "1729": 2,
      "1730": 1,
-     "1731": 2,
+     "1731": 3,
      "1744": 1,
      "1756": 1
     }
@@ -145337,40 +145097,6 @@
   }
  },
  {
-  "id": "pers-jomkil",
-  "name": "Jomkil",
-  "surname": "Jomkil",
-  "forms": {
-   "Jomkil": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1710,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1935": {
-    "forms": {
-     "Jomkil": 1
-    },
-    "names": {
-     "Jomkil": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u00811"
-    ],
-    "years": {
-     "1702": 1,
-     "1710": 1,
-     "1719": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-jon",
   "name": "Jon",
   "surname": "Jon",
@@ -150904,6 +150630,41 @@
     "years": {
      "1700": 1,
      "1786": 1
+    }
+   }
+  }
+ },
+ {
+  "id": "pers-kallsefnis-thorfins",
+  "name": "Thorfins Kallsefnis",
+  "surname": "Kallsefnis",
+  "forms": {
+   "Thorfins Kallsefnis": 1
+  },
+  "n_full": 1,
+  "n_bare": 0,
+  "context_year": 1651,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1933a": {
+    "forms": {
+     "Thorfins Kallsefnis": 1
+    },
+    "names": {
+     "Thorfins Kallsefnis": 1
+    },
+    "n_full": 1,
+    "n_bare": 0,
+    "units": [
+     "u01851"
+    ],
+    "years": {
+     "1584": 1,
+     "1651": 2,
+     "1662": 1,
+     "1665": 1
     }
    }
   }
@@ -160553,40 +160314,6 @@
   }
  },
  {
-  "id": "pers-käll",
-  "name": "Käll",
-  "surname": "Käll",
-  "forms": {
-   "Käll": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1759,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1936": {
-    "forms": {
-     "Käll": 1
-    },
-    "names": {
-     "Käll": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u00686"
-    ],
-    "years": {
-     "1717": 1,
-     "1759": 1,
-     "1760": 2
-    }
-   }
-  }
- },
- {
   "id": "pers-källa-heliga",
   "name": "Heliga Kors källa",
   "surname": "källa",
@@ -160619,6 +160346,40 @@
      "1726": 1,
      "1741": 1,
      "1782": 1
+    }
+   }
+  }
+ },
+ {
+  "id": "pers-källström",
+  "name": "Källström",
+  "surname": "Källström",
+  "forms": {
+   "Källström": 1
+  },
+  "n_full": 0,
+  "n_bare": 1,
+  "context_year": 1759,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1936": {
+    "forms": {
+     "Källström": 1
+    },
+    "names": {
+     "Källström": 1
+    },
+    "n_full": 0,
+    "n_bare": 1,
+    "units": [
+     "u00686"
+    ],
+    "years": {
+     "1717": 1,
+     "1759": 1,
+     "1760": 2
     }
    }
   }
@@ -161847,38 +161608,6 @@
   }
  },
  {
-  "id": "pers-lager",
-  "name": "Lager",
-  "surname": "Lager",
-  "forms": {
-   "Lager": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1773,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1936": {
-    "forms": {
-     "Lager": 1
-    },
-    "names": {
-     "Lager": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u03471"
-    ],
-    "years": {
-     "1773": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-lagerberg",
   "name": "Lagerberg",
   "surname": "Lagerberg",
@@ -162087,11 +161816,11 @@
   "name": "Lagerbring",
   "surname": "Lagerbring",
   "forms": {
-   "Lagerbring": 20,
+   "Lagerbring": 21,
    "Lagerbrings": 2
   },
   "n_full": 0,
-  "n_bare": 22,
+  "n_bare": 23,
   "context_year": 1773,
   "status": "auto",
   "candidates": [
@@ -162141,14 +161870,14 @@
    },
    "1936": {
     "forms": {
-     "Lagerbring": 15,
+     "Lagerbring": 16,
      "Lagerbrings": 2
     },
     "names": {
-     "Lagerbring": 17
+     "Lagerbring": 18
     },
     "n_full": 0,
-    "n_bare": 17,
+    "n_bare": 18,
     "units": [
      "u02293",
      "u02409",
@@ -162159,6 +161888,7 @@
      "u03131",
      "u03182",
      "u03468",
+     "u03471",
      "u03475",
      "u03522",
      "u03527",
@@ -162180,7 +161910,7 @@
      "1756": 1,
      "1758": 1,
      "1769": 2,
-     "1773": 5,
+     "1773": 6,
      "1774": 1,
      "1776": 1,
      "1780": 1,
@@ -164327,6 +164057,7 @@
      "1500": 1,
      "1525": 1,
      "1536": 1,
+     "1600": 1,
      "1658": 1,
      "1731": 1,
      "1751": 2,
@@ -166497,52 +166228,15 @@
   "name": "Leijon",
   "surname": "Leijon",
   "forms": {
-   "Leijon": 5
+   "Leijon": 3
   },
   "n_full": 0,
-  "n_bare": 5,
-  "context_year": 1682,
+  "n_bare": 3,
+  "context_year": 1739,
   "status": "none",
   "candidates": [],
   "wikidata": null,
   "vols": {
-   "1933a": {
-    "forms": {
-     "Leijon": 1
-    },
-    "names": {
-     "Leijon": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u01955"
-    ],
-    "years": {
-     "1667": 1,
-     "1673": 1,
-     "1679": 1,
-     "1680": 1,
-     "1682": 1,
-     "1683": 1,
-     "1685": 1,
-     "1689": 1
-    }
-   },
-   "1935": {
-    "forms": {
-     "Leijon": 1
-    },
-    "names": {
-     "Leijon": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u00555"
-    ],
-    "years": {}
-   },
    "1936": {
     "forms": {
      "Leijon": 3
@@ -166790,11 +166484,11 @@
   "surname": "Leijonmarck",
   "forms": {
    "Sven Leijonmarck": 3,
-   "Leijonmarck": 18,
+   "Leijonmarck": 19,
    "Leijonmarcks": 2
   },
   "n_full": 3,
-  "n_bare": 20,
+  "n_bare": 21,
   "context_year": 1684,
   "status": "auto",
   "candidates": [
@@ -166867,14 +166561,14 @@
    "1935": {
     "forms": {
      "Sven Leijonmarck": 1,
-     "Leijonmarck": 12,
+     "Leijonmarck": 13,
      "Leijonmarcks": 2
     },
     "names": {
      "Sven Leijonmarck": 1
     },
     "n_full": 1,
-    "n_bare": 14,
+    "n_bare": 15,
     "units": [
      "u00538",
      "u00539",
@@ -169115,36 +168809,6 @@
   }
  },
  {
-  "id": "pers-lilje-grens",
-  "name": "Lilje-grens",
-  "surname": "Lilje-grens",
-  "forms": {
-   "Lilje-grens": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": null,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1944": {
-    "forms": {
-     "Lilje-grens": 1
-    },
-    "names": {
-     "Lilje-grens": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u01482"
-    ],
-    "years": {}
-   }
-  }
- },
- {
   "id": "pers-liljegren",
   "name": "Liljegren",
   "surname": "Liljegren",
@@ -169302,7 +168966,7 @@
   "forms": {
    "Johan Gustaf Liljegren": 4,
    "J. G. Liljegren": 1,
-   "Liljegrens": 168,
+   "Liljegrens": 169,
    "Liljegren": 462,
    "Amanuens Herr Liljegren": 1,
    "Professor Liljegren": 2,
@@ -169319,7 +168983,7 @@
    "fru Liljegren": 1
   },
   "n_full": 11,
-  "n_bare": 642,
+  "n_bare": 643,
   "context_year": 1828,
   "candidates": [
    {
@@ -169425,7 +169089,7 @@
      "Joh. Liljegren": 1,
      "J. Liljegren": 1,
      "J. G. Liljegrens": 1,
-     "Liljegrens": 158,
+     "Liljegrens": 159,
      "Liljegren": 415,
      "Adlerbeth Liljegren": 1,
      "Herr Professor Liljegren": 3,
@@ -169443,8 +169107,8 @@
      "J. G. Liljegren": 1
     },
     "n_full": 7,
-    "n_bare": 583,
-    "bare_probable": 583,
+    "n_bare": 584,
+    "bare_probable": 584,
     "units": [
      "u00023",
      "u00024",
@@ -171869,11 +171533,10 @@
   "surname": "Lindqvist",
   "forms": {
    "Sune Lindqvist": 4,
-   "Lindqvists": 1,
    "Lindqvist": 1
   },
   "n_full": 4,
-  "n_bare": 2,
+  "n_bare": 1,
   "context_year": 1664,
   "candidates": [
    {
@@ -171895,14 +171558,13 @@
    "1933b": {
     "forms": {
      "Sune Lindqvist": 4,
-     "Lindqvists": 1,
      "Lindqvist": 1
     },
     "names": {
      "Sune Lindqvist": 4
     },
     "n_full": 4,
-    "n_bare": 2,
+    "n_bare": 1,
     "units": [
      "u00673",
      "u01254",
@@ -175629,13 +175291,11 @@
   "name": "Petter Lund",
   "surname": "Lund",
   "forms": {
-   "Mr. Petter Lund": 1,
-   "Lund": 1,
-   "Mr. Lunds": 1
+   "Mr. Petter Lund": 1
   },
   "n_full": 1,
-  "n_bare": 2,
-  "context_year": 1748,
+  "n_bare": 0,
+  "context_year": 1740,
   "candidates": [
    {
     "qid": "Q141927478",
@@ -175666,24 +175326,18 @@
   "vols": {
    "1935": {
     "forms": {
-     "Mr. Petter Lund": 1,
-     "Lund": 1,
-     "Mr. Lunds": 1
+     "Mr. Petter Lund": 1
     },
     "names": {
      "Petter Lund": 1
     },
     "n_full": 1,
-    "n_bare": 2,
+    "n_bare": 0,
     "units": [
-     "u01142",
-     "u01512",
-     "u01633"
+     "u01512"
     ],
     "years": {
-     "1740": 1,
-     "1748": 1,
-     "1752": 1
+     "1740": 1
     }
    }
   }
@@ -175969,12 +175623,12 @@
   "surname": "Lundberg",
   "forms": {
    "Samuel Lundberg": 2,
-   "Lundberg": 80,
+   "Lundberg": 81,
    "Lagman Lundberg": 4,
    "Lundbergs": 14
   },
   "n_full": 2,
-  "n_bare": 98,
+  "n_bare": 99,
   "n_ambiguous": 94,
   "context_year": 1737,
   "candidates": [
@@ -176008,7 +175662,7 @@
    "1935": {
     "forms": {
      "Samuel Lundberg": 2,
-     "Lundberg": 80,
+     "Lundberg": 81,
      "Lagman Lundberg": 4,
      "Lundbergs": 14
     },
@@ -176016,7 +175670,7 @@
      "Samuel Lundberg": 2
     },
     "n_full": 2,
-    "n_bare": 98,
+    "n_bare": 99,
     "units": [
      "u01098",
      "u01114",
@@ -176037,6 +175691,7 @@
      "u01139",
      "u01140",
      "u01141",
+     "u01142",
      "u01143",
      "u01146",
      "u01191",
@@ -176112,10 +175767,10 @@
      "1745": 2,
      "1746": 3,
      "1747": 10,
-     "1748": 2,
+     "1748": 3,
      "1749": 2,
      "1750": 2,
-     "1752": 1,
+     "1752": 2,
      "1784": 1,
      "1797": 1
     }
@@ -176925,6 +176580,36 @@
     "years": {
      "1739": 1
     }
+   }
+  }
+ },
+ {
+  "id": "pers-lunds",
+  "name": "Lunds",
+  "surname": "Lunds",
+  "forms": {
+   "Mr. Lunds": 1
+  },
+  "n_full": 0,
+  "n_bare": 1,
+  "context_year": null,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1935": {
+    "forms": {
+     "Mr. Lunds": 1
+    },
+    "names": {
+     "Lunds": 1
+    },
+    "n_full": 0,
+    "n_bare": 1,
+    "units": [
+     "u01633"
+    ],
+    "years": {}
    }
   }
  },
@@ -177945,41 +177630,6 @@
      "1674": 2,
      "1677": 3,
      "1679": 1
-    }
-   }
-  }
- },
- {
-  "id": "pers-låther",
-  "name": "Låther",
-  "surname": "Låther",
-  "forms": {
-   "Låther": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1631,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1932": {
-    "forms": {
-     "Låther": 1
-    },
-    "names": {
-     "Låther": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u00485"
-    ],
-    "years": {
-     "1624": 1,
-     "1631": 3,
-     "1633": 1,
-     "1634": 1
     }
    }
   }
@@ -181505,10 +181155,10 @@
   "surname": "Maj",
   "forms": {
    "Hans Maj": 30,
-   "Maj": 29
+   "Maj": 28
   },
   "n_full": 30,
-  "n_bare": 29,
+  "n_bare": 28,
   "context_year": 1791,
   "candidates": [],
   "wikidata": null,
@@ -181554,13 +181204,13 @@
    "1943a": {
     "forms": {
      "Hans Maj": 19,
-     "Maj": 15
+     "Maj": 14
     },
     "names": {
      "Hans Maj": 19
     },
     "n_full": 19,
-    "n_bare": 15,
+    "n_bare": 14,
     "units": [
      "u00153",
      "u00180",
@@ -181575,7 +181225,6 @@
      "u00835",
      "u00843",
      "u00882",
-     "u01347",
      "u01363",
      "u01364",
      "u01382",
@@ -185681,7 +185330,7 @@
   },
   "n_full": 1,
   "n_bare": 0,
-  "n_ambiguous": 2,
+  "n_ambiguous": 1,
   "context_year": 1799,
   "candidates": [],
   "wikidata": null,
@@ -185697,7 +185346,7 @@
     },
     "n_full": 1,
     "n_bare": 0,
-    "n_ambiguous": 2,
+    "n_ambiguous": 1,
     "units": [
      "u00708"
     ],
@@ -185722,7 +185371,7 @@
   },
   "n_full": 1,
   "n_bare": 0,
-  "n_ambiguous": 2,
+  "n_ambiguous": 1,
   "context_year": 1786,
   "candidates": [],
   "wikidata": null,
@@ -185738,7 +185387,7 @@
     },
     "n_full": 1,
     "n_bare": 0,
-    "n_ambiguous": 2,
+    "n_ambiguous": 1,
     "units": [
      "u00752"
     ],
@@ -186099,13 +185748,13 @@
   "name": "Melander",
   "surname": "Melander",
   "forms": {
-   "Melander": 4,
+   "Melander": 3,
    "Doctor Melanders": 1,
    "Doctor Melander": 1
   },
   "n_full": 0,
-  "n_bare": 6,
-  "context_year": 1761,
+  "n_bare": 5,
+  "context_year": 1731,
   "candidates": [
    {
     "qid": "Q95346472",
@@ -186166,24 +185815,6 @@
      "1500": 1,
      "1731": 2,
      "1734": 1
-    }
-   },
-   "1943b": {
-    "forms": {
-     "Melander": 1
-    },
-    "names": {
-     "Melander": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u00526"
-    ],
-    "years": {
-     "1789": 1,
-     "1802": 1,
-     "1803": 2
     }
    }
   }
@@ -186261,13 +185892,13 @@
   "name": "Melanderhjelm",
   "surname": "Melanderhjelm",
   "forms": {
-   "Melanderhjelm": 25,
+   "Melanderhjelm": 26,
    "Melanderhjelms": 2,
    "Hultén Melanderhjelms": 1
   },
   "n_full": 0,
-  "n_bare": 28,
-  "context_year": 1804,
+  "n_bare": 29,
+  "context_year": 1803,
   "status": "none",
   "candidates": [],
   "wikidata": null,
@@ -186311,15 +185942,15 @@
    },
    "1943b": {
     "forms": {
-     "Melanderhjelm": 21,
+     "Melanderhjelm": 22,
      "Melanderhjelms": 1,
      "Hultén Melanderhjelms": 1
     },
     "names": {
-     "Melanderhjelm": 23
+     "Melanderhjelm": 24
     },
     "n_full": 0,
-    "n_bare": 23,
+    "n_bare": 24,
     "units": [
      "u00100",
      "u00116",
@@ -186328,6 +185959,7 @@
      "u00296",
      "u00350",
      "u00374",
+     "u00526",
      "u00623",
      "u00656",
      "u00794",
@@ -186338,12 +185970,14 @@
     "years": {
      "1700": 1,
      "1786": 1,
+     "1789": 1,
      "1792": 3,
      "1796": 1,
      "1797": 1,
      "1799": 1,
      "1800": 1,
-     "1802": 3,
+     "1802": 4,
+     "1803": 2,
      "1804": 1,
      "1805": 2,
      "1809": 2,
@@ -186970,7 +186604,7 @@
    "Doctor Johan Messenio": 1,
    "JOHANNES MESSENIUS": 1,
    "Johannes Messenius": 4,
-   "Messenius": 112,
+   "Messenius": 113,
    "Bureus Messenius": 1,
    "Messenius’": 1,
    "Johan Messenius": 3,
@@ -186979,8 +186613,8 @@
    "Joh. Messenio": 3
   },
   "n_full": 15,
-  "n_bare": 114,
-  "context_year": 1616,
+  "n_bare": 115,
+  "context_year": 1618,
   "candidates": [
    {
     "qid": "Q1351994",
@@ -187142,7 +186776,7 @@
      "Johan Messenius": 2,
      "Johannes Messenius": 1,
      "Joh. Messenio": 3,
-     "Messenius": 31
+     "Messenius": 32
     },
     "names": {
      "Johanne Messenius": 1,
@@ -187151,7 +186785,7 @@
      "Joh. Messenius": 3
     },
     "n_full": 9,
-    "n_bare": 31,
+    "n_bare": 32,
     "units": [
      "u00040",
      "u00065",
@@ -187171,6 +186805,7 @@
      "u01195",
      "u01217",
      "u01219",
+     "u01228",
      "u01233",
      "u01337",
      "u01340",
@@ -187192,8 +186827,10 @@
      "1615": 10,
      "1616": 4,
      "1630": 1,
+     "1631": 1,
      "1642": 1,
      "1648": 1,
+     "1650": 1,
      "1651": 1,
      "1654": 1,
      "1661": 1,
@@ -202585,11 +202222,10 @@
   "surname": "Olof",
   "forms": {
    "Olof": 8,
-   "Her Olof": 1,
-   "Olofs": 1
+   "Her Olof": 1
   },
   "n_full": 0,
-  "n_bare": 10,
+  "n_bare": 9,
   "context_year": 1611,
   "candidates": [
    {
@@ -202655,27 +202291,22 @@
    "1932": {
     "forms": {
      "Olof": 1,
-     "Her Olof": 1,
-     "Olofs": 1
+     "Her Olof": 1
     },
     "names": {
-     "Olof": 3
+     "Olof": 2
     },
     "n_full": 0,
-    "n_bare": 3,
+    "n_bare": 2,
     "units": [
      "u00065",
-     "u00305",
-     "u00317"
+     "u00305"
     ],
     "years": {
      "1520": 1,
      "1522": 1,
-     "1605": 1,
      "1611": 1,
-     "1612": 1,
-     "1626": 1,
-     "1638": 1
+     "1612": 1
     }
    },
    "1936": {
@@ -205086,39 +204717,6 @@
      "1621": 1,
      "1628": 2,
      "1717": 1
-    }
-   }
-  }
- },
- {
-  "id": "pers-orbis-andreas",
-  "name": "Andreas Bureus’ Orbis",
-  "surname": "Orbis",
-  "forms": {
-   "Andreas Bureus’ Orbis": 1
-  },
-  "n_full": 1,
-  "n_bare": 0,
-  "context_year": 1640,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933b": {
-    "forms": {
-     "Andreas Bureus’ Orbis": 1
-    },
-    "names": {
-     "Andreas Bureus’ Orbis": 1
-    },
-    "n_full": 1,
-    "n_bare": 0,
-    "units": [
-     "u01228"
-    ],
-    "years": {
-     "1631": 1,
-     "1650": 1
     }
    }
   }
@@ -207587,12 +207185,12 @@
   "surname": "Palin",
   "forms": {
    "Nils Gustaf Palin": 1,
-   "Palin": 12,
+   "Palin": 13,
    "Palins": 1
   },
   "n_full": 1,
-  "n_bare": 13,
-  "context_year": 1812,
+  "n_bare": 14,
+  "context_year": 1810,
   "candidates": [
    {
     "qid": "Q6032964",
@@ -207613,15 +207211,16 @@
    "1943b": {
     "forms": {
      "Nils Gustaf Palin": 1,
-     "Palin": 12,
+     "Palin": 13,
      "Palins": 1
     },
     "names": {
      "Nils Gustaf Palin": 1
     },
     "n_full": 1,
-    "n_bare": 13,
+    "n_bare": 14,
     "units": [
+     "u00527",
      "u00625",
      "u00803",
      "u00806",
@@ -207639,9 +207238,13 @@
      "1718": 1,
      "1792": 1,
      "1793": 1,
+     "1803": 1,
+     "1804": 1,
+     "1805": 1,
      "1807": 2,
      "1808": 1,
-     "1810": 3,
+     "1809": 1,
+     "1810": 4,
      "1811": 1,
      "1812": 2,
      "1815": 1,
@@ -209543,36 +209146,6 @@
   }
  },
  {
-  "id": "pers-pe-johannes",
-  "name": "Johan Pe",
-  "surname": "Pe",
-  "forms": {
-   "Johan Pe": 1
-  },
-  "n_full": 1,
-  "n_bare": 0,
-  "context_year": null,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933a": {
-    "forms": {
-     "Johan Pe": 1
-    },
-    "names": {
-     "Johan Pe": 1
-    },
-    "n_full": 1,
-    "n_bare": 0,
-    "units": [
-     "u00302"
-    ],
-    "years": {}
-   }
-  }
- },
- {
   "id": "pers-peccavi",
   "name": "Peccavi",
   "surname": "Peccavi",
@@ -210356,12 +209929,12 @@
   "name": "Johan Peringer",
   "surname": "Peringer",
   "forms": {
-   "Johan Peringer": 19,
+   "Johan Peringer": 20,
    "Peringer": 39,
    "Peringers": 6,
    "Assessor Johan Peringers": 1
   },
-  "n_full": 20,
+  "n_full": 21,
   "n_bare": 45,
   "context_year": 1685,
   "candidates": [
@@ -210405,17 +209978,18 @@
   "vols": {
    "1933a": {
     "forms": {
-     "Johan Peringer": 11,
+     "Johan Peringer": 12,
      "Peringer": 9,
      "Peringers": 2
     },
     "names": {
-     "Johan Peringer": 11
+     "Johan Peringer": 12
     },
-    "n_full": 11,
+    "n_full": 12,
     "n_bare": 11,
     "bare_probable": 11,
     "units": [
+     "u00302",
      "u00303",
      "u00308",
      "u00311",
@@ -211300,7 +210874,7 @@
   "surname": "Peringskiöld",
   "forms": {
    "Johan Fredrik Peringskiöld": 2,
-   "Peringskiöld": 26,
+   "Peringskiöld": 27,
    "Peringskiölds": 3,
    "Johan Peringskiölds": 2,
    "JOHAN PERINGSKIÖLD": 1,
@@ -211314,8 +210888,8 @@
    "Johan Fredrich Peringskiölds": 1
   },
   "n_full": 41,
-  "n_bare": 29,
-  "context_year": 1700,
+  "n_bare": 30,
+  "context_year": 1699,
   "candidates": [
    {
     "qid": "Q3481543",
@@ -211336,14 +210910,14 @@
    "1933b": {
     "forms": {
      "Johan Fredrik Peringskiöld": 1,
-     "Peringskiöld": 10,
+     "Peringskiöld": 11,
      "Peringskiölds": 3
     },
     "names": {
      "Johan Fredrik Peringskiöld": 1
     },
     "n_full": 1,
-    "n_bare": 13,
+    "n_bare": 14,
     "units": [
      "u00612",
      "u00616",
@@ -211353,6 +210927,7 @@
      "u00729",
      "u00739",
      "u00916",
+     "u01035",
      "u01069",
      "u01219",
      "u01469"
@@ -211367,13 +210942,14 @@
      "1668": 2,
      "1670": 2,
      "1672": 1,
+     "1679": 1,
      "1682": 2,
      "1685": 1,
      "1687": 1,
      "1690": 3,
      "1691": 1,
      "1692": 1,
-     "1693": 3,
+     "1693": 4,
      "1694": 1,
      "1695": 1,
      "1697": 2,
@@ -218111,14 +217687,14 @@
   "surname": "Prael",
   "forms": {
    "Peter Prael": 3,
-   "Prael": 28,
+   "Prael": 27,
    "amanuensis Prael": 1,
    "Praels": 5,
    "Assessor Praels": 1,
    "herr Prael": 1
   },
   "n_full": 3,
-  "n_bare": 36,
+  "n_bare": 35,
   "context_year": 1758,
   "candidates": [],
   "wikidata": null,
@@ -218147,7 +217723,7 @@
    "1936": {
     "forms": {
      "Peter Prael": 2,
-     "Prael": 25,
+     "Prael": 24,
      "amanuensis Prael": 1,
      "Praels": 5,
      "Assessor Praels": 1,
@@ -218157,8 +217733,8 @@
      "Peter Prael": 2
     },
     "n_full": 2,
-    "n_bare": 33,
-    "bare_probable": 33,
+    "n_bare": 32,
+    "bare_probable": 32,
     "units": [
      "u00599",
      "u00666",
@@ -218167,7 +217743,6 @@
      "u00690",
      "u00753",
      "u00756",
-     "u00762",
      "u00763",
      "u00765",
      "u00768",
@@ -222400,6 +221975,36 @@
   }
  },
  {
+  "id": "pers-raphaëls",
+  "name": "Raphaëls",
+  "surname": "Raphaëls",
+  "forms": {
+   "Raphaëls": 1
+  },
+  "n_full": 0,
+  "n_bare": 1,
+  "context_year": null,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1943a": {
+    "forms": {
+     "Raphaëls": 1
+    },
+    "names": {
+     "Raphaëls": 1
+    },
+    "n_full": 0,
+    "n_bare": 1,
+    "units": [
+     "u01100"
+    ],
+    "years": {}
+   }
+  }
+ },
+ {
   "id": "pers-rappe-carolus",
   "name": "Carl Rappe",
   "surname": "Rappe",
@@ -224969,11 +224574,11 @@
   "surname": "Resenius",
   "forms": {
    "Peder Resenius": 1,
-   "Resenius": 4,
+   "Resenius": 5,
    "Petrus Resenius": 1
   },
   "n_full": 2,
-  "n_bare": 4,
+  "n_bare": 5,
   "context_year": 1666,
   "candidates": [],
   "wikidata": null,
@@ -224983,13 +224588,13 @@
    "1932": {
     "forms": {
      "Peder Resenius": 1,
-     "Resenius": 1
+     "Resenius": 2
     },
     "names": {
      "Peder Resenius": 1
     },
     "n_full": 1,
-    "n_bare": 1,
+    "n_bare": 2,
     "units": [
      "u00595"
     ],
@@ -226153,7 +225758,7 @@
   ],
   "wikidata": "Q6070075",
   "status": "auto",
-  "manuscripta": null,
+  "manuscripta": "https://www.manuscripta.se/person/102594",
   "vols": {
    "1943a": {
     "forms": {
@@ -230861,12 +230466,12 @@
   "name": "Rosenberg",
   "surname": "Rosenberg",
   "forms": {
-   "Rosenberg": 45,
+   "Rosenberg": 46,
    "Cantzli Rådet Rosenberg": 1,
    "Rosenberg Ristells": 1
   },
   "n_full": 0,
-  "n_bare": 47,
+  "n_bare": 48,
   "context_year": 1789,
   "candidates": [
    {
@@ -230903,15 +230508,15 @@
    },
    "1943a": {
     "forms": {
-     "Rosenberg": 44,
+     "Rosenberg": 45,
      "Cantzli Rådet Rosenberg": 1,
      "Rosenberg Ristells": 1
     },
     "names": {
-     "Rosenberg": 46
+     "Rosenberg": 47
     },
     "n_full": 0,
-    "n_bare": 46,
+    "n_bare": 47,
     "units": [
      "u00111",
      "u00116",
@@ -230932,6 +230537,7 @@
      "u00526",
      "u00639",
      "u00766",
+     "u00779",
      "u00782",
      "u00846",
      "u00852",
@@ -231737,7 +231343,7 @@
    "Baron Schering Rosenhane": 1,
    "Schering Rosenhane": 7,
    "Herr Baron Rosenhane": 7,
-   "Baron Rosenhane": 15,
+   "Baron Rosenhane": 14,
    "Rosenhane": 53,
    "Herr Baron Rosenhanes": 1,
    "Rosenhanes": 15,
@@ -231749,7 +231355,7 @@
    "Friherre Schering Rosenhanes": 1
   },
   "n_full": 11,
-  "n_bare": 99,
+  "n_bare": 98,
   "n_ambiguous": 11,
   "context_year": 1804,
   "candidates": [
@@ -231855,7 +231461,7 @@
    "1943b": {
     "forms": {
      "Schering Rosenhane": 1,
-     "Baron Rosenhane": 14,
+     "Baron Rosenhane": 13,
      "Rosenhane": 41,
      "Rosenhanes": 10,
      "Herr Baron Rosenhane": 2,
@@ -231868,7 +231474,7 @@
      "Schering Rosenhane": 1
     },
     "n_full": 1,
-    "n_bare": 74,
+    "n_bare": 73,
     "units": [
      "u00032",
      "u00057",
@@ -231895,7 +231501,6 @@
      "u00427",
      "u00428",
      "u00449",
-     "u00468",
      "u00469",
      "u00472",
      "u00526",
@@ -231946,7 +231551,7 @@
      "1801": 8,
      "1802": 6,
      "1803": 4,
-     "1804": 10,
+     "1804": 9,
      "1805": 5,
      "1806": 4,
      "1807": 2,
@@ -233086,7 +232691,7 @@
    "Olof Rudbeck": 16,
    "Olaus Rudbeck": 12,
    "Rudbeck": 324,
-   "Rudbecks": 75,
+   "Rudbecks": 76,
    "hr Olaus Rudbeck": 1,
    "Herr Professor Rudbeck": 1,
    "Olao Rudbeck": 2,
@@ -233095,7 +232700,7 @@
    "Professor Rudbeck": 1
   },
   "n_full": 35,
-  "n_bare": 402,
+  "n_bare": 403,
   "context_year": 1676,
   "candidates": [
    {
@@ -233297,7 +232902,7 @@
      "1655": 1,
      "1656": 1,
      "1658": 1,
-     "1660": 1,
+     "1660": 2,
      "1661": 1,
      "1662": 3,
      "1663": 1,
@@ -233527,7 +233132,7 @@
      "Olof Rudbecks": 1,
      "Olaus Rudbeck": 1,
      "Rudbeck": 66,
-     "Rudbecks": 18,
+     "Rudbecks": 19,
      "Professor Rudbeck": 1
     },
     "names": {
@@ -233535,8 +233140,8 @@
      "Olaus Rudbeck": 1
     },
     "n_full": 8,
-    "n_bare": 85,
-    "bare_probable": 85,
+    "n_bare": 86,
+    "bare_probable": 86,
     "units": [
      "u00020",
      "u00025",
@@ -237346,41 +236951,6 @@
   "manuscripta": null
  },
  {
-  "id": "pers-rydz",
-  "name": "Rydz",
-  "surname": "Rydz",
-  "forms": {
-   "Rydz": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1631,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1932": {
-    "forms": {
-     "Rydz": 1
-    },
-    "names": {
-     "Rydz": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u00485"
-    ],
-    "years": {
-     "1624": 1,
-     "1631": 3,
-     "1633": 1,
-     "1634": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-ryk",
   "name": "Ryk",
   "surname": "Ryk",
@@ -237595,40 +237165,6 @@
     ],
     "years": {
      "1828": 1
-    }
-   }
-  }
- },
- {
-  "id": "pers-rätten-härolda",
-  "name": "Härolda Rätten",
-  "surname": "Rätten",
-  "forms": {
-   "Härolda Rätten": 1
-  },
-  "n_full": 1,
-  "n_bare": 0,
-  "context_year": 1759,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1936": {
-    "forms": {
-     "Härolda Rätten": 1
-    },
-    "names": {
-     "Härolda Rätten": 1
-    },
-    "n_full": 1,
-    "n_bare": 0,
-    "units": [
-     "u00686"
-    ],
-    "years": {
-     "1717": 1,
-     "1759": 1,
-     "1760": 2
     }
    }
   }
@@ -238109,13 +237645,14 @@
    "herr Cancellie Rådet": 2,
    "Rådet": 1,
    "Herr Cantzlie Rådet": 6,
+   "Cantzlie Rådet": 1,
    "herr Cantzlie Rådet": 10,
    "Herr Cancellie Rådet": 3,
    "Herr Cantzli Rådet": 1,
    "herr Cantzli Rådet": 1
   },
   "n_full": 5,
-  "n_bare": 24,
+  "n_bare": 25,
   "n_ambiguous": 6,
   "context_year": 1760,
   "candidates": [],
@@ -238130,6 +237667,7 @@
      "herr Cancellie Rådet": 2,
      "Rådet": 1,
      "Herr Cantzlie Rådet": 6,
+     "Cantzlie Rådet": 1,
      "herr Cantzlie Rådet": 10,
      "Herr Cancellie Rådet": 3,
      "Herr Cantzli Rådet": 1,
@@ -238140,12 +237678,13 @@
      "R. Rådet": 1
     },
     "n_full": 4,
-    "n_bare": 24,
+    "n_bare": 25,
     "units": [
      "u00243",
      "u00594",
      "u00595",
      "u00674",
+     "u00686",
      "u00733",
      "u00780",
      "u01350",
@@ -238163,12 +237702,13 @@
     ],
     "years": {
      "1679": 1,
+     "1717": 1,
      "1725": 1,
      "1755": 1,
      "1757": 2,
      "1758": 2,
-     "1759": 1,
-     "1760": 4,
+     "1759": 2,
+     "1760": 6,
      "1761": 1,
      "1766": 1,
      "1775": 3,
@@ -240087,36 +239627,6 @@
     "n_bare": 0,
     "units": [
      "u01017"
-    ],
-    "years": {}
-   }
-  }
- },
- {
-  "id": "pers-sagoflock",
-  "name": "Sagoflock",
-  "surname": "Sagoflock",
-  "forms": {
-   "Sagoflock": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": null,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1935": {
-    "forms": {
-     "Sagoflock": 1
-    },
-    "names": {
-     "Sagoflock": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u01245"
     ],
     "years": {}
    }
@@ -244310,7 +243820,7 @@
   },
   "n_full": 1,
   "n_bare": 0,
-  "context_year": 1668,
+  "context_year": 1667,
   "status": "skipped",
   "candidates": [],
   "wikidata": null,
@@ -244329,6 +243839,7 @@
     ],
     "years": {
      "1655": 1,
+     "1660": 1,
      "1663": 1,
      "1666": 1,
      "1668": 2,
@@ -247166,39 +246677,6 @@
   }
  },
  {
-  "id": "pers-se-ton-alexander",
-  "name": "Alexander Se-ton",
-  "surname": "Se-ton",
-  "forms": {
-   "Alexander Se-ton": 1
-  },
-  "n_full": 1,
-  "n_bare": 0,
-  "context_year": 1830,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1944": {
-    "forms": {
-     "Alexander Se-ton": 1
-    },
-    "names": {
-     "Alexander Se-ton": 1
-    },
-    "n_full": 1,
-    "n_bare": 0,
-    "units": [
-     "u00063"
-    ],
-    "years": {
-     "1828": 1,
-     "1833": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-seaton-alexander",
   "name": "Alexander Seaton",
   "surname": "Seaton",
@@ -247425,12 +246903,11 @@
   "name": "Secreterare",
   "surname": "Secreterare",
   "forms": {
-   "Secreterare": 1,
    "Herr Secreterare": 1
   },
   "n_full": 0,
-  "n_bare": 2,
-  "context_year": 1735,
+  "n_bare": 1,
+  "context_year": null,
   "candidates": [],
   "wikidata": null,
   "status": "none",
@@ -247438,22 +246915,17 @@
   "vols": {
    "1936": {
     "forms": {
-     "Secreterare": 1,
      "Herr Secreterare": 1
     },
     "names": {
-     "Secreterare": 2
+     "Secreterare": 1
     },
     "n_full": 0,
-    "n_bare": 2,
+    "n_bare": 1,
     "units": [
-     "u00042",
      "u00693"
     ],
-    "years": {
-     "1733": 1,
-     "1737": 1
-    }
+    "years": {}
    }
   }
  },
@@ -248495,7 +247967,7 @@
   "name": "Alexander Seton",
   "surname": "Seton",
   "forms": {
-   "Alexander Seton": 13,
+   "Alexander Seton": 14,
    "Alexander Setons": 11,
    "Hr Alexander Seton": 2,
    "Herr Alexander Seton": 2,
@@ -248506,10 +247978,10 @@
    "Hr Alex. Setons": 1,
    "hr Alex. Seton": 1
   },
-  "n_full": 49,
+  "n_full": 50,
   "n_bare": 0,
   "n_ambiguous": 104,
-  "context_year": 1826,
+  "context_year": 1827,
   "candidates": [
    {
     "qid": "Q27981226",
@@ -248584,7 +248056,7 @@
   "vols": {
    "1944": {
     "forms": {
-     "Alexander Seton": 13,
+     "Alexander Seton": 14,
      "Alexander Setons": 11,
      "Hr Alexander Seton": 2,
      "Herr Alexander Seton": 2,
@@ -248596,14 +248068,15 @@
      "hr Alex. Seton": 1
     },
     "names": {
-     "Alexander Seton": 28,
+     "Alexander Seton": 29,
      "Alexander Baron Seton": 3,
      "Alex. Seton": 18
     },
-    "n_full": 49,
+    "n_full": 50,
     "n_bare": 0,
     "n_ambiguous": 104,
     "units": [
+     "u00063",
      "u00508",
      "u00509",
      "u00511",
@@ -248651,11 +248124,12 @@
      "1825": 1,
      "1826": 7,
      "1827": 5,
-     "1828": 3,
+     "1828": 4,
      "1829": 3,
      "1830": 2,
      "1831": 2,
      "1832": 2,
+     "1833": 1,
      "1837": 1,
      "1839": 1,
      "1847": 1
@@ -252388,13 +251862,13 @@
    "Hr Professor N. H. Sjöborg": 1,
    "N. H. Sjöborgs": 2,
    "Herr Sjöborg": 2,
-   "Sjöborg": 67,
+   "Sjöborg": 68,
    "Sjöborgs": 23,
    "Professor Sjöborg": 4,
    "Herr Professor Sjöborg": 1
   },
   "n_full": 14,
-  "n_bare": 97,
+  "n_bare": 98,
   "n_ambiguous": 99,
   "context_year": 1814,
   "candidates": [
@@ -252421,7 +251895,7 @@
      "Hr Professor N. H. Sjöborg": 1,
      "N. H. Sjöborgs": 2,
      "Herr Sjöborg": 2,
-     "Sjöborg": 67,
+     "Sjöborg": 68,
      "Sjöborgs": 23,
      "Professor Sjöborg": 4,
      "Herr Professor Sjöborg": 1
@@ -252431,7 +251905,7 @@
      "N. H. Sjöborg": 12
     },
     "n_full": 14,
-    "n_bare": 97,
+    "n_bare": 98,
     "units": [
      "u00135",
      "u00723",
@@ -252930,44 +252404,6 @@
      "1734": 1,
      "1736": 1,
      "1739": 1
-    }
-   }
-  }
- },
- {
-  "id": "pers-skaraborgz",
-  "name": "Skaraborgz",
-  "surname": "Skaraborgz",
-  "forms": {
-   "Skaraborgz": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1689,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933b": {
-    "forms": {
-     "Skaraborgz": 1
-    },
-    "names": {
-     "Skaraborgz": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u00905"
-    ],
-    "years": {
-     "1686": 1,
-     "1687": 2,
-     "1689": 1,
-     "1690": 1,
-     "1691": 1,
-     "1692": 1,
-     "1693": 1
     }
    }
   }
@@ -255640,11 +255076,11 @@
   "name": "Orm Snorrasons",
   "surname": "Snorrasons",
   "forms": {
-   "Orm Snorrasons": 16
+   "Orm Snorrasons": 15
   },
-  "n_full": 16,
+  "n_full": 15,
   "n_bare": 0,
-  "context_year": 1663,
+  "context_year": 1665,
   "candidates": [],
   "wikidata": null,
   "status": "none",
@@ -255694,24 +255130,21 @@
    },
    "1933a": {
     "forms": {
-     "Orm Snorrasons": 4
+     "Orm Snorrasons": 3
     },
     "names": {
-     "Orm Snorrasons": 4
+     "Orm Snorrasons": 3
     },
-    "n_full": 4,
+    "n_full": 3,
     "n_bare": 0,
     "units": [
      "u01461",
      "u01675",
-     "u01849",
-     "u01851"
+     "u01849"
     ],
     "years": {
-     "1584": 1,
-     "1651": 3,
-     "1662": 1,
-     "1665": 2,
+     "1651": 1,
+     "1665": 1,
      "1666": 1,
      "1668": 3,
      "1670": 1,
@@ -257921,7 +257354,7 @@
      "u02406",
      "u02407",
      "u02409",
-     "u02450"
+     "u02451"
     ],
     "years": {
      "1630": 1,
@@ -260770,67 +260203,20 @@
   }
  },
  {
-  "id": "pers-starkotter",
-  "name": "Starkotter",
-  "surname": "Starkotter",
-  "forms": {
-   "Starkotter": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": null,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1936": {
-    "forms": {
-     "Starkotter": 1
-    },
-    "names": {
-     "Starkotter": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u02439"
-    ],
-    "years": {}
-   }
-  }
- },
- {
   "id": "pers-stats",
   "name": "Stats",
   "surname": "Stats",
   "forms": {
-   "Hr Stats": 1,
-   "Herr Stats": 13,
+   "Herr Stats": 12,
    "Stats": 1
   },
   "n_full": 0,
-  "n_bare": 15,
-  "context_year": 1734,
+  "n_bare": 13,
+  "context_year": 1742,
   "status": "none",
   "candidates": [],
   "wikidata": null,
   "vols": {
-   "1933a": {
-    "forms": {
-     "Hr Stats": 1
-    },
-    "names": {
-     "Stats": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u01353"
-    ],
-    "years": {
-     "1691": 1
-    }
-   },
    "1935": {
     "forms": {
      "Herr Stats": 1
@@ -260849,20 +260235,19 @@
    },
    "1936": {
     "forms": {
-     "Herr Stats": 6,
+     "Herr Stats": 5,
      "Stats": 1
     },
     "names": {
-     "Stats": 7
+     "Stats": 6
     },
     "n_full": 0,
-    "n_bare": 7,
+    "n_bare": 6,
     "units": [
      "u00722",
      "u00723",
      "u00759",
      "u00766",
-     "u01212",
      "u03161"
     ],
     "years": {
@@ -263310,7 +262695,7 @@
   ],
   "wikidata": "Q440702",
   "status": "auto",
-  "manuscripta": null,
+  "manuscripta": "https://www.manuscripta.se/person/102535",
   "vols": {
    "1932": {
     "forms": {
@@ -264228,7 +263613,7 @@
   },
   "n_full": 2,
   "n_bare": 0,
-  "n_ambiguous": 98,
+  "n_ambiguous": 99,
   "context_year": 1639,
   "candidates": [],
   "wikidata": null,
@@ -264244,7 +263629,7 @@
     },
     "n_full": 2,
     "n_bare": 0,
-    "n_ambiguous": 98,
+    "n_ambiguous": 99,
     "units": [
      "u00808",
      "u00809"
@@ -264609,7 +263994,7 @@
     },
     "n_full": 6,
     "n_bare": 0,
-    "n_ambiguous": 98,
+    "n_ambiguous": 99,
     "units": [
      "u00083",
      "u00461",
@@ -264648,7 +264033,7 @@
     }
    }
   },
-  "n_ambiguous": 98
+  "n_ambiguous": 99
  },
  {
   "id": "pers-stiernhielm-giöran",
@@ -264692,7 +264077,7 @@
   },
   "n_full": 2,
   "n_bare": 0,
-  "n_ambiguous": 98,
+  "n_ambiguous": 99,
   "context_year": null,
   "candidates": [],
   "wikidata": null,
@@ -264709,7 +264094,7 @@
     },
     "n_full": 2,
     "n_bare": 0,
-    "n_ambiguous": 98,
+    "n_ambiguous": 99,
     "units": [
      "u00198",
      "u00286"
@@ -265087,7 +264472,7 @@
   "surname": "Stiernman",
   "forms": {
    "Anders Anton Stiernman": 2,
-   "Stiernman": 38,
+   "Stiernman": 39,
    "Stiernmans": 6,
    "von Stiernman": 6,
    "Anders Anton von Stiernmans": 1,
@@ -265095,8 +264480,8 @@
    "von Stiernmans": 1
   },
   "n_full": 3,
-  "n_bare": 52,
-  "context_year": 1735,
+  "n_bare": 53,
+  "context_year": 1734,
   "candidates": [
    {
     "qid": "Q3739678",
@@ -265117,7 +264502,7 @@
    "1935": {
     "forms": {
      "Anders Anton Stiernman": 2,
-     "Stiernman": 31,
+     "Stiernman": 32,
      "Stiernmans": 4,
      "von Stiernman": 1
     },
@@ -265125,14 +264510,15 @@
      "Anders Anton Stiernman": 2
     },
     "n_full": 2,
-    "n_bare": 36,
-    "bare_probable": 36,
+    "n_bare": 37,
+    "bare_probable": 37,
     "units": [
      "u00161",
      "u00170",
      "u00849",
      "u00886",
      "u00887",
+     "u00928",
      "u00979",
      "u00982",
      "u00991",
@@ -265166,8 +264552,10 @@
      "1720": 1,
      "1721": 1,
      "1722": 3,
-     "1723": 2,
+     "1723": 3,
+     "1724": 1,
      "1725": 1,
+     "1727": 1,
      "1728": 1,
      "1731": 3,
      "1733": 1,
@@ -270828,28 +270216,27 @@
   }
  },
  {
-  "id": "pers-svecia-bergs",
-  "name": "bergs Svecia",
+  "id": "pers-svecia-dahlberg",
+  "name": "Dahlberg Svecia",
   "surname": "Svecia",
   "forms": {
-   "bergs Svecia": 1,
+   "Dahlbergs Svecia": 1,
    "Svecia": 3
   },
   "n_full": 1,
   "n_bare": 3,
   "context_year": 1699,
   "candidates": [],
+  "status": "skipped",
   "wikidata": null,
-  "status": "none",
-  "manuscripta": null,
   "vols": {
    "1935": {
     "forms": {
-     "bergs Svecia": 1,
+     "Dahlbergs Svecia": 1,
      "Svecia": 3
     },
     "names": {
-     "bergs Svecia": 1
+     "Dahlberg Svecia": 1
     },
     "n_full": 1,
     "n_bare": 3,
@@ -270958,11 +270345,11 @@
   "name": "Sveciæ",
   "surname": "Sveciæ",
   "forms": {
-   "Sveciæ": 2
+   "Sveciæ": 3
   },
   "n_full": 0,
-  "n_bare": 2,
-  "context_year": null,
+  "n_bare": 3,
+  "context_year": 1724,
   "status": "none",
   "candidates": [],
   "wikidata": null,
@@ -270980,6 +270367,24 @@
      "u01295"
     ],
     "years": {}
+   },
+   "1935": {
+    "forms": {
+     "Sveciæ": 1
+    },
+    "names": {
+     "Sveciæ": 1
+    },
+    "n_full": 0,
+    "n_bare": 1,
+    "units": [
+     "u00928"
+    ],
+    "years": {
+     "1723": 1,
+     "1724": 1,
+     "1727": 1
+    }
    },
    "1936": {
     "forms": {
@@ -278748,41 +278153,6 @@
   }
  },
  {
-  "id": "pers-thorfins",
-  "name": "Thorfins",
-  "surname": "Thorfins",
-  "forms": {
-   "Thorfins": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1651,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933a": {
-    "forms": {
-     "Thorfins": 1
-    },
-    "names": {
-     "Thorfins": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u01851"
-    ],
-    "years": {
-     "1584": 1,
-     "1651": 2,
-     "1662": 1,
-     "1665": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-thorild",
   "name": "Thorild",
   "surname": "Thorild",
@@ -280173,12 +279543,12 @@
   "surname": "Tihleman",
   "forms": {
    "Georg Frans Tihleman": 4,
-   "Tihlemans": 33,
+   "Tihlemans": 34,
    "Tihleman": 57,
    "TIHLEMANS": 1
   },
   "n_full": 4,
-  "n_bare": 91,
+  "n_bare": 92,
   "context_year": 1800,
   "candidates": [
    {
@@ -280222,7 +279592,7 @@
    "1943b": {
     "forms": {
      "Georg Frans Tihleman": 3,
-     "Tihlemans": 32,
+     "Tihlemans": 33,
      "Tihleman": 56,
      "TIHLEMANS": 1
     },
@@ -280230,7 +279600,7 @@
      "Georg Frans Tihleman": 3
     },
     "n_full": 3,
-    "n_bare": 89,
+    "n_bare": 90,
     "units": [
      "u00025",
      "u00032",
@@ -285394,41 +284764,6 @@
   }
  },
  {
-  "id": "pers-törn",
-  "name": "Törn",
-  "surname": "Törn",
-  "forms": {
-   "Törn": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1821,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1944": {
-    "forms": {
-     "Törn": 1
-    },
-    "names": {
-     "Törn": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u01183"
-    ],
-    "years": {
-     "1816": 1,
-     "1819": 1,
-     "1823": 1,
-     "1826": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-törner-fabian",
   "name": "Fabian Törner",
   "surname": "Törner",
@@ -286982,6 +286317,41 @@
   }
  },
  {
+  "id": "pers-ulphila",
+  "name": "Ulphila",
+  "surname": "Ulphila",
+  "forms": {
+   "Ulphila": 1
+  },
+  "n_full": 0,
+  "n_bare": 1,
+  "context_year": 1669,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1933b": {
+    "forms": {
+     "Ulphila": 1
+    },
+    "names": {
+     "Ulphila": 1
+    },
+    "n_full": 0,
+    "n_bare": 1,
+    "units": [
+     "u00685"
+    ],
+    "years": {
+     "1651": 1,
+     "1668": 1,
+     "1669": 2,
+     "1671": 1
+    }
+   }
+  }
+ },
+ {
   "id": "pers-ulphilas",
   "name": "Ulphilas",
   "surname": "Ulphilas",
@@ -287063,15 +286433,15 @@
   "surname": "Ulrica",
   "forms": {
    "Drottning Lovisa Ulrica": 4,
-   "Ulricas": 1,
+   "Ulricas": 2,
    "Lovisa Ulrica": 19,
    "LOVISA ULRICA": 1,
    "Ulrica": 1,
    "Lovisa Ulricas": 2
   },
   "n_full": 26,
-  "n_bare": 2,
-  "context_year": 1787,
+  "n_bare": 3,
+  "context_year": 1788,
   "candidates": [
    {
     "qid": "Q234251",
@@ -287221,29 +286591,33 @@
     "forms": {
      "Lovisa Ulrica": 3,
      "Lovisa Ulricas": 2,
-     "Drottning Lovisa Ulrica": 1
+     "Drottning Lovisa Ulrica": 1,
+     "Ulricas": 1
     },
     "names": {
      "Lovisa Ulrica": 6
     },
     "n_full": 6,
-    "n_bare": 0,
+    "n_bare": 1,
     "units": [
      "u00074",
      "u00377",
      "u00380",
+     "u00526",
      "u00836",
      "u01010",
      "u01454"
     ],
     "years": {
      "1786": 1,
+     "1789": 1,
      "1793": 1,
      "1798": 1,
      "1799": 1,
      "1800": 1,
      "1801": 1,
-     "1802": 2,
+     "1802": 3,
+     "1803": 2,
      "1816": 1,
      "1822": 1
     }
@@ -287880,12 +287254,12 @@
   "name": "Upland",
   "surname": "Upland",
   "forms": {
-   "Upland": 12,
-   "Uplands": 1
+   "Upland": 13,
+   "Uplands": 3
   },
   "n_full": 0,
-  "n_bare": 13,
-  "context_year": 1681,
+  "n_bare": 16,
+  "context_year": 1682,
   "status": "none",
   "candidates": [],
   "wikidata": null,
@@ -287931,19 +287305,29 @@
    },
    "1935": {
     "forms": {
-     "Upland": 2
+     "Upland": 3,
+     "Uplands": 2
     },
     "names": {
-     "Upland": 2
+     "Upland": 5
     },
     "n_full": 0,
-    "n_bare": 2,
+    "n_bare": 5,
     "units": [
      "u00720",
+     "u00966",
+     "u01447",
+     "u01934",
      "u02008"
     ],
     "years": {
-     "1694": 4
+     "1666": 1,
+     "1694": 4,
+     "1724": 1,
+     "1725": 1,
+     "1726": 1,
+     "1731": 2,
+     "1870": 1
     }
    },
    "1936": {
@@ -288036,42 +287420,6 @@
    }
   },
   "manuscripta": null
- },
- {
-  "id": "pers-uplands",
-  "name": "Uplands",
-  "surname": "Uplands",
-  "forms": {
-   "Uplands": 3
-  },
-  "n_full": 0,
-  "n_bare": 3,
-  "context_year": 1712,
-  "candidates": [],
-  "wikidata": null,
-  "status": "none",
-  "manuscripta": null,
-  "vols": {
-   "1935": {
-    "forms": {
-     "Uplands": 3
-    },
-    "names": {
-     "Uplands": 3
-    },
-    "n_full": 0,
-    "n_bare": 3,
-    "units": [
-     "u00801",
-     "u00966",
-     "u01934"
-    ],
-    "years": {
-     "1700": 1,
-     "1724": 1
-    }
-   }
-  }
  },
  {
   "id": "pers-upsala-attils",
@@ -290061,39 +289409,6 @@
   "manuscripta": null
  },
  {
-  "id": "pers-vere",
-  "name": "Vere",
-  "surname": "Vere",
-  "forms": {
-   "Vere": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": 1675,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1933a": {
-    "forms": {
-     "Vere": 1
-    },
-    "names": {
-     "Vere": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u00252"
-    ],
-    "years": {
-     "1675": 2,
-     "1677": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-verel-olaus",
   "name": "Olai Verel",
   "surname": "Verel",
@@ -290494,7 +289809,7 @@
     },
     "n_full": 11,
     "n_bare": 0,
-    "n_ambiguous": 178,
+    "n_ambiguous": 179,
     "units": [
      "u00017",
      "u00050",
@@ -290713,7 +290028,7 @@
     }
    }
   },
-  "n_ambiguous": 178
+  "n_ambiguous": 179
  },
  {
   "id": "pers-verelius-samuel",
@@ -290772,7 +290087,7 @@
     },
     "n_full": 2,
     "n_bare": 0,
-    "n_ambiguous": 178,
+    "n_ambiguous": 179,
     "units": [
      "u02333"
     ],
@@ -290783,7 +290098,7 @@
    }
   },
   "manuscripta": null,
-  "n_ambiguous": 178
+  "n_ambiguous": 179
  },
  {
   "id": "pers-verelivs-olavs",
@@ -295830,41 +295145,6 @@
   }
  },
  {
-  "id": "pers-wald-schürer",
-  "name": "Schürer von Wald",
-  "surname": "Wald",
-  "forms": {
-   "Schürer von Wald": 1
-  },
-  "n_full": 1,
-  "n_bare": 0,
-  "context_year": 1821,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1944": {
-    "forms": {
-     "Schürer von Wald": 1
-    },
-    "names": {
-     "Schürer von Wald": 1
-    },
-    "n_full": 1,
-    "n_bare": 0,
-    "units": [
-     "u01183"
-    ],
-    "years": {
-     "1816": 1,
-     "1819": 1,
-     "1823": 1,
-     "1826": 1
-    }
-   }
-  }
- },
- {
   "id": "pers-walde",
   "name": "Walde",
   "surname": "Walde",
@@ -296152,12 +295432,12 @@
   "name": "Schürer von Waldheim",
   "surname": "Waldheim",
   "forms": {
-   "Schürer von Waldheim": 4,
+   "Schürer von Waldheim": 5,
    "Waldheim": 1
   },
-  "n_full": 4,
+  "n_full": 5,
   "n_bare": 1,
-  "context_year": 1544,
+  "context_year": 1819,
   "candidates": [],
   "wikidata": null,
   "status": "none",
@@ -296165,23 +295445,28 @@
   "vols": {
    "1944": {
     "forms": {
-     "Schürer von Waldheim": 4,
+     "Schürer von Waldheim": 5,
      "Waldheim": 1
     },
     "names": {
-     "Schürer von Waldheim": 4
+     "Schürer von Waldheim": 5
     },
-    "n_full": 4,
+    "n_full": 5,
     "n_bare": 1,
     "units": [
      "u00300",
+     "u01183",
      "u01270",
      "u01273",
      "u01278",
      "u01301"
     ],
     "years": {
-     "1544": 1
+     "1544": 1,
+     "1816": 1,
+     "1819": 1,
+     "1823": 1,
+     "1826": 1
     }
    }
   }
@@ -297088,12 +296373,12 @@
    "Johan H. Wallman": 1,
    "Wallman": 57,
    "Hr Mag. Wallman": 1,
-   "Wallmans": 17,
+   "Wallmans": 16,
    "Hr Wallman": 1,
    "Lector Wallmans": 1
   },
   "n_full": 7,
-  "n_bare": 79,
+  "n_bare": 78,
   "context_year": 1826,
   "candidates": [
    {
@@ -297161,7 +296446,7 @@
      "Johan H. Wallman": 1,
      "Wallman": 57,
      "Hr Mag. Wallman": 1,
-     "Wallmans": 17,
+     "Wallmans": 16,
      "Hr Wallman": 1,
      "Lector Wallmans": 1
     },
@@ -297171,8 +296456,8 @@
      "Johan H. Wallman": 1
     },
     "n_full": 6,
-    "n_bare": 77,
-    "bare_probable": 77,
+    "n_bare": 76,
+    "bare_probable": 76,
     "units": [
      "u00098",
      "u00099",
@@ -297230,7 +296515,6 @@
      "u01446",
      "u01447",
      "u01457",
-     "u01459",
      "u01504",
      "u01506",
      "u01512"
@@ -297244,8 +296528,7 @@
      "1700": 1,
      "1770": 1,
      "1801": 1,
-     "1807": 1,
-     "1811": 2,
+     "1811": 1,
      "1814": 1,
      "1815": 1,
      "1816": 1,
@@ -297254,7 +296537,7 @@
      "1819": 2,
      "1820": 2,
      "1821": 1,
-     "1822": 8,
+     "1822": 7,
      "1823": 1,
      "1824": 2,
      "1825": 1,
@@ -301609,10 +300892,10 @@
   "surname": "Westius",
   "forms": {
    "Anders Westius": 2,
-   "Westius": 3
+   "Westius": 2
   },
   "n_full": 2,
-  "n_bare": 3,
+  "n_bare": 2,
   "context_year": 1686,
   "candidates": [],
   "wikidata": null,
@@ -301622,14 +300905,14 @@
    "1933a": {
     "forms": {
      "Anders Westius": 2,
-     "Westius": 3
+     "Westius": 2
     },
     "names": {
      "Anders Westius": 2
     },
     "n_full": 2,
-    "n_bare": 3,
-    "bare_probable": 3,
+    "n_bare": 2,
+    "bare_probable": 2,
     "units": [
      "u01294",
      "u01296",
@@ -302090,45 +301373,16 @@
   }
  },
  {
-  "id": "pers-wetter-stedts",
-  "name": "Wetter-stedts",
-  "surname": "Wetter-stedts",
-  "forms": {
-   "Wetter-stedts": 1
-  },
-  "n_full": 0,
-  "n_bare": 1,
-  "context_year": null,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1944": {
-    "forms": {
-     "Wetter-stedts": 1
-    },
-    "names": {
-     "Wetter-stedts": 1
-    },
-    "n_full": 0,
-    "n_bare": 1,
-    "units": [
-     "u01482"
-    ],
-    "years": {}
-   }
-  }
- },
- {
   "id": "pers-wetterstedt",
   "name": "Wetterstedt",
   "surname": "Wetterstedt",
   "forms": {
    "Wetterstedt": 8,
-   "Friherre Wetterstedt": 1
+   "Friherre Wetterstedt": 1,
+   "Wetterstedts": 1
   },
   "n_full": 0,
-  "n_bare": 9,
+  "n_bare": 10,
   "context_year": 1821,
   "candidates": [
    {
@@ -302180,17 +301434,19 @@
    },
    "1944": {
     "forms": {
-     "Wetterstedt": 3
+     "Wetterstedt": 3,
+     "Wetterstedts": 1
     },
     "names": {
-     "Wetterstedt": 3
+     "Wetterstedt": 4
     },
     "n_full": 0,
-    "n_bare": 3,
+    "n_bare": 4,
     "units": [
      "u00035",
      "u00074",
-     "u00086"
+     "u00086",
+     "u01482"
     ],
     "years": {
      "1805": 1,
@@ -302338,7 +301594,7 @@
   "name": "Michael O. Wexionius",
   "surname": "Wexionius",
   "forms": {
-   "Michael O. Wexionius": 1,
+   "Michael O. Wexionius’": 1,
    "Wexionius": 3
   },
   "n_full": 1,
@@ -302362,7 +301618,7 @@
   "vols": {
    "1933b": {
     "forms": {
-     "Michael O. Wexionius": 1,
+     "Michael O. Wexionius’": 1,
      "Wexionius": 3
     },
     "names": {
@@ -303462,10 +302718,10 @@
   "name": "Wij",
   "surname": "Wij",
   "forms": {
-   "Wij": 21
+   "Wij": 22
   },
   "n_full": 0,
-  "n_bare": 21,
+  "n_bare": 22,
   "context_year": 1687,
   "candidates": [],
   "wikidata": null,
@@ -303538,6 +302794,25 @@
      "1848": 1
     }
    },
+   "1933b": {
+    "forms": {
+     "Wij": 1
+    },
+    "names": {
+     "Wij": 1
+    },
+    "n_full": 0,
+    "n_bare": 1,
+    "units": [
+     "u00938"
+    ],
+    "years": {
+     "1683": 2,
+     "1688": 1,
+     "1689": 1,
+     "1690": 1
+    }
+   },
    "1935": {
     "forms": {
      "Wij": 8
@@ -303572,50 +302847,6 @@
      "1731": 1,
      "1735": 1,
      "1740": 1
-    }
-   }
-  }
- },
- {
-  "id": "pers-wij-harald",
-  "name": "Harald Wij",
-  "surname": "Wij",
-  "forms": {
-   "Harald Wij": 1,
-   "Wij": 1
-  },
-  "n_full": 1,
-  "n_bare": 1,
-  "context_year": 1681,
-  "candidates": [],
-  "wikidata": null,
-  "status": "none",
-  "manuscripta": null,
-  "vols": {
-   "1933b": {
-    "forms": {
-     "Harald Wij": 1,
-     "Wij": 1
-    },
-    "names": {
-     "Harald Wij": 1
-    },
-    "n_full": 1,
-    "n_bare": 1,
-    "units": [
-     "u00629",
-     "u00938"
-    ],
-    "years": {
-     "1651": 1,
-     "1666": 1,
-     "1668": 1,
-     "1675": 1,
-     "1679": 1,
-     "1683": 2,
-     "1688": 1,
-     "1689": 1,
-     "1690": 1
     }
    }
   }
@@ -303779,11 +303010,11 @@
   "name": "Harald Wijsing",
   "surname": "Wijsing",
   "forms": {
-   "Harald Wijsings": 2,
+   "Harald Wijsings": 3,
    "Harald Wijsing": 2,
    "Wijsing": 2
   },
-  "n_full": 4,
+  "n_full": 5,
   "n_bare": 2,
   "context_year": 1672,
   "candidates": [],
@@ -303793,32 +303024,36 @@
   "vols": {
    "1933b": {
     "forms": {
-     "Harald Wijsings": 2,
+     "Harald Wijsings": 3,
      "Harald Wijsing": 2,
      "Wijsing": 2
     },
     "names": {
-     "Harald Wijsing": 4
+     "Harald Wijsing": 5
     },
-    "n_full": 4,
+    "n_full": 5,
     "n_bare": 2,
     "units": [
      "u00588",
      "u00619",
+     "u00629",
      "u00647"
     ],
     "years": {
      "1643": 1,
      "1648": 1,
-     "1651": 2,
+     "1651": 3,
      "1655": 2,
+     "1666": 1,
      "1667": 1,
-     "1668": 2,
+     "1668": 3,
      "1670": 2,
      "1672": 4,
      "1673": 2,
      "1674": 1,
+     "1675": 1,
      "1678": 1,
+     "1679": 1,
      "1680": 1,
      "1682": 4,
      "1690": 1,
@@ -303868,45 +303103,6 @@
      "1673": 2,
      "1674": 1,
      "1680": 1
-    }
-   }
-  }
- },
- {
-  "id": "pers-wijsor-grimsonar",
-  "name": "Grimsonar Wijsor",
-  "surname": "Wijsor",
-  "forms": {
-   "Grimsonar Wijsor": 1,
-   "Wijsor": 1
-  },
-  "n_full": 1,
-  "n_bare": 1,
-  "context_year": 1651,
-  "candidates": [],
-  "wikidata": null,
-  "status": "none",
-  "manuscripta": null,
-  "vols": {
-   "1933a": {
-    "forms": {
-     "Grimsonar Wijsor": 1,
-     "Wijsor": 1
-    },
-    "names": {
-     "Grimsonar Wijsor": 1
-    },
-    "n_full": 1,
-    "n_bare": 1,
-    "units": [
-     "u01851",
-     "u02179"
-    ],
-    "years": {
-     "1584": 1,
-     "1651": 2,
-     "1662": 1,
-     "1665": 1
     }
    }
   }
@@ -305188,6 +304384,44 @@
   }
  },
  {
+  "id": "pers-wilske",
+  "name": "Wilske",
+  "surname": "Wilske",
+  "forms": {
+   "Wilske": 1
+  },
+  "n_full": 0,
+  "n_bare": 1,
+  "context_year": 1689,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1933b": {
+    "forms": {
+     "Wilske": 1
+    },
+    "names": {
+     "Wilske": 1
+    },
+    "n_full": 0,
+    "n_bare": 1,
+    "units": [
+     "u00905"
+    ],
+    "years": {
+     "1686": 1,
+     "1687": 2,
+     "1689": 1,
+     "1690": 1,
+     "1691": 1,
+     "1692": 1,
+     "1693": 1
+    }
+   }
+  }
+ },
+ {
   "id": "pers-wilskman",
   "name": "Wilskman",
   "surname": "Wilskman",
@@ -305786,6 +305020,44 @@
     "years": {
      "1821": 1,
      "1822": 2
+    }
+   }
+  }
+ },
+ {
+  "id": "pers-wiste",
+  "name": "Wiste",
+  "surname": "Wiste",
+  "forms": {
+   "Wiste": 1
+  },
+  "n_full": 0,
+  "n_bare": 1,
+  "context_year": 1689,
+  "status": "skipped",
+  "candidates": [],
+  "wikidata": null,
+  "vols": {
+   "1933b": {
+    "forms": {
+     "Wiste": 1
+    },
+    "names": {
+     "Wiste": 1
+    },
+    "n_full": 0,
+    "n_bare": 1,
+    "units": [
+     "u00905"
+    ],
+    "years": {
+     "1686": 1,
+     "1687": 2,
+     "1689": 1,
+     "1690": 1,
+     "1691": 1,
+     "1692": 1,
+     "1693": 1
     }
    }
   }
@@ -306571,40 +305843,6 @@
     ],
     "years": {
      "1695": 1
-    }
-   }
-  }
- },
- {
-  "id": "pers-worms-ole",
-  "name": "Ole Worms",
-  "surname": "Worms",
-  "forms": {
-   "Ole Worms": 1
-  },
-  "n_full": 1,
-  "n_bare": 0,
-  "context_year": 1832,
-  "status": "skipped",
-  "candidates": [],
-  "wikidata": null,
-  "vols": {
-   "1932": {
-    "forms": {
-     "Ole Worms": 1
-    },
-    "names": {
-     "Ole Worms": 1
-    },
-    "n_full": 1,
-    "n_bare": 0,
-    "units": [
-     "u00247"
-    ],
-    "years": {
-     "1809": 1,
-     "1832": 1,
-     "1895": 1
     }
    }
   }
@@ -308966,7 +308204,7 @@
      "u01955",
      "u02219",
      "u02239",
-     "u02450"
+     "u02451"
     ],
     "years": {
      "1626": 1,
@@ -311709,11 +310947,11 @@
   "surname": "Åkerblad",
   "forms": {
    "David Åkerblad": 1,
-   "Åkerblad": 19,
+   "Åkerblad": 20,
    "Hr Åkerblad": 1
   },
   "n_full": 1,
-  "n_bare": 20,
+  "n_bare": 21,
   "context_year": 1809,
   "candidates": [
    {
@@ -311735,14 +310973,14 @@
    "1943b": {
     "forms": {
      "David Åkerblad": 1,
-     "Åkerblad": 19,
+     "Åkerblad": 20,
      "Hr Åkerblad": 1
     },
     "names": {
      "David Åkerblad": 1
     },
     "n_full": 1,
-    "n_bare": 20,
+    "n_bare": 21,
     "units": [
      "u00116",
      "u00125",

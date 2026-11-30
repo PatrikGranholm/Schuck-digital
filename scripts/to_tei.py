@@ -42,7 +42,7 @@ from rapidfuzz import fuzz
 from common import GT, LIBRIS, OCR, ROOT, VOLUMES, img_path
 from manuscripta import isl_key, shelf_key
 from riksarkivet import KANSLI, dlg_key, ra_key
-from regions import _textlayer_paragraphs, dehyphenate, dots_blocks, from_textlayer, read_gt
+from regions import _textlayer_paragraphs, dehyphenate, dots_blocks, from_textlayer, keep_hyphen, read_gt
 
 TEI_NS = "http://www.tei-c.org/ns/1.0"
 SCHEMA = Path("/home/patrik/Oxygen XML Editor 28/frameworks/tei/xml/tei/custom/schema/relaxng/tei_all.rng")
@@ -1279,7 +1279,7 @@ def build(vol):
                     prev = "".join(para).rstrip()
                     para = [prev]
                     if prev.endswith("-") and first_char(x).islower():
-                        para[0] = prev[:-1]
+                        para[0] = prev if keep_hyphen(prev[:-1], x) else prev[:-1]
                         para.append(ph.add(pb.replace("<pb ", '<pb break="no" ', 1)))
                     else:
                         para.append(ph.add(pb))
@@ -1467,7 +1467,7 @@ def build(vol):
                     prev = "".join(para).rstrip()
                     para = [prev]
                     if prev.endswith("-") and first_char(ptxt).islower():
-                        para[0] = prev[:-1]
+                        para[0] = prev if keep_hyphen(prev[:-1], ptxt) else prev[:-1]
                         para.append(ph.add(pb.replace("<pb ", '<pb break="no" ', 1)))
                     else:
                         para.append(ph.add(pb))
