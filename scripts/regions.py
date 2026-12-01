@@ -8,6 +8,7 @@ import functools
 import json
 import re
 import statistics
+import sys
 
 from lxml import etree
 
@@ -20,6 +21,40 @@ SUPER = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
 SIGNATURE = re.compile(r"[\dIl]{1,2}\s*[—–-]\s*\d{3,5}\.?(\s+[IVX]+\.?)?")
 NS = {"a": "http://www.loc.gov/standards/alto/ns-v4#"}
 INNER_HYPHEN = re.compile(r"(?<![\w-])(\w+)-([a-z\u00e5\u00e4\u00f6\u00e6\u00f8\u00e9\u00fc]\w*)")
+# dots.mocr sometimes writes Chinese for a word it cannot read: the riksdaler abbreviation after a number
+# ("5\u9a91", "45\u5f53rdr") and the Latin "archivo" (\u5b58\u6863, \u5b58\u673a, \u5b58ario, \u5f52\u4f5c ...), sometimes swallowing the words
+# next to it. The number case is regular; the others are listed per page, read from the page image and
+# the PDF text layer.
+CJK = re.compile(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]+")
+CJK_FIXES = {
+    ("1935", 230): [("antiquitets-\u5b58ario", "antiquitets-archivo")],
+    ("1935", 243): [("antiquitets\u5b58\u6863\u3002", "antiquitetsarchivo. ")],
+    ("1935", 284): [("Cammar\u5b58\u673a", "Cammararchivo")],
+    ("1935", 364): [("\u5b58\u673a\u3002", "archivo.")],
+    ("1935", 366): [("\u5b58\u6863\u6587\u4ef6\u5728Wide forstaltande", "archivo tils widare f\u00f6ranstaltande")],
+    ("1935", 404): [("antiquitets\u5b58ario", "antiquitetsarchivo")],
+    ("1935", 413): [("\u5b58\u6863\u6587\u4ef6\u5728\u53cd\u5c04\u4e2d\uff0c", "archivo at reflectera, ")],
+    ("1936", 201): [("antiquitets\u5b58\u673a", "antiquitetsarchivo")],
+    ("1936", 357): [("Riks-\u5b58ario", "Riks-archivo")],
+    ("1936", 365): [("antiquitets\u5b58\u6863 de befintl.", "antiquitetsarchivo befintl.")],
+    ("1936", 419): [("antiquitets\u5b58ario", "antiquitetsarchivo")],
+    ("1936", 435): [("Riks\u5b58\u673avo", "Riksarchivo")],
+    ("1936", 504): [("\u5b58\u6863,", "archivo,")],
+    ("1936", 618): [("antiquitets\u5f52\u4f5c", "antiquitetsarchivo")],
+    ("1936", 745): [("Antiqvitets-\u5b58\u673a Archive", "Antiqvitets-archivo")],
+    ("1943a", 63): [("antiquitets-\u5b58ario", "antiquitets-archivo")],
+}
+
+
+def fix_cjk(vol, index, text):
+    for bad, good in CJK_FIXES.get((vol, index), ()):
+        text = text.replace(bad, good)
+    text = re.sub(r"(\d)" + CJK.pattern + r"(?=rdr)", r"\1 ", text)
+    text = re.sub(r"(\d)" + CJK.pattern, r"\1 rdr", text)
+    if m := CJK.search(text):
+        print(f"regions: {vol} p{index:04d}: unfixed CJK {text[max(0, m.start() - 30):m.end() + 30]!r}",
+              file=sys.stderr)
+    return text
 
 
 @functools.cache
@@ -219,7 +254,8 @@ def dots_blocks(vol, index, mode="dots-layout"):
     breaks = textlayer_breaks(vol, index)
     out = []
     for i, b in enumerate(blocks):
-        cat, txt, bb = b.get("category"), md_to_markup(b.get("text") or ""), b.get("bbox") or [0, 0, 0, 0]
+        raw = fix_cjk(vol, index, b.get("text") or "")
+        cat, txt, bb = b.get("category"), md_to_markup(raw), b.get("bbox") or [0, 0, 0, 0]
         blk = {"cat": cat, "text": txt, "bbox": bb}
         if cat == "Picture":
             out.append(blk | {"kind": "figure"})
@@ -229,7 +265,7 @@ def dots_blocks(vol, index, mode="dots-layout"):
         if SIGNATURE.fullmatch(txt):
             kind = "signature"
         elif cat == "Table":
-            rows = re.findall(r"<tr>(.*?)</tr>", b.get("text") or "", flags=re.S)
+            rows = re.findall(r"<tr>(.*?)</tr>", raw, flags=re.S)
             blk["rows"] = [[md_to_markup(re.sub(r"<[^>]+>", "", c)) for c in
                             re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, flags=re.S)] for r in rows]
             kind = "table"
