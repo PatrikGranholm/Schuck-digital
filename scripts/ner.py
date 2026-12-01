@@ -1,9 +1,9 @@
 """NER phase 1: detect person and place mentions in a volume's TEI (KB-BERT).
 
-  ../HS-nominalkatalog/.venv/bin/python scripts/ner.py --vol 1932
+  .venv/bin/python scripts/ner.py --vol 1932
       -> data/ner/<vol>.json, report/ner-<vol>.md
 
-Runs in the HS-nominalkatalog venv (transformers + torch with CUDA; the model
+Runs in the project venv (transformers + torch, CUDA if available; the model
 KB/bert-base-swedish-cased-ner is cached in ~/.cache/huggingface). Standard library
 otherwise: the TEI is read with xml.etree.
 

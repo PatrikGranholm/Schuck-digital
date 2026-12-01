@@ -6,10 +6,16 @@ A digital edition of Henrik Schück, *Kgl. Vitterhets historie och antikvitets a
 
 License: code (`scripts/`, `web/`) MIT; edition data (transcriptions, TEI, register) CC0 1.0. See [LICENSE](LICENSE).
 
-Scripts run with the schlyter-digital venv (Python 3.12, with kraken, lxml, edlib and rapidfuzz). VLM OCR needs a vLLM server; see `scripts/vlm_ocr.py` and the HS-nominalkatalog README for setup.
+Scripts run in a project venv, `.venv/` (gitignored): Python 3.12 with lxml, rapidfuzz, edlib, Pillow, and torch + transformers for `ner.py`:
 
 ```bash
-P=../schlyter-digital/.venv/bin/python
+python3.12 -m venv .venv && .venv/bin/pip install lxml rapidfuzz edlib pillow torch transformers
+```
+
+`kraken_lines.py` also needs kraken 13, which is not on PyPI; it is only used for the kraken OCR comparison. VLM OCR needs a vLLM server; see `scripts/vlm_ocr.py` and the HS-nominalkatalog README for setup.
+
+```bash
+P=.venv/bin/python
 $P scripts/extract.py --vol all          # PDFs (data/pdf/) -> data/img/<vol>/pNNNN.jpg
 $P scripts/textlayer.py --vol all        # PDF text layer -> ocr/textlayer/ (ALTO)
 $P scripts/pagemap.py --vol all          # -> data/pagemap/<vol>.json (image -> printed page)

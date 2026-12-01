@@ -10,7 +10,7 @@
 #   gh api -X POST repos/{owner}/{repo}/pages -f 'source[branch]=gh-pages' -f 'source[path]=/'
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=${PY:-../schlyter-digital/.venv/bin/python}
+PY=${PY:-.venv/bin/python}
 REMOTE=$(git remote get-url origin 2>/dev/null) || { echo "no 'origin' remote on main; add one first" >&2; exit 1; }
 MAIN=$(git rev-parse --short HEAD 2>/dev/null || echo "uncommitted")
 
