@@ -18,7 +18,9 @@ Encoding:
   - chapters (div type="chapter") from the structure file; the chapter title printed on its
     first page becomes <head>. Headings inside chapters: <ab type="heading">.
   - footnotes: <note place="foot" n> at their anchor (^n); unanchored ones at the end of the
-    page's last paragraph with cert="low". Sidenotes: <note place="margin" type="summary"> at the
+    page's last paragraph with cert="low". A footnote that runs on to the next page is one note:
+    the end (which dots.mocr reads as body text, found by its small type in the text layer) is
+    joined to it; unnumbered footnote text below a note is a further paragraph of it. Sidenotes: <note place="margin" type="summary"> at the
     start of the line beside which they begin (located via the text layer's line positions).
   - »…» quotations (« also closes, an OCR variant): <quote>; a quotation running over several paragraphs is split into parts
     linked with @next/@prev. Each part has an xml:id (q-<vol>-<n>).
@@ -633,6 +635,69 @@ def split_footnotes(text):
     return {m.group(1): m.group(2).strip()} if m else {"cont": text.strip()}
 
 
+NOTE_END = re.compile(r"[.!?»)\]:]$")    # a footnote that ends with one of these is taken to be complete
+
+
+def note_continuation(vol, idx, blocks):
+    """The end of the previous page's footnote, which dots.mocr reads as body text at the foot of this page
+    (it never labels a continued footnote "Footnote"; vol. IV p. 17). Found as the run of small-type lines
+    at the bottom of the text column in the PDF text layer, above this page's own footnotes: footnotes are
+    set in about 22 px type, the body in about 30. A single line at the top of the run, set off from it by
+    a gap, stays in the body: the short last line of a paragraph, which the text layer can measure small
+    (vol. IV p. 281, 25 px). Body blocks inside the run are removed from `blocks`; a
+    block holding both body text and the note (vol. V p. 474) is cut where the run's first line starts.
+    -> the continuation's text, or None."""
+    try:
+        tl = _textlayer_paragraphs(vol, idx)
+    except OSError:
+        return None
+    lines = sorted((l for r in ("body", "foot") for p in tl[r] for l in p), key=lambda l: l[0])
+    body = [b for b in blocks if b["kind"] == "body" and b.get("bbox")]
+    if len(lines) < 4 or not body:
+        return None
+    ref = sorted(l[2] for l in lines)[9 * len(lines) // 10]    # body type (vol. VIII p. 85 is mostly notes)
+    left, right = min(b["bbox"][0] for b in body), max(b["bbox"][2] for b in body)
+    floor = min((b["bbox"][1] for b in blocks if b.get("bbox") and b["kind"] in ("pageno", "signature")
+                 or b.get("cat") == "Page-footer"), default=10**6)
+    feet = [b["bbox"] for b in blocks if b["kind"] == "foot" and b.get("bbox")]
+    run, big = [], False
+    for l in reversed(lines):
+        mid_x, mid_y = l[1] + l[3] / 2, l[0] + l[2] / 2
+        if mid_y >= floor - 5 or not left - 20 <= mid_x <= right + 20:   # page number, signature, margin
+            continue
+        if any(f[1] - 5 <= mid_y <= f[3] + 5 for f in feet):                 # this page's own footnotes
+            continue
+        if l[2] >= 0.86 * ref:
+            big = True
+            break
+        run.append(l)
+    if not run or not big:   # no small type, or nothing but small type: cannot tell the note from the body
+        return None
+    if len(run) > 1 and run[-2][0] - run[-1][0] > 1.8 * run[-1][2] and \
+            (len(run) < 3 or run[-3][0] - run[-2][0] <= 1.8 * run[-2][2]):
+        run.pop()
+    top = min(l[0] for l in run)
+    first = min(run, key=lambda l: (l[0], l[1]))
+    out = []
+    for b in body:
+        y0, y1 = b["bbox"][1], b["bbox"][3]
+        if y0 >= top - 15:
+            out.append(((y0, b["bbox"][0]), b["text"]))
+            b["kind"] = "notecont"
+        elif y1 > top + first[2]:              # the block runs on into the note: cut it at the run's first line
+            al = fuzz.partial_ratio_alignment(first[4], b["text"])
+            if al.score < 80:
+                print(f"  {vol} p{idx:04d}: note continuation not found in its block", file=sys.stderr)
+                return None
+            cut = al.dest_start
+            while cut > 0 and not b["text"][cut - 1].isspace():
+                cut -= 1
+            out.append(((y0, b["bbox"][0]), b["text"][cut:].strip()))
+            b["text"] = b["text"][:cut].rstrip()
+    out = [t for _, t in sorted(out) if t]
+    return dehyphenate([dehyphenate(t.split("\n")) for t in out]) if out else None
+
+
 def snap_word(t, ds, de):
     """Move a cut [ds, de) in t that starts or ends inside a word to a word boundary. A garbled text-layer
     sidenote ("Fornminnenas forstonnS", vol. I p. 1) aligns with only part of its last word, and the rest
@@ -1049,7 +1114,7 @@ def build(vol):
     qn = [0]
     stats = {"pages": 0, "gt": 0, "dots": 0, "textlayer": 0, "foot": 0, "foot_unanchored": 0, "margin": 0,
              "quotes": 0, "bibl": 0, "paragraphs": 0, "margin_rescued": 0, "margin_toc": 0, "margin_inserted": 0, "manuscripta": 0, "riksarkivet": 0, "academy": 0, "errata": 0,
-             "names": 0, "spelling": 0, "edit": 0, "captions": 0, "corrected": 0}
+             "names": 0, "spelling": 0, "edit": 0, "captions": 0, "corrected": 0, "foot_continued": 0}
     spell = {}              # placeholder -> (dots word, text-layer word, page): old-spelling candidates
     spell_log = []          # applied changes, for report/spelling-<vol>.md
 
@@ -1059,6 +1124,18 @@ def build(vol):
     quote_open = [False]    # a quotation continues into the next paragraph
     last_quote = [None]     # xml:id of the last quote part (for @next/@prev)
     quote_links = {}        # id -> next id
+    # footnotes are rendered once the whole volume is read: a note's end may be on the next page, after the
+    # paragraph that holds its anchor has been written out. The text holds a marker; notes[k] its parts.
+    foot_notes = []         # [attributes, text]
+    last_note = [None]      # index of the previous text page's last footnote
+
+    def foot_note(attrs, text):
+        foot_notes.append([attrs, text])
+        return ph.add(f"\ue000{len(foot_notes) - 1}\ue001")
+
+    def render_notes(xml):
+        return re.sub("\ue000(\\d+)\ue001", lambda m: '<note place="foot"{}>{}</note>'.format(
+            foot_notes[int(m.group(1))][0], inline(foot_notes[int(m.group(1))][1], ph.xml, footnote=True)), xml)
 
     para_el = ["p"]         # element of the current paragraph: "p", or 'ab type="heading"' (data/edit headings)
 
@@ -1304,6 +1381,7 @@ def build(vol):
                 cur_div.append(pb)
             for n in set(ep["foot"]) - used:
                 print(f"  {vol} p{idx:04d}: footnote {n} has no anchor", file=sys.stderr)
+            last_note[0] = None
             continue
 
         resp, blocks = page_source(vol, idx)
@@ -1318,6 +1396,9 @@ def build(vol):
             stats["margin_toc"] += k
             stats["margin_inserted"] += rescue_inserted(vol, idx, topics, done, blocks, toc_vocab)
             toc_done = done if isinstance(page, int) else set()
+        cont = None
+        if resp == "#dots" and last_note[0] is not None and not NOTE_END.search(foot_notes[last_note[0]][1].rstrip()):
+            cont = note_continuation(vol, idx, blocks)
         # an illustration printed in the text (e.g. a runic stone) whose inscriptions OCR reads
         # as many marginal blocks: more than four "sidenotes" on one page -> a figure, its text dropped
         margins = [b for b in blocks if b["kind"] == "margin"]
@@ -1364,11 +1445,34 @@ def build(vol):
             else:
                 head_xml = escape(ch["title"])
         # footnotes of this page
-        notes = {}
+        # body text below the top of the page's first footnote is part of a footnote (a quoted letter's
+        # salutation, set apart: vol. I p. 169)
+        foot_top = min((b["bbox"][1] for b in blocks if b["kind"] == "foot" and b.get("bbox")), default=None)
         for b in blocks:
-            if b["kind"] == "foot":
-                notes.update(split_footnotes(b["text"]))
+            if b["kind"] == "body" and b.get("bbox") and foot_top is not None and b["bbox"][1] > foot_top:
+                b["kind"], b["text"] = "footpara", dehyphenate(b["text"].split("\n"))
+        notes, prev_n = {}, None
+        for b in blocks:
+            if b["kind"] not in ("foot", "footpara"):
+                continue
+            parts = {"cont": b["text"]} if b["kind"] == "footpara" else split_footnotes(b["text"])
+            if "cont" in parts:   # text before a number: the note before it goes on (on this page or the last)
+                t = parts.pop("cont")
+                if prev_n is not None:    # a further paragraph of this page's note (vol. I p. 63)
+                    notes[prev_n] = notes[prev_n] + " " + t
+                else:
+                    notes["cont"] = (notes["cont"] + " " + t) if "cont" in notes else t
+            for n, t in parts.items():
+                notes[n], prev_n = t, n
+        if cont:
+            notes["cont"] = (cont + " " + notes["cont"]) if "cont" in notes else cont
         stats["foot"] += len([k for k in notes if k != "cont"])
+        continued = "cont" in notes and last_note[0] is not None
+        if continued:    # the end of the previous page's last footnote
+            fn = foot_notes[last_note[0]]
+            fn[1] = dehyphenate([fn[1], notes.pop("cont")])
+            stats["foot_continued"] += 1
+        note_ix = {}     # note number on this page -> index in foot_notes
         # sidenotes -> placeholders inserted into body blocks
         tl = textlayer_lines(vol, idx)
         inserts = {}
@@ -1399,7 +1503,9 @@ def build(vol):
             n = m.group(1)
             if n in notes:
                 used.add(n)
-                return ph.add(f'<note place="foot" n="{n}">{inline(notes[n], ph.xml, footnote=True)}</note>')
+                c = foot_note(f' n="{n}"', notes[n])
+                note_ix[n] = len(foot_notes) - 1
+                return c
             return m.group(0)
         prepared = {}       # block index -> text with sidenotes and footnotes placed; body: paragraph parts
         for bi in body_blocks:
@@ -1487,12 +1593,15 @@ def build(vol):
             if n in used:
                 continue
             stats["foot_unanchored"] += 1
-            el = ph.add(f'<note place="foot"{"" if n == "cont" else f" n={chr(34)}{n}{chr(34)}"} cert="low">'
-                        f'{inline(t, ph.xml, footnote=True)}</note>')
+            el = foot_note(f'{"" if n == "cont" else f" n={chr(34)}{n}{chr(34)}"} cert="low"', t)
+            note_ix[n] = len(foot_notes) - 1
             if para is not None:
                 para.append(el)
             else:
                 cur_div.append(ph.xml[el])
+        # the note that may run on to the next page: this page's last, or the one continued here
+        nums = sorted((k for k in note_ix if k != "cont"), key=int)
+        last_note[0] = note_ix[nums[-1]] if nums else (last_note[0] if continued else None)
     flush_para()
 
     # quote chains: add @next to earlier parts
@@ -1508,7 +1617,7 @@ def build(vol):
             in_part = True
         else:
             out.append(link("\n".join(d)) + "\n</div>")
-    body = "\n".join(out) + ("\n</div>" if in_part else "")
+    body = render_notes("\n".join(out) + ("\n</div>" if in_part else ""))
     front_xml = f'<front>{"".join(front)}</front>'.replace("\n", "<lb/>") if front else ""  # printed line breaks
     back_xml = "<back>" + "".join(
         f'<div type="{t}"{" xml:id=" + chr(34) + "corrigenda" + chr(34) if t == "corrigenda" else ""}>{"".join(v)}</div>' for t, v in (("contents", back_divs["contents"]),
