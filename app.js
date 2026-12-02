@@ -634,10 +634,10 @@ async function renderQuotes() {
   S.qRendered = true;
   const vs = await listVols("qallvols", "qcount", "q");
   if (!vs) return;
-  const f = $("qfilter").value.toLowerCase(), list = $("qlist");
+  const f = fold($("qfilter").value), list = $("qlist");
   list.innerHTML = "";
   const all = vs.flatMap((V) => V.quotes.map((q) => [V, q]));
-  const hits = all.filter(([, q]) => !f || q.text.toLowerCase().includes(f));
+  const hits = all.filter(([, q]) => !f || fold(q.text).includes(f));
   $("qcount").textContent = `${hits.length} av ${all.length} citat i ${scopeLabel(vs)}` +
     (hits.length > QUOTE_MAX ? ` (de ${QUOTE_MAX} första visas; filtrera för att se fler)` : "");
   for (const [V, q] of hits.slice(0, QUOTE_MAX)) {
@@ -652,10 +652,10 @@ async function renderSources() {
   S.sRendered = true;
   const vs = await listVols("sallvols", "scount", "s");
   if (!vs) return;
-  const f = $("sfilter").value.toLowerCase(), box = $("slist");
+  const f = fold($("sfilter").value), box = $("slist");
   box.innerHTML = "";
   const all = vs.flatMap((V) => V.sources.map((s) => [V, s]));
-  const hits = all.filter(([, s]) => !f || s.text.toLowerCase().includes(f));
+  const hits = all.filter(([, s]) => !f || fold(s.text).includes(f));
   $("scount").textContent = `${hits.length} av ${all.length} källhänvisningar i ${scopeLabel(vs)}`;
   const groups = {};
   for (const [V, s] of hits) {
@@ -697,11 +697,17 @@ async function renderSources() {
   }
 }
 
-// historical-spelling fold: one character for one, so match positions stay valid
-const OLD = { w: "v", j: "i", æ: "ä", œ: "ö", ø: "ö", é: "e", è: "e", ſ: "s", ÿ: "y", q: "k", z: "s" };
+// search fold: one character for one, so match positions stay valid.
+// Always case- and accent-insensitive (é = e, ü = u), but å, ä, ö stay letters of their own;
+// with old = true also the historical-spelling fold (w = v, æ = ä, ...)
+const OLD = { w: "v", j: "i", æ: "ä", œ: "ö", ø: "ö", ſ: "s", ÿ: "y", q: "k", z: "s" };
+const bare = (c) => (/[åäö]/.test(c) ? c : c.normalize("NFD")[0]);
 function fold(s, old) {
-  s = s.toLowerCase();
-  return old ? s.replace(/[wjæœøéèſÿqz]/g, (c) => OLD[c]) : s;
+  s = s.replace(/[^\x00-\x7f]|[A-Z]/g, (c) => {
+    const l = c.toLowerCase();
+    return bare(l.length === c.length ? l : bare(c).toLowerCase());
+  });
+  return old ? s.replace(/[wjæœøſÿqz]/g, (c) => OLD[c]) : s;
 }
 async function runSearch(ev) {
   if (ev) ev.preventDefault();
@@ -713,10 +719,10 @@ async function runSearch(ev) {
   const vols = $("qall").checked ? S.vols.map((v) => v.vol) : [S.cur.meta.vol];
   const scope = $("qscope").value;       // all | quotes | noquotes
   let n = 0, shown = 0;
-  const qn = q.replace(/\*/g, "").toLowerCase();
+  const qn = fold(q.replace(/\*/g, ""));
   for (const kind of scope === "all" ? ["persons", "places"] : []) {
     const tot = (e) => Object.values(e.counts).reduce((x, y) => x + y, 0);
-    const hits = S.reg[kind].filter((e) => qn.length > 2 && e.name.toLowerCase().includes(qn)).sort((a, b) => tot(b) - tot(a));
+    const hits = S.reg[kind].filter((e) => qn.length > 2 && fold(e.name).includes(qn)).sort((a, b) => tot(b) - tot(a));
     for (const e of hits.slice(0, 5)) {
       const total = tot(e);
       const it = li(`${kind === "persons" ? "Person" : "Ort"} i registret`, `<b>${esc(e.name)}</b> ${esc(lifespan(e))} · ${total} omnämnanden`,
@@ -799,10 +805,10 @@ function entryCard(id, low) {
 }
 function renderEntries(kind) {
   const isP = kind === "persons";
-  const f = $(isP ? "pfilter" : "lfilter").value.toLowerCase(), sort = $(isP ? "psort" : "lsort").value;
+  const f = fold($(isP ? "pfilter" : "lfilter").value), sort = $(isP ? "psort" : "lsort").value;
   const list = $(isP ? "plist" : "llist");
   const total = (e) => Object.values(e.counts).reduce((x, y) => x + y, 0);
-  let items = S.reg[kind].filter((e) => !f || e.name.toLowerCase().includes(f) || (e.desc || "").toLowerCase().includes(f));
+  let items = S.reg[kind].filter((e) => !f || fold(e.name).includes(f) || fold(e.desc || "").includes(f));
   items.sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name, "sv") : (a, b) => total(b) - total(a));
   $(isP ? "pcount" : "lcount").textContent = `${items.length} av ${S.reg[kind].length} ${isP ? "personer" : "orter"}`;
   list.innerHTML = "";
