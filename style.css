@@ -146,6 +146,9 @@ figure button { margin-top: 6px; }
 .groups summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .groups summary .muted { font-weight: normal; }
 .about { font: 16px/1.6 var(--serif); }
+.about.on { display: block; }   /* a flex column does not collapse margins: gaps doubled */
+.about p, .about ul { margin: .6em 0; }
+.about p + ul { margin-top: .2em; }
 .about h1 { font-size: 1.8em; margin: .3em 0; }
 .about h2 { font-size: 1.15em; margin: 1.4em 0 .3em; }
 .badge { font: 12px var(--sans); border: 1px solid; border-radius: 9px; padding: 0 7px; }

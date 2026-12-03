@@ -98,8 +98,30 @@
   <section id="view-about" class="view list-view about">
     <h1>Schück digital</h1>
     <p>Digital utgåva av Henrik Schück, <i>Kgl. Vitterhets historie och antikvitets akademien. Dess förhistoria och historia</i>, I–VIII (Stockholm 1932–1944). Verket är fritt från upphovsrätt (Schück dog 1947).</p>
+    <h2>Maskinellt, AI-assisterat och manuellt</h2>
+    <p><b>Utgåvan är till största delen maskinellt framställd och har inte korrekturlästs.</b> Den är ett läs- och sökverktyg, inte en textkritisk utgåva. Fel förekommer i texten, i uppmärkningen och i registret. Kontrollera därför alltid ett citat mot faksimilet och hänvisa till den tryckta utgåvan med sidnummer.</p>
+    <p>Maskinellt, utan manuell granskning:</p>
+    <ul>
+      <li>Texten: OCR med dots.mocr eller, där den misslyckades, PDF-filens äldre textlager. Hit hör också borttagna avstavningar, sammanfogade fotnoter och ersättningen av oläsbara ord.</li>
+      <li>Sidornas indelning i brödtext, marginalrubriker, fotnoter och sidhuvuden. Marginalrubriker som OCR-läsningen tappat har hämtats ur innehållsförteckningen.</li>
+      <li>Uppmärkningen av citat och källhänvisningar, och länkarna från signum till manuscripta.se och Riksarkivet. Länkarna bygger på mönster i hänvisningarna och kan peka fel eller saknas.</li>
+      <li>Återställningen av historisk stavning i citaten (se nedan).</li>
+      <li>Person- och ortnamnen: igenkänningen (KB-BERT), kopplingen till Wikidata och tolkningen av tvetydiga efternamn (t.ex. <i>Verelius</i> eller <i>Peringskiöld</i>). Den görs med regler och kan välja fel person. Bara ett fåtal registerposter har granskats manuellt.</li>
+    </ul>
+    <p>Med AI-assistans (språkmodellen Claude), utan manuell korrekturläsning:</p>
+    <ul>
+      <li>Varje dels struktur: kapitel, delar, planscher och sidnumrering, efter tryckets innehållsförteckning.</li>
+      <li>Rättelserna ur trycket.</li>
+      <li>De sidor som är markerade ✎: Berchs förteckning (del V s. 364–385), de sidor i del I som OCR-modellen inte kunde läsa (runtabeller, plansch, innehållsförteckning) och sista sidan av innehållsförteckningen i del II. Texten är rättad mot faksimilet och uppmärkt med AI-assistans. Bilder och planscher återges bara med sina bildtexter.</li>
+    </ul>
+    <p>Manuellt:</p>
+    <ul>
+      <li>De sidor som är markerade <span class="badge gt">granskad</span> (hittills nio sidor i del I): korrekturlästa mot faksimilet.</li>
+      <li>Ett fåtal identifieringar i registret, som har granskats och vid behov rättats.</li>
+      <li>Rättelsen av ett feltryckt signum (del IV: Isl. papp. fol. 99, rätt 90), kontrollerad mot handskriftskatalogen.</li>
+    </ul>
     <h2>Texten</h2>
-    <p>Texten är framställd med OCR (dots.mocr) och har ännu inte korrekturlästs, utom på de sidor som markerats som <span class="badge gt">granskad</span>. Sidor markerade <span class="badge textlayer">PDF-text</span> bygger på den äldre textversionen i PDF-filen, där OCR-modellen misslyckades. Stavningen i citerade källor återges som i trycket.</p>
+    <p>Sidor markerade <span class="badge textlayer">PDF-text</span> bygger på PDF-filens äldre textlager, där OCR-modellen misslyckades. Stavningen i citerade källor återges som i trycket.</p>
     <ul>
       <li>Marginalrubriker visas i marginalen, fotnoter som upphöjda siffror (klicka).</li>
       <li><b>Innehåll</b> visar tryckets innehållsförteckning bredvid texten: kapitlen med sina marginalrubriker, där det avsnitt man läser är markerat. Rubriker i kursiv saknas i den OCR-lästa texten och leder till sidan.</li>
@@ -107,7 +129,7 @@
       <li>Rättelser ur trycket (Rättelser) är införda; den tryckta läsarten visas när man pekar på ordet.</li>
       <li>I citaten har OCR-modellen ibland moderniserat stavningen (<i>vårt</i> för <i>wårt</i>). Där PDF-textlagret och en andra OCR-motor (Kraken) båda har den gamla formen och skillnaden bara gäller w/v, j/i eller dubbla bokstäver, återges den gamla formen. Sådana ord är prickat understrukna; OCR-modellens läsart visas när man pekar på ordet.</li>
       <li>Person- och ortnamn är uppmärkta automatiskt (namnigenkänning) och kopplade till ett register med länkar till Wikidata, Svenskt biografiskt lexikon och manuscripta.se. Klicka på ett namn för uppgifter; knappen <b>Namn</b> markerar alla. Identifieringar med streckad understrykning är osäkra och ännu inte granskade.</li>
-      <li>Berchs förteckning över arkivets fornsaker (del V s. 364–385) är rättad mot faksimilet och handkodad (sidorna markerade ✎): varje post har sitt nummer och sitt årtal, och de tillägg som Schück trycker med mindre stil (»nedskrivna efter Berchs tid») är uppmärkta som tillägg, med mindre stil i texten och i marginalen där de står i marginalen.</li>
+      <li>Berchs förteckning över arkivets fornsaker (del V s. 364–385) är rättad mot faksimilet och uppmärkt med AI-assistans (sidorna markerade ✎): varje post har sitt nummer och sitt årtal, och de tillägg som Schück trycker med mindre stil (»nedskrivna efter Berchs tid») är uppmärkta som tillägg, med mindre stil i texten och i marginalen där de står i marginalen.</li>
       <li>Sidbrytningar visas som <span class="pbdemo">s. 52</span>; klicka för att se sidan i faksimil.</li>
     </ul>
     <h2>E-böcker</h2>
