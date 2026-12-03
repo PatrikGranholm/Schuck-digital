@@ -134,8 +134,11 @@ function render(node, parent, ctx) {
     case "note": {
       if (a("place") === "margin") {
         e = h("span", "sidenote");
-        if (a("xml:id")) e.id = a("xml:id");   // sn<k>, the target of a topic in the TOC panel
+        e.id = a("xml:id") || `snx${V.paras.length}`;   // sn<k>, the target of a topic in the TOC panel
         renderKids(node, e, ctx);
+        // searchable on its own, in document order after the paragraph it stands beside
+        V.paras.push({ id: e.id, page: ctx.page, chapter: ctx.chapter, kind: "marginalrubrik",
+          text: norm(plain(node)), textNQ: norm(plain(node, true)) });
         break;
       }
       const body = h("div"), k = V.notes.length;
@@ -143,6 +146,8 @@ function render(node, parent, ctx) {
       ctx.note = k;
       renderKids(node, body, ctx);
       ctx.note = undefined;
+      V.paras.push({ id: `fnref${k}`, page: ctx.page, chapter: ctx.chapter, kind: `fotnot ${a("n") || ""}`.trim(),
+        text: norm(plain(node)), textNQ: norm(plain(node, true)) });
       e = h("button", `fnref${a("cert") === "low" ? " low" : ""}`, a("n") || "*");
       e.dataset.note = k;
       e.id = `fnref${k}`;
@@ -733,7 +738,7 @@ async function runSearch(ev) {
       const m = ms[0], a = Math.max(0, m.index - 90), b = Math.min(p.text.length, m.index + m[0].length + 140);
       const snip = (a ? "… " : "") + esc(p.text.slice(a, m.index)) + "<mark>" + esc(p.text.slice(m.index, m.index + m[0].length)) +
         "</mark>" + esc(p.text.slice(m.index + m[0].length, b)) + (b < p.text.length ? " …" : "");
-      list.appendChild(li(`${vols.length > 1 ? partLabel(V.meta) + " · " : ""}${where(p)}${ms.length > 1 ? ` · ${ms.length} träffar` : ""}`,
+      list.appendChild(li(`${vols.length > 1 ? partLabel(V.meta) + " · " : ""}${where(p)}${p.kind ? " · " + p.kind : ""}${ms.length > 1 ? ` · ${ms.length} träffar` : ""}`,
         snip, `${vol}/${p.id}`));
     }
   }
