@@ -57,6 +57,10 @@ def blocks(vol):
         if el.tag == f"{T}pb" and el.get("n"):
             page[0] = el.get("n")
             offs.append((len("".join(buf)), page[0]))
+        if el.tag == f"{T}fw":          # running head and page number at a page break: not text
+            if el.tail:
+                buf.append(el.tail)
+            return
         if el.tag == f"{T}note" and el is not root[0]:
             if el.get("place") != "margin":
                 notes.append((el, page[0]))
@@ -115,8 +119,8 @@ def main():
     vols = [v for v in parse_vols(a.vol) if (ROOT / "tei" / f"schuck-{v}.xml").exists()]
     rows, unclassified = [], defaultdict(Counter)
     for vol in vols:
-        seen = set()
         for kind, text, offs, tagged in blocks(vol):
+            seen = set()        # offsets are within the block: a footnote's parentheses and the whole note
             starts = [o for o, _ in offs]
             for s, e, part in candidates(kind, text):
                 part = part.strip()

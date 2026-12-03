@@ -389,6 +389,18 @@ def serialize(plain, spans, points, ph, repl=()):
     are split (the inner one is closed and reopened). repl: [(start, end, xml)] replaces
     plain[start:end] with xml (no other bound may fall strictly inside)."""
     spans = [s for s in spans if s[1] > s[0]]
+    # a page break inside a shelfmark splits it: "sign. <pb/> U 89" -> <idno>sign.</idno> <pb/><idno>U 89</idno>
+    # (vol. II p. 314); both parts keep the link
+    for p, c in points:
+        if not ph[c].startswith("<pb"):
+            continue
+        for s in [s for s in spans if s[2] == "idno" and s[0] < p < s[1]]:
+            a, b = s[0], s[1]
+            e1 = a + len(plain[a:p].rstrip())
+            s2 = p + len(plain[p:b]) - len(plain[p:b].lstrip())
+            spans.remove(s)
+            spans += [(a, e1) + tuple(s[2:]), (s2, b) + tuple(s[2:])]
+    spans = [s for s in spans if s[1] > s[0]]
     # <idno> allows no elements: a note/footnote anchor inside a shelfmark moves to its end
     idnos = [(s[0], s[1]) for s in spans if s[2] == "idno"]
     points = [(next((b for a, b in idnos if a < p < b), p), c) for p, c in points]
