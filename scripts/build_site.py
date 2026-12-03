@@ -8,7 +8,7 @@ For every volume with a tei/schuck-<vol>.xml:
   site/img/<vol>/pNNNN.webp    the page images referenced by a <pb> (binding/scan images are
                                left out), 1200 px wide, WebP q70 (~150 KB; the whole edition
                                must stay under GitHub Pages' 1 GB site limit)
-plus site/data/volumes.json, site/epub/schuck-<vol>.epub (scripts/to_epub.py, rebuilt when
+plus site/data/volumes.json, site/data/manuscripts.json (the cited manuscripts and archive volumes), site/epub/schuck-<vol>.epub (scripts/to_epub.py, rebuilt when
 the TEI is newer) and the app files from web/reader/. Images are only rebuilt
 when missing. In the site TEI the margin notes get xml:id sn<k> (document order); volumes.json
 lists each chapter's printed TOC topics from data/structure/<vol>-toc.json (scripts/toc.py),
@@ -124,6 +124,43 @@ def build_register(vols, out):
     return res
 
 
+HOLDER = {"KB": "Kungl. biblioteket", "UUB": "Uppsala universitetsbibliotek",
+          "RAA": "Riksantikvarieämbetet, ATA"}
+ARCHIVE = {"kanslikollegium": "Riksarkivet, Kanslikollegium, Inkomna skrivelser",
+           "delagardie": "Riksarkivet, De la Gardieska samlingen"}
+
+
+def build_manuscripts(vols, out):
+    """site/data/manuscripts.json for the reader's manuscript cards: every record a source citation links to
+    (@corresp of bibl and idno), with what data/sources/manuscripta.tsv and riksarkivet.tsv know about it and
+    the number of citations per volume."""
+    import csv
+    counts = {}
+    for v in vols:
+        t = etree.parse(str(ROOT / "tei" / f"schuck-{v}.xml"))
+        for tag in ("bibl", "idno"):
+            for e in t.iter(f"{TEI}{tag}"):
+                if e.get("corresp"):
+                    counts.setdefault(e.get("corresp"), {}).setdefault(v, 0)
+                    counts[e.get("corresp")][v] += 1
+    res = {}
+    with (ROOT / "data" / "sources" / "manuscripta.tsv").open() as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            if r["url"] in counts:
+                res[r["url"]] = {"holder": HOLDER.get(r["holder"], r["holder"]), "shelfmark": r["shelfmark"],
+                                 "title": r.get("title", ""), "date": r["date"],
+                                 "images": int(r["images"] or 0) if r["manifest"] else 0}
+    with (ROOT / "data" / "sources" / "riksarkivet.tsv").open() as fh:
+        for r in csv.DictReader(fh, delimiter="\t"):
+            if r["url"] in counts:
+                res[r["url"]] = {"holder": ARCHIVE.get(r["archive"], "Riksarkivet"), "shelfmark": r["referenceCode"],
+                                 "title": r["note"], "date": r["date"].replace(" - ", "–")}
+    for url, c in counts.items():
+        res.setdefault(url, {})["counts"] = c
+    (out / "data" / "manuscripts.json").write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vol", default="")
@@ -151,6 +188,8 @@ def main():
     reg = build_register(vols, out)
     if reg:
         print(f"register: {len(reg['persons'])} persons, {len(reg['places'])} places")
+    mss = build_manuscripts(vols, out)
+    print(f"manuscripts: {len(mss)} records cited, {sum(1 for m in mss.values() if 'holder' not in m)} without metadata")
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     for m in meta:
         print(f"{m['vol']} ({m['part']}): {m['pages']} pages, {len(m['chapters'])} chapters, {m['verified_pages']} verified")

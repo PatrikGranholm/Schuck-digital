@@ -14,7 +14,7 @@ record's title in the date column ("1800-1805"). to_tei.py links Schück's "Prot
 <date>" in vols VI-VIII to the volume whose years cover the cited one.
 
 Columns: holder (KB, UUB, RAA), key (shelf_key below), shelfmark as manuscripta writes it, id, record URL,
-IIIF manifest URL (empty when not digitised), images, date.
+IIIF manifest URL (empty when not digitised), images, date, title (the record's msDesc head).
 
 KB's Icelandic collection ("Isl. papp. fol. 49", Schück's "K. B. Papp. fol. nr 49") has its own key, isl_key.
 
@@ -108,11 +108,13 @@ def main():
         if (holder, key) in rows:       # several units under one shelfmark: keep the digitised one
             if rows[(holder, key)][5] or not manifest:
                 continue
-        rows[(holder, key)] = [holder, key, sm, mid, url.strip(), manifest, images, date]
+        h = t.find(".//t:msDesc/t:head", NS)
+        title = re.sub(r"\s+", " ", " ".join(h.itertext())).strip() if h is not None else ""
+        rows[(holder, key)] = [holder, key, sm, mid, url.strip(), manifest, images, date, title]
     out = ROOT / "data" / "sources" / "manuscripta.tsv"
     with out.open("w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
-        w.writerow(["holder", "key", "shelfmark", "id", "url", "manifest", "images", "date"])
+        w.writerow(["holder", "key", "shelfmark", "id", "url", "manifest", "images", "date", "title"])
         w.writerows(sorted(rows.values()))
     print(f"{len(rows)} shelfmarks ({sum(1 for r in rows.values() if r[5])} digitised) -> {out}")
 
