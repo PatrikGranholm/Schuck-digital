@@ -119,7 +119,7 @@ function render(node, parent, ctx) {
       ctx.page = n;
       e = h("span", `pb ${resp}${a("break") === "no" ? " nobreak" : ""}`, n ? `s. ${n}` : "bild");
       e.dataset.i = V.pages.length;
-      e.title = { gt: "Granskad text", dots: "OCR (dots.mocr), ej korrekturläst", textlayer: "PDF-textlager, ej korrekturläst", edit: "Handkodad: OCR rättad mot faksimilet, poster och tillägg uppmärkta" }[resp] || "";
+      e.title = { gt: "Granskad text", dots: "OCR (dots.mocr), ej korrekturläst", textlayer: "PDF-textlager, ej korrekturläst", edit: "Rättad mot faksimilet och uppmärkt med AI-assistans, inte korrekturläst" }[resp] || "";
       V.pages.push({ facs, n, resp, el: e });
       break;
     }
@@ -408,7 +408,7 @@ function showPage(i) {
   $("pgsource").textContent = { gt: "Texten på denna sida är granskad mot faksimilet.",
     dots: "Texten på denna sida är okorrigerad OCR.",
     textlayer: "Texten på denna sida kommer från PDF-filens textlager (okorrigerad).",
-    edit: "Texten på denna sida är rättad mot faksimilet och handkodad: poster, nummer och senare tillägg (mindre stil) är uppmärkta." }[p.resp] || "";
+    edit: "Texten på denna sida är rättad mot faksimilet och uppmärkt med AI-assistans, inte korrekturläst." }[p.resp] || "";
   if (!surf || document.body.classList.contains("nofacs")) return;
   if (S.mir) { miradorFollow(p); return; }      // the IIIF viewer is open: its Schück window follows instead
   if (!S.osd && window.OpenSeadragon) {

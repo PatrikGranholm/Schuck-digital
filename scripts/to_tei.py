@@ -1635,14 +1635,15 @@ def build(vol):
                         f'<graphic url="../data/img/{vol}/{p.name}" width="{w}px" height="{h}px"/></surface>')
     quoted_doc = any(k == "e" for ep in edit.values() for k, _ in ep["items"])
     unread = any(not any(k == "e" for k, _ in ep["items"]) and not any(k == "q" for k, _ in ep["items"])
-                 for ep in edit.values())    # hand-encoded because OCR failed (figures, a TOC page)
-    edit_resp = ('<respStmt xml:id="edit"><resp>Hand-encoded page (data/edit): text corrected against the page '
-                 'image and its structure encoded by hand' + (' (in a quoted document: entries, item numbers, later '
-                 'additions in small type as add)' if quoted_doc else '') + '</resp><name>Schück digital</name>'
-                 '</respStmt>\n') if edit else ""
-    edit_decl = (" Pages OCR could not read are encoded by hand (#edit); pictures and plates are not transcribed, "
-                 "only their printed captions." if unread else "") + (
-                 " Some quoted documents are encoded by hand (#edit): entries carry their item number and year as "
+                 for ep in edit.values())    # encoded in data/edit because OCR failed (figures, a TOC page)
+    edit_resp = ('<respStmt xml:id="edit"><resp>Page encoded with AI assistance (data/edit), not proofread: text '
+                 'corrected against the page image and its structure encoded' + (' (in a quoted document: entries, '
+                 'item numbers, later additions in small type as add)' if quoted_doc else '') + '</resp>'
+                 '<name>Claude (Anthropic)</name></respStmt>\n') if edit else ""
+    edit_decl = (" Pages OCR could not read are encoded with AI assistance and not proofread (#edit); pictures and "
+                 "plates are not transcribed, only their printed captions." if unread else "") + (
+                 " Some quoted documents are encoded with AI assistance and not proofread (#edit): entries carry "
+                 "their item number and year as "
                  "label, and the additions Schück prints in smaller type are add (place=\"margin\" where printed in "
                  "the margin)." if quoted_doc else "")
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
