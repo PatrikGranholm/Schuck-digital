@@ -2,7 +2,7 @@
 // Schück digital: static reader for the TEI volumes in data/ (built by scripts/build_site.py).
 const TEI = "http://www.tei-c.org/ns/1.0";
 const $ = (id) => document.getElementById(id);
-const S = { vols: [], cache: {}, tokens: {}, cur: null, osd: null, page: -1, view: "read", reg: { persons: [], places: [] }, entry: {} };
+const S = { vols: [], cache: {}, tokens: {}, cur: null, osd: null, page: -1, view: "read", reg: { persons: [], places: [] }, entry: {}, mss: {} };
 
 // ---------------------------------------------------------------- helpers
 function h(tag, cls, text) {
@@ -166,40 +166,26 @@ function render(node, parent, ctx) {
       const ms = [node, ...node.getElementsByTagNameNS(TEI, "idno")].filter((x) => x.getAttribute("corresp"))
         .map((x) => ({ url: x.getAttribute("corresp"), facs: x.getAttribute("facs") || "" }));
       if (a("corresp")) {
-        // a cited volume without shelfmark: the academy's minutes or royal letters (digitised: open in the
-        // viewer, with the record after it), a De la Gardie volume (not digitised: the record)
-        if (a("facs")) e.appendChild(viewerLink(h("a", "iiifbtn", "visa"), a("facs"), a("corresp")));
-        const l = h("a", "shelfmark ms srclink");
-        l.href = a("corresp"); l.target = "_blank"; l.rel = "noopener";
-        l.title = a("facs") ? recordTitle(a("corresp")) : extTitle(a("corresp"), false);
-        l.onclick = (ev) => ev.stopPropagation();
-        e.appendChild(l);
+        // a cited volume without shelfmark: the academy's minutes or royal letters, a De la Gardie volume.
+        // The citation opens the volume's card (msCard)
+        e.classList.add("mscite");
+        e.dataset.ms = a("corresp");
+        if (a("facs")) e.dataset.facs = a("facs");
       }
       V.sources.push({ id: e.id, org: org ? norm(org.textContent) : "", text: norm(plain(node)), page: ctx.page, chapter: ctx.chapter, ms });
-      e.title = "Källhänvisning";
+      e.title = a("corresp") ? "Källhänvisning: klicka för uppgifter om volymen" : "Källhänvisning";
       break;
     }
     case "idno": {
       // a shelfmark linked to manuscripta.se (scripts/manuscripta.py) or a Riksarkivet volume (scripts/riksarkivet.py):
-      // @corresp = the catalogue record, @facs = IIIF manifest where digitised
-      // Digitised (@facs): the shelfmark opens the manuscript in the viewer beside Schück's page, and a ↗ after
-      // it opens the record
-      if (a("corresp") && a("facs")) {
-        e = h("span", "shelfwrap");
-        const sm = viewerLink(h("a", "shelfmark iiif"), a("facs"), a("corresp"));
-        renderKids(node, sm, ctx);
-        const rec = h("a", "shelfmark ms srclink");
-        rec.href = a("corresp"); rec.target = "_blank"; rec.rel = "noopener";
-        rec.title = recordTitle(a("corresp"));
-        rec.onclick = (ev) => ev.stopPropagation();
-        e.append(sm, rec);
-        break;
-      }
+      // @corresp = the catalogue record, @facs = IIIF manifest where digitised.
+      // A linked shelfmark opens the manuscript's card (msCard), with the viewer and the record
       if (a("corresp")) {
-        e = h("a", "shelfmark ms");
+        e = h("a", `shelfmark ms${a("facs") ? " iiif" : ""}`);
         e.href = a("corresp"); e.target = "_blank"; e.rel = "noopener";
-        e.title = extTitle(a("corresp"), false);
-        e.onclick = (ev) => ev.stopPropagation();
+        e.dataset.ms = a("corresp");
+        if (a("facs")) e.dataset.facs = a("facs");
+        e.title = "Uppgifter om handskriften";
       } else e = h("span", "shelfmark");
       renderKids(node, e, ctx);
       break;
@@ -447,18 +433,6 @@ function getMirador() {
 }
 const canView = () => innerWidth >= 760;
 const recordTitle = (url) => (url.includes("riksarkivet") ? "Volymen i Riksarkivets arkivkatalog" : "Posten på manuscripta.se");
-// a link that opens a manifest in the viewer (the record when there is no facsimile pane)
-function viewerLink(el, manifest, record) {
-  el.href = record; el.target = "_blank"; el.rel = "noopener";
-  el.title = "Visa handskriften bredvid Schücks sida";
-  el.onclick = (ev) => {
-    ev.stopPropagation();
-    if (!canView()) return;
-    ev.preventDefault();
-    openManuscript(manifest, record);
-  };
-  return el;
-}
 
 // Schück's volume as a IIIF Presentation 3 manifest, built from the TEI's surfaces (plain images, no image service)
 const schuckId = (V) => new URL(`iiif/${V.meta.vol}/manifest`, document.baseURI).href;
@@ -580,6 +554,13 @@ document.addEventListener("click", (e) => {
     e.stopPropagation();
     return;
   }
+  const ms = e.target.closest("#text [data-ms]");
+  if (ms) {
+    e.preventDefault();
+    showPopover(ms, msCard(ms.dataset.ms, ms.dataset.facs, ms.textContent));
+    e.stopPropagation();
+    return;
+  }
   const pb = e.target.closest(".pb");
   if (pb && S.cur) { document.body.classList.remove("nofacs"); showPage(+pb.dataset.i); return; }
   const fb = e.target.closest("figure button[data-facs]");
@@ -655,8 +636,14 @@ async function renderSources() {
   const f = fold($("sfilter").value), box = $("slist");
   box.innerHTML = "";
   const all = vs.flatMap((V) => V.sources.map((s) => [V, s]));
-  const hits = all.filter(([, s]) => !f || fold(s.text).includes(f));
+  const hits = all.filter(([, s]) => (!f || fold(s.text).includes(f)) && (!S.sUrl || s.ms.some((x) => x.url === S.sUrl)));
   $("scount").textContent = `${hits.length} av ${all.length} källhänvisningar i ${scopeLabel(vs)}`;
+  if (S.sUrl) {                                   // from a manuscript card: only the citations of that record
+    const clear = h("a", "", "visa alla");
+    clear.href = "#";
+    clear.onclick = (ev) => { ev.preventDefault(); S.sUrl = null; renderSources(); };
+    $("scount").append(` som hänvisar till ${S.sLabel} · `, clear);
+  }
   const groups = {};
   for (const [V, s] of hits) {
     const g = (REPOS.find(([re]) => re.test(s.org)) || [null, s.org || "Övriga"])[1];
@@ -787,6 +774,41 @@ function idLinks(e) {
   }
   return box;
 }
+// a cited manuscript or archive volume (data/manuscripts.json, from scripts/build_site.py)
+function msCard(url, facs, printed) {
+  const m = S.mss[url] || {}, box = h("div");
+  box.appendChild(h("h4", "", m.holder ? `${m.holder}, ${m.shelfmark}` : norm(printed)));
+  if (m.title) box.appendChild(h("div", "", m.title));
+  if (m.date && !(m.title || "").includes(m.date)) box.appendChild(h("div", "", m.date));
+  box.appendChild(h("div", "muted", facs ? `Digitaliserad${m.images ? `, ${m.images} bilder` : ""}.` : "Inte digitaliserad."));
+  const c = m.counts || {}, here = c[S.cur.meta.vol] || 0, total = Object.values(c).reduce((x, y) => x + y, 0);
+  const nh = (n) => `${n} ${n === 1 ? "hänvisning" : "hänvisningar"}`;
+  if (total) box.appendChild(h("div", "muted", `${nh(here)} i ${partLabel(S.cur.meta)}${total > here ? `, ${nh(total)} i alla delar` : ""}`));
+  const links = h("div", "links"), rec = h("a", "", `${extLabel(url)} ↗`);
+  rec.href = url; rec.target = "_blank"; rec.rel = "noopener";
+  rec.title = recordTitle(url);
+  links.appendChild(rec);
+  box.appendChild(links);
+  const act = h("div", "actions");
+  if (facs && canView()) {
+    const v = h("button", "ghost", "Visa bredvid Schücks sida");
+    v.onclick = () => { $("popover").hidden = true; openManuscript(facs, url); };
+    act.appendChild(v);
+  }
+  const all = h("button", "ghost", "Alla hänvisningar");
+  all.onclick = () => {
+    $("popover").hidden = true;
+    S.sUrl = url;
+    S.sLabel = m.holder ? m.shelfmark : norm(printed);
+    $("sfilter").value = "";
+    $("sallvols").checked = true;
+    setView("sources");
+    renderSources();
+  };
+  act.appendChild(all);
+  box.appendChild(act);
+  return box;
+}
 function entryCard(id, low) {
   const e = S.entry[id], box = h("div");
   if (!e) { box.appendChild(h("div", "muted", "Ej identifierad i registret.")); return box; }
@@ -907,7 +929,7 @@ function initUI() {
   $("toc").onchange = (e) => { if (e.target.value) location.hash = e.target.value; e.target.value = ""; };
   for (const b of document.querySelectorAll(".tabs button")) b.onclick = () => setView(b.dataset.view);
   $("qfilter").oninput = () => renderQuotes();
-  $("sfilter").oninput = () => renderSources();
+  $("sfilter").oninput = () => { S.sUrl = null; renderSources(); };
   for (const [box, fn] of [["qallvols", renderQuotes], ["sallvols", renderSources]]) {   // remembered per viewer
     $(box).checked = store.get(box) === "1";
     $(box).onchange = () => { store.set(box, $(box).checked ? "1" : "0"); fn(); };
@@ -984,6 +1006,9 @@ function initUI() {
     S.reg = await (await fetch("data/register.json")).json();
     for (const k of ["persons", "places"]) for (const e of S.reg[k]) S.entry[e.id] = { ...e, kind: k };
   } catch { /* no register yet: the name views stay empty */ }
+  try {
+    S.mss = await (await fetch("data/manuscripts.json")).json();
+  } catch { /* the manuscript cards show only what the TEI has */ }
   initUI();
   addEventListener("hashchange", route);
   await route();
