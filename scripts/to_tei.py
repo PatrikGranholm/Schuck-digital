@@ -64,6 +64,12 @@ BIBL_NOTE = re.compile(rf"^(?:{REPO}|{SERIES})[^();]{{0,160}}")
 SHELF = re.compile(r"sign\.? ?[A-ZÅÄÖ][^,;)]*|vol\. ?\d+[^,;)]*")
 # a shelfmark right after K. B. / U. B. without "sign.": "K. B. F. a. 10, 2", "U. B. N 73", "K. B. Fm 2 a"
 # (series letters + number, a part ", 2" only at the end of the citation)
+# more volumes of the same series after a shelfmark, two or more bare numbers: "sign. F c. 1, 2, 3, 4" is
+# Fc 1, Fc 2, Fc 3 and Fc 4. One number or range is a part and belongs to the shelfmark: "sign. M 11, 1" is
+# M 11:1, "sign. N 1, 1—8" N 1:1-8 (SHELF_PART)
+SHELF_MORE = re.compile(r"(?:(?:,| och) ?\d+\b(?![—–:.-]?\d)){2,}")
+SHELF_AND = re.compile(r" och (?=[A-ZÅÄÖ](?:\.? ?[a-z])?\.? ?\d)")
+SHELF_PART = re.compile(r", ?\d+(?:[—–-]\d+)?\b(?![—–:.-]?\d)")
 BARE_SHELF = re.compile(r" ([A-ZÅÄÖ](?:[a-z]|\. ?[a-z])?\.? ?\d+(?:, ?\d+(?=\W*$))?(?: [a-z]\b)?)(?=[ ,.]|$)")
 
 # point placeholders (zero-width elements inside paragraph strings): plane-16 private use
@@ -185,7 +191,21 @@ def bibl_spans(plain, footnote=False):
         # without "R. A."): a volume of the fonds SE/RA/1411 (scripts/riksarkivet.py)
         kansli = KANSLI.search(txt) and holder is None and (not rm or rm.group(0).startswith(("R", "Riks")))
         # (start, shelfmark text, key in data/sources/manuscripta.tsv)
-        shelves = [(sm.start(), s := sm.group(0).rstrip(" ."), shelf_key(s)) for sm in SHELF.finditer(txt)]
+        shelves = []
+        for sm in SHELF.finditer(txt):
+            s = sm.group(0).rstrip(" .")
+            if s.startswith("sign") and not SHELF_MORE.match(txt, sm.start() + len(s)) \
+                    and (pm := SHELF_PART.match(txt, sm.start() + len(s))):
+                s += pm.group(0)
+            # two shelfmarks of one holder: "sign. F e. 14 och M 11,5"
+            for k, piece in enumerate(SHELF_AND.split(s)):
+                off = s.index(piece) if k else 0
+                shelves.append((sm.start() + off, piece, shelf_key(piece)))
+        for sm in SHELF.finditer(txt):
+            if (more := SHELF_MORE.match(txt, sm.start() + len(sm.group(0).rstrip(" .")))):
+                series = re.sub(r"\d+$", "", sm.group(0).rstrip(" ."))
+                shelves += [(n.start(), n.group(0), shelf_key(series + n.group(0)))
+                            for n in re.finditer(r"\d+", txt[:more.end()]) if n.start() >= more.start()]
         if holder == "KB":
             shelves += isl_shelves(txt)
         if not shelves and holder and (bm := BARE_SHELF.match(txt, rm.end())):
@@ -205,6 +225,41 @@ def bibl_spans(plain, footnote=False):
                 # the volume's catalogue page at Riksarkivet; its IIIF manifest where it is digitised
                 attrs |= {"corresp": ra["url"]} | ({"facs": ra["manifest"]} if ra["manifest"] else {})
             out.append((a + start, a + start + len(shelf), "idno", attrs))
+    return manual_spans(plain, out)
+
+
+def manual_spans(plain, out):
+    """Apply data/sources/manual.tsv: drop the rules' citation spans that overlap a row's text, and (action
+    tag) put a <bibl> on it with an <orgName> for a holder it opens with and an <idno> for each shelfmark."""
+    for r in MANUAL.get(CURRENT["vol"], []):
+        txt = r["text"]
+        for m in re.finditer(re.escape(txt), plain):
+            MANUAL_USED.add((CURRENT["vol"], txt))
+            a, b = m.start(), m.end()
+            out = [x for x in out if x[2] not in ("bibl", "orgName", "idno") or x[1] <= a or x[0] >= b]
+            if (r.get("action") or "tag").strip() == "skip":
+                continue
+            out.append((a, b, "bibl", {}))
+            if rm := re.match(REPO, txt):
+                out.append((a, a + rm.end(), "orgName"))
+            pos = 0     # each shelfmark is looked for after the one before it ("F c. 1|2|3")
+            for part in filter(None, (x.strip() for x in (r.get("shelfmarks") or "").split("|"))):
+                shelf, _, target = part.partition("=")
+                shelf, target = shelf.strip(), target.strip()
+                k = txt.find(shelf, pos)
+                if k < 0:
+                    raise SystemExit(f"manual.tsv: shelfmark {shelf!r} is not in {txt!r}")
+                attrs = {}
+                if target.startswith("http"):
+                    attrs["corresp"] = target
+                    ms = next((x for x in MANUSCRIPTA.values() if x["url"] == target), None) \
+                        or next((x for x in RIKSARKIVET.values() if x["url"] == target), None)
+                    if ms and ms["manifest"]:
+                        attrs["facs"] = ms["manifest"]
+                elif (ms := MANUSCRIPTA.get((r["holder"].strip(), target or shelf_key(shelf) or ""))) and ms["manifest"]:
+                    attrs |= {"corresp": ms["url"], "facs": ms["manifest"]}
+                out.append((a + k, a + k + len(shelf), "idno", attrs))
+                pos = k + len(shelf)
     return out
 
 
@@ -271,6 +326,16 @@ _cf = ROOT / "data" / "sources" / "corrections.tsv"
 if _cf.exists():
     with _cf.open() as fh:
         CORRECTIONS = {(r["vol"], r["printed"]): r["corrected"] for r in csv.DictReader(fh, delimiter="\t")}
+# edge cases the rules miss, entered by hand: data/sources/manual.tsv (format in data/sources/README.md).
+# vol -> [row]; every occurrence of row["text"] in the volume is tagged as the row says, in place of the rules
+MANUAL = {}
+_uf = ROOT / "data" / "sources" / "manual.tsv"
+if _uf.exists():
+    with _uf.open() as fh:
+        for r in csv.DictReader((ln for ln in fh if not ln.startswith("#")), delimiter="\t"):
+            if r["vol"] and r["text"]:
+                MANUAL.setdefault(r["vol"], []).append(r)
+MANUAL_USED = set()     # (vol, text) of the rows applied, to report the unused ones
 # scripts/riksarkivet.py: (archive, key) -> record and manifest; ("kanslikollegium", "E IV 9"),
 # ("delagardie", "antikvitetskollegium" or a letter writer)
 RIKSARKIVET = {}
@@ -1696,6 +1761,9 @@ def main():
     ap.add_argument("--validate", action="store_true")
     a = ap.parse_args()
     xml, stats, spell_log = build(a.vol)
+    for r in MANUAL.get(a.vol, []):
+        if (a.vol, r["text"]) not in MANUAL_USED:
+            print(f"manual.tsv: not found in vol. {a.vol}: {r['text']!r}")
     out = ROOT / "tei" / f"schuck-{a.vol}.xml"
     out.parent.mkdir(exist_ok=True)
     try:
