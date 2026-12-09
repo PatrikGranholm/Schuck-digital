@@ -57,7 +57,7 @@ def blocks(vol):
         if el.tag == f"{T}pb" and el.get("n"):
             page[0] = el.get("n")
             offs.append((len("".join(buf)), page[0]))
-        if el.tag == f"{T}fw":          # running head and page number at a page break: not text
+        if el.tag in (f"{T}fw", f"{T}sic"):   # running head and page number at a page break, a misprint: not text
             if el.tail:
                 buf.append(el.tail)
             return

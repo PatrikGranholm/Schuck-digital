@@ -61,6 +61,11 @@ def extract_units(tei_path):
             if u is not None:
                 u["pages"].append([sum(map(len, u["buf"])), state["page"]])
             return
+        if tag == "choice" and u is not None and (c := el.find(f"{T}corr")) is not None and c.get("resp") == "#editor":
+            # an editor's correction (data/sources/corrections.tsv): to_tei.py hashes the printed reading
+            s = el.find(f"{T}sic")
+            u["buf"].append("".join(s.itertext()) if s is not None else "")
+            return
         if tag in SKIP_TEXT:
             return
         if tag == "note":

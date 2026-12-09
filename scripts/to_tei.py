@@ -184,9 +184,13 @@ def bibl_spans(plain, footnote=False):
             attrs = {}
         out.append((a, b, "bibl", attrs))
         rm = re.match(REPO, txt)
-        if rm:
+        held = rm.group(0) if rm else None
+        if rm and (corr := holder_correction(txt, rm)):   # a misprinted holder: "K. B. Gahm" for "U. B. Gahm"
+            held = corr
+            out.append((a, a + rm.end(), "orgName", {"_corr": corr}))
+        elif rm:
             out.append((a, a + rm.end(), "orgName"))
-        holder = holder_of(rm.group(0)) if rm else None
+        holder = holder_of(held) if rm else None
         # Kanslikollegium's incoming letters ("R. A. Kanslikoll. Inkomna skrivelser sign. E IV. 9", also
         # without "R. A."): a volume of the fonds SE/RA/1411 (scripts/riksarkivet.py)
         kansli = KANSLI.search(txt) and holder is None and (not rm or rm.group(0).startswith(("R", "Riks")))
@@ -211,7 +215,7 @@ def bibl_spans(plain, footnote=False):
         if not shelves and holder and (bm := BARE_SHELF.match(txt, rm.end())):
             shelves = [(bm.start(1), s := bm.group(1).rstrip(" ."), shelf_key(s))]
         # the holder named last before the shelfmark ("K. B. papp. fol. 28 … samt U. B. sign. R 705")
-        orgs = [(m.start(), holder_of(m.group(0))) for m in re.finditer(REPO, txt)]
+        orgs = [(m.start(), holder if m.start() == 0 else holder_of(m.group(0))) for m in re.finditer(REPO, txt)]
         for start, shelf, key in sorted(shelves):
             h = next((o for s, o in reversed(orgs) if s < start), holder)
             attrs = {}
@@ -226,6 +230,20 @@ def bibl_spans(plain, footnote=False):
                 attrs |= {"corresp": ra["url"]} | ({"facs": ra["manifest"]} if ra["manifest"] else {})
             out.append((a + start, a + start + len(shelf), "idno", attrs))
     return manual_spans(plain, out)
+
+
+def holder_correction(txt, rm):
+    """The corrected holder of a citation whose printed holder is a misprint, from a corrections.tsv row whose
+    printed text opens with a holder and differs from the corrected text only there; None if there is none."""
+    for (v, printed), corr in CORRECTIONS.items():
+        if v != CURRENT["vol"] or not txt.startswith(printed) or not (pm := re.match(REPO, printed)):
+            continue
+        cm = re.match(REPO, corr)
+        if not cm or printed[pm.end():] != corr[cm.end():]:
+            raise SystemExit(f"corrections.tsv: {printed!r} -> {corr!r} must differ only in the holder")
+        if pm.end() == rm.end():
+            return cm.group(0)
+    return None
 
 
 def manual_spans(plain, out):
@@ -320,7 +338,8 @@ if _mf.exists():
         MANUSCRIPTA = {(r["holder"], r["key"]): r for r in csv.DictReader(fh, delimiter="\t")}
 ACADEMY = [r for (h, _), r in MANUSCRIPTA.items() if h == "RAA"]
 # misprinted shelfmarks: (vol, shelfmark as printed) -> corrected shelfmark, linked in its place and encoded
-# as choice/sic/corr (resp="#editor"); the note column says how the correction was established
+# as choice/sic/corr (resp="#editor"); the note column says how the correction was established. A row whose
+# printed text opens with a holder ("K. B. Gahm sign. U 112") corrects the holder of the citation it opens.
 CORRECTIONS = {}
 _cf = ROOT / "data" / "sources" / "corrections.tsv"
 if _cf.exists():
@@ -535,24 +554,25 @@ def corrected_shelves(spans):
     <idno> may not contain <choice>, so the choice wraps two idnos: the printed one and the corrected, linked one."""
     keep, repl = [], []
     for s in spans:
-        if s[2] == "idno" and len(s) > 3 and "_corr" in s[3]:
+        if s[2] in ("idno", "orgName") and len(s) > 3 and "_corr" in s[3]:
             attrs = {k: v for k, v in s[3].items() if k != "_corr"}
-            repl.append((s[0], s[1], s[3]["_corr"], attrs))
+            repl.append((s[0], s[1], s[3]["_corr"], attrs, s[2]))
         else:
             keep.append(s)
     return keep, repl
 
 
-def choice_xml(plain, a, b, corr, attrs):
+def choice_xml(plain, a, b, corr, attrs, tag="idno"):
     linked = "".join(f' {k}="{escape(v)}"' for k, v in attrs.items())
-    return (f'<choice><sic><idno type="shelfmark">{escape(plain[a:b])}</idno></sic><corr resp="#editor">'
-            f'<idno type="shelfmark"{linked}>{escape(corr)}</idno></corr></choice>')
+    o = '<idno type="shelfmark"' if tag == "idno" else "<orgName"
+    return (f'<choice><sic>{o}>{escape(plain[a:b])}</{tag}></sic><corr resp="#editor">'
+            f'{o}{linked}>{escape(corr)}</{tag}></corr></choice>')
 
 
 def inline(text, ph, extra_spans=(), footnote=False):
     plain, spans, points = parse_markup(text)
     bs, corr = corrected_shelves(bibl_spans(plain, footnote))
-    repl = [(a, b, choice_xml(plain, a, b, c, at)) for a, b, c, at in corr]
+    repl = [(a, b, choice_xml(plain, a, b, c, at, t)) for a, b, c, at, t in corr]
     return serialize(plain, spans + list(extra_spans) + bs + ner_spans(plain), points, ph, repl)
 
 
@@ -1278,12 +1298,12 @@ def build(vol):
             spell_log.append((page_n, dw, tw, plain[max(0, p - 50):p] + "[" + dw + "]" + plain[e:e + 50]))
         stats["spelling"] += len(repl)
         bs, corr = corrected_shelves(bs)
-        for a, b, c, at in corr:
+        for a, b, c, at, t in corr:
             if not any(a < x < b for x in inner - {a, b}):
-                repl.append((a, b, choice_xml(plain, a, b, c, at)))
+                repl.append((a, b, choice_xml(plain, a, b, c, at, t)))
                 stats["corrected"] += 1
-            else:                       # another element inside the shelfmark: keep it as printed, unlinked
-                bs.append((a, b, "idno", {}))
+            else:                       # another element inside the shelfmark or holder: keep it as printed, unlinked
+                bs.append((a, b, t, {}) if t == "idno" else (a, b, t))
         names = [n for n in names if not any(a < n[0] < b or a < n[1] < b for a, b, _ in repl)]
         xml = serialize(plain, spans + qspans + bs + names, points, ph.xml, repl)
         cur_div.append(f"<{el}>{xml}</{el.split()[0]}>")
@@ -1734,7 +1754,7 @@ def build(vol):
 <respStmt xml:id="gt"><resp>Transcription checked against the page image</resp><name>Schück digital</name></respStmt>
 <respStmt xml:id="dots"><resp>OCR, layout analysis</resp><name>dots.mocr (rednote-hilab), via vLLM</name></respStmt>
 <respStmt xml:id="errata"><resp>Correction from the printed errata list (Rättelser)</resp><name>Henrik Schück</name></respStmt>
-<respStmt xml:id="editor"><resp>Correction of a misprinted shelfmark, checked against the manuscript catalogue (data/sources/corrections.tsv)</resp><name>Schück digital</name></respStmt>
+<respStmt xml:id="editor"><resp>Correction of a misprinted shelfmark or holder, checked against the manuscript catalogue (data/sources/corrections.tsv)</resp><name>Schück digital</name></respStmt>
 <respStmt xml:id="textlayer"><resp>OCR</resp><name>Text layer of the source PDF</name></respStmt>
 {edit_resp}<respStmt xml:id="toc"><resp>Sidenote the OCR dropped: wording from the printed table of contents, position from the text layer's margin words</resp><name>scripts/to_tei.py</name></respStmt>
 <respStmt xml:id="spelling"><resp>Old-spelling rule: inside quotations, the text layer's reading where dots.mocr differs from it only by w/v, j/i or a doubled letter (dots.mocr's reading kept as rdg)</resp><name>scripts/to_tei.py</name></respStmt>
@@ -1744,7 +1764,7 @@ def build(vol):
 <sourceDesc><bibl><author>Henrik Schück</author>, <title>{escape(struct["title"])}</title> <biblScope unit="volume">{meta["part"]}</biblScope>. <pubPlace>Stockholm</pubPlace> <date when="{meta["year"]}">{meta["year"]}</date>. <ref target="{LIBRIS}">Libris</ref></bibl></sourceDesc>
 </fileDesc>
 <encodingDesc>
-<editorialDecl><p>Text from verified ground truth where available (pb/@resp="#gt"), otherwise from dots.mocr OCR (#dots) or the PDF text layer (#textlayer). Uncorrected OCR.{edit_decl} Spelling, including that of quoted sources, is kept as printed. A misprinted shelfmark is given as choice/sic/corr (resp="#editor"), and only the corrected one is linked. Where dots.mocr modernised the spelling of a quotation (w/v, j/i, doubled letters) and the text layer has the old form, the old form is given in app/lem (resp="#spelling") with dots.mocr's reading in rdg. End-of-line hyphenation is removed; words broken across pages carry pb/@break="no". Footnotes and marginal summaries are placed at their anchors; placements marked cert="low" are guesses. Person and place names (persName, placeName) come from named-entity recognition (KB-BERT); @ref points to tei/register.xml, and @cert gives the certainty of the identification (low = an unreviewed guess).</p></editorialDecl>
+<editorialDecl><p>Text from verified ground truth where available (pb/@resp="#gt"), otherwise from dots.mocr OCR (#dots) or the PDF text layer (#textlayer). Uncorrected OCR.{edit_decl} Spelling, including that of quoted sources, is kept as printed. A misprinted shelfmark or holder is given as choice/sic/corr (resp="#editor"), and only the corrected one is linked. Where dots.mocr modernised the spelling of a quotation (w/v, j/i, doubled letters) and the text layer has the old form, the old form is given in app/lem (resp="#spelling") with dots.mocr's reading in rdg. End-of-line hyphenation is removed; words broken across pages carry pb/@break="no". Footnotes and marginal summaries are placed at their anchors; placements marked cert="low" are guesses. Person and place names (persName, placeName) come from named-entity recognition (KB-BERT); @ref points to tei/register.xml, and @cert gives the certainty of the identification (low = an unreviewed guess).</p></editorialDecl>
 </encodingDesc>
 </teiHeader>
 <facsimile>

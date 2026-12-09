@@ -5,7 +5,7 @@
 | `manuscripta.tsv` | `scripts/manuscripta.py` | KB, UUB and RAA records on manuscripta.se: shelf key, record, IIIF manifest, date, title |
 | `riksarkivet.tsv` | `scripts/riksarkivet.py` | the Riksarkivet volumes Schück cites (Kanslikollegium, De la Gardie collection) |
 | `citations.tsv` | `scripts/sources.py` | inventory of every citation in the TEI, and whether `to_tei.py` tags it |
-| `corrections.tsv` | by hand | misprinted shelfmarks, linked in their corrected form (TEI `choice/sic/corr`, `resp="#editor"`) |
+| `corrections.tsv` | by hand | misprinted shelfmarks, linked in their corrected form (TEI `choice/sic/corr`, `resp="#editor"`); a row whose printed text opens with a holder (`K. B. Gahm sign. U 112`) corrects that citation's holder |
 | `manual.tsv` | by hand | citations the rules in `to_tei.py` miss or get wrong |
 
 ## manual.tsv
