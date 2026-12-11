@@ -210,7 +210,9 @@ function render(node, parent, ctx) {
     case "choice": {
       const sic = node.getElementsByTagNameNS(TEI, "sic")[0];
       e = h("span", "choice");
-      e.title = `Rättat enligt Rättelser. Trycket har: ${sic ? norm(sic.textContent) : ""}`;
+      const corr = node.getElementsByTagNameNS(TEI, "corr")[0];
+      const by = corr && corr.getAttribute("resp") === "#editor" ? "av utgivaren" : "enligt Rättelser";
+      e.title = `Rättat ${by}. Trycket har: ${sic ? norm(sic.textContent) : ""}`;
       renderKids(node, e, ctx);
       break;
     }
