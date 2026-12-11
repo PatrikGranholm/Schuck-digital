@@ -83,5 +83,5 @@ Open tasks, roughly in priority order. Background and measurements are in [PLAN.
 - [x] ~~Create the GitHub repository, make the first commit, run `scripts/deploy_pages.sh`, and switch on Pages.~~ Done 2026-11-22: https://github.com/PatrikGranholm/Schuck-digital, live at https://patrikgranholm.github.io/Schuck-digital/. Code MIT, data CC0 1.0 (`LICENSE`).
 - [x] ~~Redeploy the site with the 2026-11-27 work (manuscripta links, Rättelser, vol. II errata).~~ Done 2026-11-27: `gh-pages` build `878fa00` from `main` `e280b3e`, pushed by the user; checked live.
 - [x] ~~Redeploy the site with the 2026-12-08 work (vol. II's misprinted holder and `F l 5`, commits `519bc6e`, `f3938f5`).~~ Done 2026-12-11: `gh-pages` build `06d6480` from `main` `f3938f5`; checked live (vol. II TEI has `F l 5`).
-- [ ] Redeploy the site with the 2026-12-11 vol. I OCR fixes (`wåre`, `förskingrades`).
+- [x] ~~Redeploy the site with the 2026-12-11 vol. I OCR fixes (`wåre`, `förskingrades`).~~ Done 2026-12-11: `gh-pages` build `560b85c` from `main` `7ca0efd`; checked live.
 - [ ] Run `to_tei.py --validate` on the machine with Oxygen: the TEI from 2026-11-27 (`<choice>` around `<idno>`, the `errata` span) is well-formed but was not validated against tei_all.
