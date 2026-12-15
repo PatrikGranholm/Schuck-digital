@@ -160,7 +160,7 @@ function render(node, parent, ctx) {
       e = h("span", "quote");
       const id = a("xml:id");
       if (id) e.id = id;
-      if (id && !a("prev")) V.quotes.push({ id, page: ctx.page, chapter: ctx.chapter });
+      if (id && !a("prev")) V.quotes.push({ id, page: ctx.page, chapter: ctx.chapter, note: ctx.note });
       renderKids(node, e, ctx);
       break;
     }
@@ -180,7 +180,7 @@ function render(node, parent, ctx) {
         if (a("facs")) e.dataset.facs = a("facs");
       }
       const [repo, rows] = (S.src.cites[V.meta.vol] || [])[V.bibln.get(node)] || [org ? norm(org.textContent) : "Övriga", []];
-      V.sources.push({ id: e.id, repo, rows, text: norm(plain(node)), page: ctx.page, chapter: ctx.chapter, ms });
+      V.sources.push({ id: e.id, repo, rows, text: norm(plain(node)), page: ctx.page, chapter: ctx.chapter, note: ctx.note, ms });
       e.title = a("corresp") ? "Källhänvisning: klicka för uppgifter om volymen" : "Källhänvisning";
       break;
     }
@@ -612,6 +612,9 @@ function li(where, html, target) {
   return e;
 }
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+// the link target of an item in a list: a footnote's content is only in the DOM while the note is open,
+// so an item inside one goes to its footnote marker, which goTo then opens
+const at = (V, x) => `${V.meta.vol}/${x.note !== undefined ? `fnref${x.note}` : x.id}`;
 const where = (x) => `${x.page ? "s. " + x.page : ""}${x.chapter ? " · " + x.chapter : ""}`;
 
 // the volumes a list covers: the one being read, or (checkbox "alla delar") every volume, loaded as needed.
@@ -643,7 +646,7 @@ async function renderQuotes() {
     (hits.length > QUOTE_MAX ? ` (de ${QUOTE_MAX} första visas; filtrera för att se fler)` : "");
   for (const [V, q] of hits.slice(0, QUOTE_MAX)) {
     const t = q.text.length > 320 ? q.text.slice(0, 320) + " …" : q.text;
-    list.appendChild(li(whereIn(vs, V, q), esc(t), `${V.meta.vol}/${q.id}`));
+    list.appendChild(li(whereIn(vs, V, q), esc(t), at(V, q)));
   }
 }
 
@@ -812,7 +815,7 @@ function downloadConcordance() {
 function sourceItems(vs, items) {
   const ol = h("ol", "items");
   for (const [V, s] of items) {
-    const item = li(whereIn(vs, V, s), esc(s.text), `${V.meta.vol}/${s.id}`);
+    const item = li(whereIn(vs, V, s), esc(s.text), at(V, s));
     for (const x of s.ms) {                // manuscripta.se or Riksarkivet
       const m = h("a", "mslink", extLabel(x.url));
       m.href = x.url; m.target = "_blank"; m.rel = "noopener";
@@ -821,7 +824,7 @@ function sourceItems(vs, items) {
       item.lastChild.append(" ", m);
       if (x.facs && canView()) {           // digitised: go to the citation and open the manuscript beside the page
         const v = h("a", "mslink", "visa");
-        v.href = `#${V.meta.vol}/${s.id}`;
+        v.href = `#${at(V, s)}`;
         v.title = "Visa handskriften bredvid Schücks sida";
         v.onclick = (ev) => {
           ev.stopPropagation();
