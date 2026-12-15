@@ -391,6 +391,16 @@ function onScroll() {
   }, 80);
 }
 
+// the page a reader asks for: a printed page number ("145", "s. 145", "xii") or an image number ("b 160",
+// "bild 160"); the index in V.pages, or -1
+function findPage(q) {
+  const V = S.cur;
+  if (!V) return -1;
+  q = q.trim().toLowerCase().replace(/^s(id(an?)?)?\.?\s*/, "");
+  const img = q.match(/^b(ild)?\.?\s*(\d+)$/);
+  if (img) return V.pages.findIndex((p) => +p.facs.split("-").pop() === +img[2]);
+  return q ? V.pages.findIndex((p) => (p.n || "").toLowerCase() === q) : -1;
+}
 function showPage(i) {
   const V = S.cur;
   if (!V || i < 0 || i >= V.pages.length) return;
@@ -1101,6 +1111,17 @@ function initUI() {
   $("pgprev").onclick = () => { $("follow").checked = false; showPage(S.page - 1); };
   $("pgnext").onclick = () => { $("follow").checked = false; showPage(S.page + 1); };
   $("follow").onchange = () => { if ($("follow").checked) onScroll(); };
+  $("pgform").onsubmit = (ev) => {                   // a page in the facsimile only: the text stays where it is
+    ev.preventDefault();
+    const i = findPage($("pggo").value);
+    $("pggo").classList.toggle("bad", i < 0);
+    if (i < 0) return;
+    $("follow").checked = false;
+    document.body.classList.remove("nofacs");
+    showPage(i);
+    $("pggo").value = "";
+  };
+  $("pggo").oninput = () => $("pggo").classList.remove("bad");
   $("facsbtn").onclick = () => {
     document.body.classList.toggle("nofacs");
     store.set("nofacs", document.body.classList.contains("nofacs") ? "1" : "");
