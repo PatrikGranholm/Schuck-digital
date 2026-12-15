@@ -7,6 +7,7 @@
 | `citations.tsv` | `scripts/sources.py` | inventory of every citation in the TEI, and whether `to_tei.py` tags it |
 | `corrections.tsv` | by hand | misprinted shelfmarks, linked in their corrected form (TEI `choice/sic/corr`, `resp="#editor"`); a row whose printed text opens with a holder (`K. B. Gahm sign. U 112`) corrects that citation's holder |
 | `manual.tsv` | by hand | citations the rules in `to_tei.py` miss or get wrong |
+| `concordance.tsv` | `scripts/concordance.py`, then by hand | one row per shelfmark: Schück's references beside today's holder, shelfmark and record; the reader's Källor (list and concordance) is built from it |
 
 ## manual.tsv
 
@@ -24,3 +25,32 @@ after its own rules and reports a row whose text it does not find in the volume.
 
 A holder at the start of `text` (`K. B.`, `U. B.`, `R. A.` …) is tagged as `<orgName>`. After editing, rebuild the
 volume (`scripts/to_tei.py --vol <vol> --validate`) and the site.
+
+## concordance.tsv
+
+One row per shelfmark Schück cites, per repository as he names it (K. B., R. A., U. B. …), tab-separated.
+`scripts/concordance.py` writes it from the TEI of all volumes; edit it in a spreadsheet or text editor and keep it
+tab-separated. A rerun rewrites only the columns marked *auto*, adds rows for new shelfmarks, and keeps every row an
+editor has written in, also when no citation is left for it. `scripts/build_site.py` reads the file (refreshed from
+the TEI as a rerun would) for the reader's Källor.
+
+| column | meaning |
+|---|---|
+| `id` | *auto*. Repository code and the record URL or normalised shelfmark (`KB\|fc 2`). Do not edit: it is how a rerun finds the row |
+| `repository` | *auto*. The repository as Schück names it; `Övriga` when he names none |
+| `shelfmark` | *auto*. The shelfmark, normalised (`F c. 2` → `Fc 2`); a manuscripta.se record's own shelfmark; a Riksarkivet volume without a printed shelfmark: its volume number (`E 1626`) |
+| `printed` | *auto*. Schück's references with their count, most frequent first, separated by ` \| `; a misprint (`corrections.tsv`) is marked `[sic]` |
+| `citations`, `volumes` | *auto*. Number of citations, and per volume (`II 12 · III 7`) |
+| `holder` | today's holder |
+| `modern_shelfmark` | today's shelfmark or reference code |
+| `url` | the record: manuscripta.se, Riksarkivet, a library catalogue. Shown as a link in Källor |
+| `title` | the record's title |
+| `same_as` | the `id` of another row: this row's citations are listed under that one (spelling variants the rules keep apart, such as `Mindre sekreta deputationens acta` / `acter`) |
+| `note` | anything for the next reader; shown in the concordance |
+
+`holder`, `modern_shelfmark`, `url` and `title` are filled from `manuscripta.tsv` and `riksarkivet.tsv` when the row
+is linked and the cell is empty. A value written by hand is never overwritten; empty a cell to have it refilled.
+How citations are grouped (normalisation, `vol.` with its collection, a bare number continuing the shelfmark before
+it, the repository named last before a shelfmark) is described at the top of `scripts/concordance.py`.
+
+After editing: `scripts/build_site.py` (and a rerun of `scripts/concordance.py` after the TEI changes).

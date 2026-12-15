@@ -2,7 +2,7 @@
 // Schück digital: static reader for the TEI volumes in data/ (built by scripts/build_site.py).
 const TEI = "http://www.tei-c.org/ns/1.0";
 const $ = (id) => document.getElementById(id);
-const S = { vols: [], cache: {}, tokens: {}, cur: null, osd: null, page: -1, view: "read", reg: { persons: [], places: [] }, entry: {}, mss: {} };
+const S = { vols: [], cache: {}, tokens: {}, cur: null, osd: null, page: -1, view: "read", reg: { persons: [], places: [] }, entry: {}, mss: {}, src: { rows: {}, cites: {} } };
 
 // ---------------------------------------------------------------- helpers
 function h(tag, cls, text) {
@@ -44,6 +44,8 @@ async function loadVol(vol) {
     V.surfaces[s.getAttribute("xml:id")] = { url: g.getAttribute("url"), n: s.getAttribute("n"),
       w: parseInt(g.getAttribute("width"), 10), h: parseInt(g.getAttribute("height"), 10) };   // size: for the IIIF canvas
   }
+  // source citations numbered in document order, as scripts/build_site.py numbers them in sources.json
+  V.bibln = new Map(tei(doc, "bibl").filter((b) => b.getAttribute("type") === "source").map((b, i) => [b, i]));
   V.root = h("div", "volume");
   const ctx = { V, page: null, chapter: "", p: 0 };
   const text = tei(doc, "text")[0];
@@ -177,7 +179,8 @@ function render(node, parent, ctx) {
         e.dataset.ms = a("corresp");
         if (a("facs")) e.dataset.facs = a("facs");
       }
-      V.sources.push({ id: e.id, org: org ? norm(org.textContent) : "", text: norm(plain(node)), page: ctx.page, chapter: ctx.chapter, ms });
+      const [repo, rows] = (S.src.cites[V.meta.vol] || [])[V.bibln.get(node)] || [org ? norm(org.textContent) : "Övriga", []];
+      V.sources.push({ id: e.id, repo, rows, text: norm(plain(node)), page: ctx.page, chapter: ctx.chapter, ms });
       e.title = a("corresp") ? "Källhänvisning: klicka för uppgifter om volymen" : "Källhänvisning";
       break;
     }
@@ -634,61 +637,194 @@ async function renderQuotes() {
   }
 }
 
-const REPOS = [[/^(R\. ?A\.|Riksarkiv)/, "Riksarkivet (R. A.)"], [/^(K\. ?B\.|Kungl\. ?bibl)/, "Kungl. biblioteket (K. B.)"],
-  [/^(U\. ?U\. ?B\.|U\. ?B\.|Ups)/, "Uppsala universitetsbibliotek (U. B.)"], [/^V\. ?H\. ?A\. ?A\./, "V. H. A. A."]];
+// Källor: the citations by repository and shelfmark, or (Konkordans) one row per shelfmark with Schück's
+// references beside today's holder, shelfmark and record. Both come from data/sources.json, which
+// scripts/build_site.py makes from the editor's data/sources/concordance.tsv (scripts/concordance.py)
+const NO_MARK = "Utan signum";
+const natural = (a, b) => a.localeCompare(b, "sv", { numeric: true });
+function sourceRows(hits) {
+  // repository -> rows (a citation naming several shelfmarks is under each; one naming none under NO_MARK)
+  const repos = {};
+  for (const [V, s] of hits) {
+    const ids = s.rows.length ? s.rows : [`${s.repo}|`];
+    for (const id of ids) {
+      const r = S.src.rows[id] || { repository: s.repo, shelfmark: NO_MARK };
+      const g = (repos[r.repository] = repos[r.repository] || { n: new Set(), rows: {} });
+      g.n.add(s);
+      (g.rows[id] = g.rows[id] || { id, ...r, items: [] }).items.push([V, s]);
+    }
+  }
+  return Object.entries(repos).sort((a, b) => b[1].n.size - a[1].n.size).map(([repo, g]) => ({ repo, n: g.n.size,
+    rows: Object.values(g.rows).sort((a, b) => (a.shelfmark === NO_MARK) - (b.shelfmark === NO_MARK) || natural(a.shelfmark, b.shelfmark)) }));
+}
+const recordLink = (url) => {
+  const ln = h("a", "mslink", `${url.includes("manuscripta.se") ? "manuscripta.se" : url.includes("riksarkivet") ? "Riksarkivet" : new URL(url).hostname} ↗`);
+  ln.href = url; ln.target = "_blank"; ln.rel = "noopener";
+  ln.title = url.includes("manuscripta.se") || url.includes("riksarkivet") ? recordTitle(url) : url;
+  ln.onclick = (ev) => ev.stopPropagation();       // follow the link without opening or closing a group
+  return ln;
+};
+const clip = (t, n) => (t && t.length > n ? t.slice(0, n) + " …" : t || "");
+const volCounts = (items) => {
+  const c = {};
+  for (const [V] of items) c[V.meta.part] = (c[V.meta.part] || 0) + 1;
+  return Object.entries(c).map(([p, n]) => `${p} ${n}`).join(" · ");
+};
+
 async function renderSources() {
   S.sRendered = true;
+  const conc = $("smode").value === "conc";
   const vs = await listVols("sallvols", "scount", "s");
   if (!vs) return;
   const f = fold($("sfilter").value), box = $("slist");
   box.innerHTML = "";
+  $("sdownload").hidden = $("sinst").hidden = !conc;
   const all = vs.flatMap((V) => V.sources.map((s) => [V, s]));
-  const hits = all.filter(([, s]) => (!f || fold(s.text).includes(f)) && (!S.sUrl || s.ms.some((x) => x.url === S.sUrl)));
+  if (conc) return renderConcordance(vs, all, f, box);
+  const pick = S.sPick;                            // from the concordance: the citations of one row
+  const hits = all.filter(([V, s]) => (!f || fold(s.text).includes(f)) &&
+    (!S.sUrl || s.ms.some((x) => x.url === S.sUrl)) && (!pick || pick.has(`${V.meta.vol}/${s.id}`)));
   $("scount").textContent = `${hits.length} av ${all.length} källhänvisningar i ${scopeLabel(vs)}`;
-  if (S.sUrl) {                                   // from a manuscript card: only the citations of that record
+  if (S.sUrl || pick) {                            // from a manuscript card or the concordance: one record or row
     const clear = h("a", "", "visa alla");
     clear.href = "#";
-    clear.onclick = (ev) => { ev.preventDefault(); S.sUrl = null; renderSources(); };
+    clear.onclick = (ev) => { ev.preventDefault(); S.sUrl = S.sPick = null; renderSources(); };
     $("scount").append(` som hänvisar till ${S.sLabel} · `, clear);
   }
-  const groups = {};
-  for (const [V, s] of hits) {
-    const g = (REPOS.find(([re]) => re.test(s.org)) || [null, s.org || "Övriga"])[1];
-    (groups[g] = groups[g] || []).push([V, s]);
-  }
-  for (const [g, items] of Object.entries(groups).sort((a, b) => b[1].length - a[1].length)) {
+  const groups = sourceRows(hits), many = groups.length >= 4;
+  for (const g of groups) {
     const d = h("details");
-    d.open = !!f || Object.keys(groups).length < 4;
-    const sum = h("summary", "", g + " ");
-    sum.appendChild(h("span", "muted", `(${items.length})`));
+    d.open = !!f || !!S.sUrl || !!pick || !many;
+    const sum = h("summary", "", g.repo + " ");
+    sum.appendChild(h("span", "muted", `(${g.n})`));
     d.appendChild(sum);
-    const ol = h("ol", "items");
-    for (const [V, s] of items) {
-      const item = li(whereIn(vs, V, s), esc(s.text), `${V.meta.vol}/${s.id}`);
-      for (const x of s.ms) {                // manuscripta.se or Riksarkivet
-        const m = h("a", "mslink", extLabel(x.url));
-        m.href = x.url; m.target = "_blank"; m.rel = "noopener";
-        m.title = extTitle(x.url, x.facs);
-        m.onclick = (ev) => ev.stopPropagation();
-        item.lastChild.append(" ", m);
-        if (x.facs && canView()) {           // digitised: go to the citation and open the manuscript beside the page
-          const v = h("a", "mslink", "visa");
-          v.href = `#${V.meta.vol}/${s.id}`;
-          v.title = "Visa handskriften bredvid Schücks sida";
-          v.onclick = (ev) => {
-            ev.stopPropagation();
-            ev.preventDefault();
-            S.pendingIIIF = x;
-            if (location.hash === v.getAttribute("href")) route(); else location.hash = v.getAttribute("href");
-          };
-          item.lastChild.append(" ", v);
-        }
-      }
-      ol.appendChild(item);
+    for (const r of g.rows) {
+      const sd = h("details", "mark");
+      sd.open = !!f || !!S.sUrl || !!pick || g.rows.length < 4;
+      const ss = h("summary", "", r.shelfmark + " ");
+      if (r.title && !r.title.startsWith(r.shelfmark)) ss.appendChild(h("span", "muted", `${clip(r.title, 70)} `));
+      ss.appendChild(h("span", "muted", `(${r.items.length})`));
+      if (r.url) ss.append(" ", recordLink(r.url));
+      sd.appendChild(ss);
+      sd.appendChild(sourceItems(vs, r.items));
+      d.appendChild(sd);
     }
-    d.appendChild(ol);
     box.appendChild(d);
   }
+}
+
+// one row per shelfmark: Schück's references | shelfmark | today's holder | modern shelfmark | record | citations
+function renderConcordance(vs, all, f, box) {
+  const rows = sourceRows(all).flatMap((g) => g.rows.filter((r) => r.shelfmark !== NO_MARK).map((r) => ({ ...r, repo: g.repo })));
+  const cells = (r) => [r.printed, r.shelfmark, r.holder, r.modern_shelfmark, r.title, r.note, r.repo].filter(Boolean).join(" ");
+  // institution: today's holder ("Riksarkivet, De la Gardieska samlingen" → Riksarkivet), else the repository
+  // Schück names ("Kungl. biblioteket (K. B.)" → Kungl. biblioteket)
+  const inst = (r) => (r.holder || "").split(",")[0].trim() || r.repo.replace(/ \(.*\)$/, "");
+  const sel = $("sinst"), cur = sel.value, n = {};
+  for (const r of rows) n[inst(r)] = (n[inst(r)] || 0) + 1;
+  sel.innerHTML = "";
+  sel.appendChild(new Option(`alla institutioner (${rows.length})`, ""));
+  for (const [k, c] of Object.entries(n).sort((a, b) => b[1] - a[1] || natural(a[0], b[0]))) sel.appendChild(new Option(`${k} (${c})`, k));
+  sel.value = n[cur] ? cur : "";
+  const hits = rows.filter((r) => (!f || fold(cells(r)).includes(f)) && (!sel.value || inst(r) === sel.value));
+  const without = all.filter(([, s]) => !s.rows.length).length;
+  $("scount").textContent = `${hits.length} av ${rows.length} signum i ${scopeLabel(vs)}` +
+    ` (${hits.reduce((n, r) => n + r.items.length, 0)} hänvisningar; ${without} källhänvisningar utan signum ingår inte)`;
+  S.concRows = hits;
+  const wrap = h("div", "conc-wrap"), t = h("table", "conc");
+  t.innerHTML = "<thead><tr><th>Schück</th><th>Signum</th><th>Förvaring i dag</th><th>Signum i dag</th><th>Post</th><th>Hänvisningar</th></tr></thead>";
+  const tb = h("tbody");
+  let repo = null;
+  for (const r of hits) {
+    if (r.repo !== repo) {
+      repo = r.repo;
+      const tr = h("tr", "conc-repo"), th = h("th", "", repo);
+      th.colSpan = 6;
+      tr.appendChild(th);
+      tb.appendChild(tr);
+    }
+    const tr = h("tr");
+    const sch = h("td", "conc-printed");
+    for (const p of (r.printed || "").split(" | ").slice(0, 4)) {
+      const [before, after] = p.split(" [sic]"), d = h("div", "", before);
+      if (after !== undefined) {                     // a misprint, grouped under the corrected shelfmark
+        d.className = "sic";
+        d.title = "Feltryck; rättat till signumet i nästa kolumn";
+        d.append(" ", h("span", "muted", "[sic]"), after);
+      }
+      sch.appendChild(d);
+    }
+    const more = (r.printed || "").split(" | ").length - 4;
+    if (more > 0) sch.appendChild(h("div", "muted", `+ ${more} till`));
+    tr.appendChild(sch);
+    tr.appendChild(h("td", "conc-mark", r.shelfmark));
+    const hold = h("td", "", r.holder || "");
+    if (r.title) hold.appendChild(h("div", "muted", clip(r.title, 90)));
+    tr.appendChild(hold);
+    tr.appendChild(h("td", "conc-modern", r.modern_shelfmark || ""));
+    const rec = h("td");
+    if (r.url) rec.appendChild(recordLink(r.url));
+    if (r.note) rec.appendChild(h("div", "muted", r.note));
+    tr.appendChild(rec);
+    const n = h("td", "conc-n"), a = h("a", "", String(r.items.length));
+    a.href = "#";
+    a.title = "Visa hänvisningarna";
+    a.onclick = (ev) => {
+      ev.preventDefault();
+      S.sPick = new Set(r.items.map(([V, s]) => `${V.meta.vol}/${s.id}`));
+      S.sLabel = `${r.shelfmark} (${r.repo})`;
+      S.sUrl = null;
+      $("sfilter").value = "";
+      $("smode").value = "list";
+      renderSources();
+    };
+    n.append(a);
+    if (vs.length > 1) n.appendChild(h("div", "muted", volCounts(r.items)));
+    tr.appendChild(n);
+    tb.appendChild(tr);
+  }
+  t.appendChild(tb);
+  wrap.appendChild(t);
+  box.appendChild(wrap);
+}
+// the concordance as shown (scope and filter), as a tab-separated file
+function downloadConcordance() {
+  const cols = ["repository", "printed", "shelfmark", "holder", "modern_shelfmark", "title", "url", "citations", "volumes", "note"];
+  const cell = (x) => String(x ?? "").replace(/[\t\n]+/g, " ");
+  const lines = [cols.join("\t"), ...(S.concRows || []).map((r) => [r.repo, r.printed, r.shelfmark, r.holder, r.modern_shelfmark,
+    r.title, r.url, r.items.length, volCounts(r.items), r.note].map(cell).join("\t"))];
+  const a = h("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/tab-separated-values" }));
+  a.download = "schuck-konkordans.tsv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function sourceItems(vs, items) {
+  const ol = h("ol", "items");
+  for (const [V, s] of items) {
+    const item = li(whereIn(vs, V, s), esc(s.text), `${V.meta.vol}/${s.id}`);
+    for (const x of s.ms) {                // manuscripta.se or Riksarkivet
+      const m = h("a", "mslink", extLabel(x.url));
+      m.href = x.url; m.target = "_blank"; m.rel = "noopener";
+      m.title = extTitle(x.url, x.facs);
+      m.onclick = (ev) => ev.stopPropagation();
+      item.lastChild.append(" ", m);
+      if (x.facs && canView()) {           // digitised: go to the citation and open the manuscript beside the page
+        const v = h("a", "mslink", "visa");
+        v.href = `#${V.meta.vol}/${s.id}`;
+        v.title = "Visa handskriften bredvid Schücks sida";
+        v.onclick = (ev) => {
+          ev.stopPropagation();
+          ev.preventDefault();
+          S.pendingIIIF = x;
+          if (location.hash === v.getAttribute("href")) route(); else location.hash = v.getAttribute("href");
+        };
+        item.lastChild.append(" ", v);
+      }
+    }
+    ol.appendChild(item);
+  }
+  return ol;
 }
 
 // search fold: one character for one, so match positions stay valid.
@@ -809,6 +945,8 @@ function msCard(url, facs, printed) {
     S.sLabel = m.holder ? m.shelfmark : norm(printed);
     $("sfilter").value = "";
     $("sallvols").checked = true;
+    $("smode").value = "list";
+    S.sPick = null;
     setView("sources");
     renderSources();
   };
@@ -936,7 +1074,11 @@ function initUI() {
   $("toc").onchange = (e) => { if (e.target.value) location.hash = e.target.value; e.target.value = ""; };
   for (const b of document.querySelectorAll(".tabs button")) b.onclick = () => setView(b.dataset.view);
   $("qfilter").oninput = () => renderQuotes();
-  $("sfilter").oninput = () => { S.sUrl = null; renderSources(); };
+  $("sfilter").oninput = () => { S.sUrl = S.sPick = null; renderSources(); };
+  $("smode").value = store.get("smode") === "conc" ? "conc" : "list";
+  $("smode").onchange = () => { store.set("smode", $("smode").value); S.sUrl = S.sPick = null; renderSources(); };
+  $("sdownload").onclick = downloadConcordance;
+  $("sinst").onchange = renderSources;
   for (const [box, fn] of [["qallvols", renderQuotes], ["sallvols", renderSources]]) {   // remembered per viewer
     $(box).checked = store.get(box) === "1";
     $(box).onchange = () => { store.set(box, $(box).checked ? "1" : "0"); fn(); };
@@ -1016,6 +1158,9 @@ function initUI() {
   try {
     S.mss = await (await fetch("data/manuscripts.json")).json();
   } catch { /* the manuscript cards show only what the TEI has */ }
+  try {
+    S.src = await (await fetch("data/sources.json")).json();
+  } catch { /* Källor lists every citation under its repository, without shelfmarks */ }
   initUI();
   addEventListener("hashchange", route);
   await route();

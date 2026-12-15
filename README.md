@@ -60,7 +60,7 @@ scripts/deploy_pages.sh                   # publish site/ to the gh-pages branch
 `site/` is gitignored on `main`. It is its own git repository on the `gh-pages` branch, so the page images (about 150 KB each, roughly 650 MB for all eight volumes, under GitHub Pages' 1 GB site limit) never enter `main`. The reader has four views:
 - **Läs:** the text, with the facsimile following the scroll position, footnotes as popovers and sidenotes in the margin.
 - **Citat:** all quotations.
-- **Källor:** source citations grouped by repository.
+- **Källor:** source citations grouped by repository, then by shelfmark; or a concordance, one row per shelfmark with Schück's references beside today's holder, shelfmark and record (`data/sources/concordance.tsv`, editable; see `data/sources/README.md`), downloadable as TSV.
 - **Sök:** full-text search, with optional folding of historical spelling and search across all volumes.
 
 Links: `#1932/s52` (page), `#1932/ch2` (chapter), `#1932/q-1932-00010` (quotation).

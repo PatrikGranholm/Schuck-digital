@@ -144,6 +144,20 @@ figure button { margin-top: 6px; }
 .groups details { border-bottom: 1px solid var(--line); padding: 6px 0; }
 .groups summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .groups summary .muted { font-weight: normal; }
+.groups details.mark { margin-left: 16px; padding: 2px 0; border-bottom: 0; }
+.groups details.mark > summary { font-weight: 500; font-size: 14.5px; }
+.groups details.mark:last-child { padding-bottom: 6px; }
+.conc-wrap { overflow-x: auto; }
+table.conc { border-collapse: collapse; width: 100%; font: 14px/1.4 var(--sans); }
+table.conc th, table.conc td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.conc thead th { font-weight: 600; font-size: 12px; color: var(--muted); }
+table.conc tr.conc-repo th { font-size: 15px; padding-top: 16px; }
+table.conc .conc-printed { font: 14.5px/1.45 var(--serif); min-width: 16em; }
+table.conc .conc-printed .sic { text-decoration: underline dotted; }
+table.conc .conc-mark { font-weight: 600; white-space: nowrap; }
+table.conc .conc-modern { word-break: break-word; min-width: 8em; }
+table.conc .conc-n { white-space: nowrap; text-align: right; }
+table.conc a.mslink { margin-left: 0; }
 .about { font: 16px/1.6 var(--serif); }
 .about.on { display: block; }   /* a flex column does not collapse margins: gaps doubled */
 .about p, .about ul { margin: .6em 0; }

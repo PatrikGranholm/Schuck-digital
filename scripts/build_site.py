@@ -24,6 +24,7 @@ from lxml import etree
 from PIL import Image
 
 from common import ROOT, VOLUMES, img_path
+from concordance import citations, group, merged, read_tsv, records, tei_vols
 
 TEI = "{http://www.tei-c.org/ns/1.0}"
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
@@ -124,17 +125,32 @@ def build_register(vols, out):
     return res
 
 
-HOLDER = {"KB": "Kungl. biblioteket", "UUB": "Uppsala universitetsbibliotek",
-          "RAA": "Riksantikvarieämbetet, ATA"}
-ARCHIVE = {"kanslikollegium": "Riksarkivet, Kanslikollegium, Inkomna skrivelser",
-           "delagardie": "Riksarkivet, De la Gardieska samlingen"}
+def build_sources(vols, out):
+    """site/data/sources.json for Källor: the concordance's rows (data/sources/concordance.tsv, the editor's file,
+    refreshed from this TEI as scripts/concordance.py would) and, per volume, each source citation's repository
+    and rows, in document order (the reader numbers its <bibl type="source"> the same way). A row with same_as is listed under that row. Always all volumes: rows count every one."""
+    recs = records()
+    rows, assign = group(citations(tei_vols()), recs)
+    file = merged(rows, recs, read_tsv())
+
+    def target(rid, seen=()):
+        to = (file.get(rid) or {}).get("same_as", "").strip()
+        return target(to, seen + (rid,)) if to and to in file and to not in seen else rid
+    keep = ("repository", "shelfmark", "printed", "holder", "modern_shelfmark", "url", "title", "note")
+    res = {"rows": {rid: {k: r[k] for k in keep if r.get(k)} for rid, r in file.items() if target(rid) == rid},
+           "alias": {rid: target(rid) for rid in file if target(rid) != rid},
+           "cites": {v: [[repo, list(dict.fromkeys(target(i) for i in ids))] for repo, ids in assign[v]]
+                     for v in assign}}
+    for rid, to in res["alias"].items():          # a merged row's printed forms are listed with its target's
+        res["rows"][to]["printed"] = " | ".join(filter(None, (res["rows"][to].get("printed"), file[rid]["printed"])))
+    (out / "data" / "sources.json").write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
+    return res
 
 
 def build_manuscripts(vols, out):
     """site/data/manuscripts.json for the reader's manuscript cards: every record a source citation links to
     (@corresp of bibl and idno), with what data/sources/manuscripta.tsv and riksarkivet.tsv know about it and
     the number of citations per volume."""
-    import csv
     counts = {}
     for v in vols:
         t = etree.parse(str(ROOT / "tei" / f"schuck-{v}.xml"))
@@ -143,18 +159,8 @@ def build_manuscripts(vols, out):
                 if e.get("corresp"):
                     counts.setdefault(e.get("corresp"), {}).setdefault(v, 0)
                     counts[e.get("corresp")][v] += 1
-    res = {}
-    with (ROOT / "data" / "sources" / "manuscripta.tsv").open() as fh:
-        for r in csv.DictReader(fh, delimiter="\t"):
-            if r["url"] in counts:
-                res[r["url"]] = {"holder": HOLDER.get(r["holder"], r["holder"]), "shelfmark": r["shelfmark"],
-                                 "title": r.get("title", ""), "date": r["date"],
-                                 "images": int(r["images"] or 0) if r["manifest"] else 0}
-    with (ROOT / "data" / "sources" / "riksarkivet.tsv").open() as fh:
-        for r in csv.DictReader(fh, delimiter="\t"):
-            if r["url"] in counts:
-                res[r["url"]] = {"holder": ARCHIVE.get(r["archive"], "Riksarkivet"), "shelfmark": r["referenceCode"],
-                                 "title": r["note"], "date": r["date"].replace(" - ", "–")}
+    recs = records()
+    res = {url: recs[url] for url in counts if url in recs}
     for url, c in counts.items():
         res.setdefault(url, {})["counts"] = c
     (out / "data" / "manuscripts.json").write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
@@ -189,7 +195,9 @@ def main():
     if reg:
         print(f"register: {len(reg['persons'])} persons, {len(reg['places'])} places")
     mss = build_manuscripts(vols, out)
+    conc = build_sources(vols, out)
     print(f"manuscripts: {len(mss)} records cited, {sum(1 for m in mss.values() if 'holder' not in m)} without metadata")
+    print(f"sources: {len(conc['rows'])} shelfmarks in the concordance")
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     for m in meta:
         print(f"{m['vol']} ({m['part']}): {m['pages']} pages, {len(m['chapters'])} chapters, {m['verified_pages']} verified")
