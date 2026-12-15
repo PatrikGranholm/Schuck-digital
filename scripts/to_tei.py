@@ -42,6 +42,7 @@ from lxml import etree
 from rapidfuzz import fuzz
 
 from common import GT, LIBRIS, OCR, ROOT, VOLUMES, img_path
+from concordance import editor_links, row_key
 from manuscripta import isl_key, shelf_key
 from riksarkivet import KANSLI, dlg_key, ra_key
 from regions import _textlayer_paragraphs, dehyphenate, dots_blocks, from_textlayer, keep_hyphen, read_gt
@@ -228,6 +229,13 @@ def bibl_spans(plain, footnote=False):
             elif kansli and (ra := RIKSARKIVET.get(("kanslikollegium", ra_key(shelf)))) and ra["id"]:
                 # the volume's catalogue page at Riksarkivet; its IIIF manifest where it is digitised
                 attrs |= {"corresp": ra["url"]} | ({"facs": ra["manifest"]} if ra["manifest"] else {})
+            else:
+                # identified by an editor in data/sources/concordance.tsv (url column): the record, and its
+                # manifest where data/sources/manuscripta.tsv or riksarkivet.tsv has one
+                org = next((held if o.start() == 0 and held else o.group(0)
+                            for o in reversed(list(re.finditer(REPO, txt))) if o.start() < start), "")
+                if link := EDITOR_LINKS.get(row_key(org, attrs.get("_corr") or shelf)):
+                    attrs |= {"corresp": link[0]} | ({"facs": link[1]} if link[1] else {})
             out.append((a + start, a + start + len(shelf), "idno", attrs))
     return manual_spans(plain, out)
 
@@ -345,6 +353,7 @@ _cf = ROOT / "data" / "sources" / "corrections.tsv"
 if _cf.exists():
     with _cf.open() as fh:
         CORRECTIONS = {(r["vol"], r["printed"]): r["corrected"] for r in csv.DictReader(fh, delimiter="\t")}
+EDITOR_LINKS = editor_links()     # data/sources/concordance.tsv: row id -> (record URL, manifest)
 # edge cases the rules miss, entered by hand: data/sources/manual.tsv (format in data/sources/README.md).
 # vol -> [row]; every occurrence of row["text"] in the volume is tagged as the row says, in place of the rules
 MANUAL = {}

@@ -27,7 +27,8 @@ shelfmarks, and keeps every row the editor has filled in, also when no citation 
   volumes           (auto) citations per volume: "II 12 · III 7"
   holder            today's holder ("Riksarkivet, De la Gardieska samlingen")
   modern_shelfmark  today's shelfmark or reference code ("SE/RA/720222/01/C/IX/E 1626")
-  url               the record (manuscripta.se, Riksarkivet, a library catalogue)
+  url               the record (manuscripta.se, Riksarkivet, a library catalogue); on an unlinked row also the link
+                    scripts/to_tei.py writes on the shelfmark in the text (rerun it for the row's volumes)
   title             the record's title
   same_as           the id of another row: this row's citations are listed under that one (spelling variants
                     the rules keep apart, "C XVII. 1" / "CXVII. 1")
@@ -81,14 +82,14 @@ def records():
     with (ROOT / "data" / "sources" / "manuscripta.tsv").open() as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
             res[r["url"]] = {"holder": HOLDER.get(r["holder"], r["holder"]), "shelfmark": r["shelfmark"],
-                             "title": r.get("title", ""), "date": r["date"],
+                             "title": r.get("title", ""), "date": r["date"], "manifest": r["manifest"],
                              "images": int(r["images"] or 0) if r["manifest"] else 0}
     with (ROOT / "data" / "sources" / "riksarkivet.tsv").open() as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
             if not r["url"]:                # a volume not found in the catalogue
                 continue
             res[r["url"]] = {"holder": ARCHIVE.get(r["archive"], "Riksarkivet"), "shelfmark": r["referenceCode"],
-                             "title": r["note"], "date": r["date"].replace(" - ", "–")}
+                             "title": r["note"], "date": r["date"].replace(" - ", "–"), "manifest": r.get("manifest", "")}
     return res
 
 
@@ -188,6 +189,31 @@ def shelfmarks(bibl):
     return out
 
 
+def row_key(org, shelf):
+    """The row of a shelfmark as to_tei.py sees it, a repository and an <idno>'s text: "V. H. A. A.",
+    "sign. Aa 11. fol. 123 verso" -> "VHAA|aa 11". (shelfmarks() also continues a bare number from the one
+    before it and keeps "vol." with its collection; those are not matched here.)"""
+    body = re.sub(r"^(?:sign\.?\s*)?(?:Gahm\s+)?", "", norm(shelf), flags=re.I)
+    return f"{repository(norm(org))[0]}|{mark_key(norm_mark(trim_mark(body)))}"
+
+
+def editor_links(old=None, recs=None):
+    """The records an editor has given to unlinked shelfmarks, for to_tei.py: {row id: (url, IIIF manifest or "")}.
+    A row with same_as takes its target's record."""
+    old = read_tsv() if old is None else old
+    recs = records() if recs is None else recs
+
+    def url_of(rid, seen=()):
+        r = old.get(rid) or {}
+        to = r.get("same_as", "").strip()
+        return url_of(to, seen + (rid,)) if to and to in old and to not in seen else r.get("url", "").strip()
+    out = {}
+    for rid in old:
+        if not rid.split("|", 1)[1].startswith("http") and (url := url_of(rid)):
+            out[rid] = (url, (recs.get(url) or {}).get("manifest", ""))
+    return out
+
+
 def label_of(url, text, recs):
     """A shelfmark's label: a manuscripta.se record's own shelfmark, else as printed, else the record's volume
     number (the last part of a Riksarkivet reference code: "E 1626"), else its title."""
@@ -213,8 +239,11 @@ def citations(vols):
     return res
 
 
-def group(cites, recs):
-    """Rows and each citation's repository and rows: ({id: row}, vol -> [(repository, [id, ...]) per citation])."""
+def group(cites, recs, old=None):
+    """Rows and each citation's repository and rows: ({id: row}, vol -> [(repository, [id, ...]) per citation]).
+    old: the file's rows. A shelfmark the editor linked there (to_tei.py writes the link into the TEI) stays in
+    its row, under Schück's shelfmark."""
+    old = old or {}
     canon = {}                              # (repo, normalised label) -> url of a linked shelfmark spelt so
     for v, cs in cites.items():
         for _, marks in cs:
@@ -231,6 +260,9 @@ def group(cites, recs):
                 label = label_of(url, text, recs)
                 key = url or canon.get((code, mark_key(label))) or mark_key(label)
                 rid = f"{code}|{key}"
+                own = f"{code}|{mark_key(text)}"
+                if url and text and (old.get(own) or {}).get("url", "").strip() == url:
+                    rid, label = own, text
                 r = rows.setdefault(rid, {"id": rid, "code": code, "repository": repo, "labels": Counter(),
                                           "printed": Counter(), "url": "", "vols": Counter(), "n": 0})
                 r["labels"][label] += 1
@@ -244,6 +276,7 @@ def group(cites, recs):
     for r in rows.values():
         rec = recs.get(r["url"]) or {}
         r["shelfmark"] = (rec["shelfmark"] if "manuscripta.se" in r["url"] and rec.get("shelfmark")
+                          and r["id"].split("|", 1)[1].startswith("http")
                           else r["labels"].most_common(1)[0][0])
     return rows, assign
 
@@ -292,8 +325,8 @@ def main():
     argparse.ArgumentParser(description=__doc__.split("\n")[0]).parse_args()
     vols = tei_vols()
     recs = records()
-    rows, _ = group(citations(vols), recs)
     old = read_tsv()
+    rows, _ = group(citations(vols), recs, old)
     out = merged(rows, recs, old)
     with OUT.open("w", newline="") as fh:
         w = csv.DictWriter(fh, COLUMNS, delimiter="\t", lineterminator="\n")

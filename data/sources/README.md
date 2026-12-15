@@ -2,7 +2,7 @@
 
 | file | written by | what |
 |---|---|---|
-| `manuscripta.tsv` | `scripts/manuscripta.py` | KB, UUB and RAA records on manuscripta.se: shelf key, record, IIIF manifest, date, title |
+| `manuscripta.tsv` | `scripts/manuscripta.py` | KB, UUB and RAA records on manuscripta.se: shelf key, record, IIIF manifest, date, title (RAA: the academy's minutes and royal letters by volume, other records by whole shelfmark) |
 | `riksarkivet.tsv` | `scripts/riksarkivet.py` | the Riksarkivet volumes Schück cites (Kanslikollegium, De la Gardie collection) |
 | `citations.tsv` | `scripts/sources.py` | inventory of every citation in the TEI, and whether `to_tei.py` tags it |
 | `corrections.tsv` | by hand | misprinted shelfmarks, linked in their corrected form (TEI `choice/sic/corr`, `resp="#editor"`); a row whose printed text opens with a holder (`K. B. Gahm sign. U 112`) corrects that citation's holder |
@@ -43,7 +43,7 @@ the TEI as a rerun would) for the reader's Källor.
 | `citations`, `volumes` | *auto*. Number of citations, and per volume (`II 12 · III 7`) |
 | `holder` | today's holder |
 | `modern_shelfmark` | today's shelfmark or reference code |
-| `url` | the record: manuscripta.se, Riksarkivet, a library catalogue. Shown as a link in Källor |
+| `url` | the record: manuscripta.se, Riksarkivet, a library catalogue. Shown as a link in Källor. On a row the rules left unlinked, `scripts/to_tei.py` also links the shelfmark in the text to it (`idno/@corresp`), with the IIIF manifest (`@facs`) when `manuscripta.tsv` or `riksarkivet.tsv` has the record digitised |
 | `title` | the record's title |
 | `same_as` | the `id` of another row: this row's citations are listed under that one (spelling variants the rules keep apart, such as `Mindre sekreta deputationens acta` / `acter`) |
 | `note` | anything for the next reader; shown in the concordance |
@@ -53,4 +53,7 @@ is linked and the cell is empty. A value written by hand is never overwritten; e
 How citations are grouped (normalisation, `vol.` with its collection, a bare number continuing the shelfmark before
 it, the repository named last before a shelfmark) is described at the top of `scripts/concordance.py`.
 
-After editing: `scripts/build_site.py` (and a rerun of `scripts/concordance.py` after the TEI changes).
+After editing: `scripts/build_site.py` (and a rerun of `scripts/concordance.py` after the TEI changes). After adding
+or changing a `url`: first `scripts/to_tei.py --vol <vol>` for each volume in the row's `volumes`, so the text links
+it too. A row linked this way keeps its `id` and Schück's shelfmark. A manuscripta.se record must be in
+`manuscripta.tsv` for its manifest to be found (all KB, UUB and RAA records are; `scripts/manuscripta.py` refreshes it).

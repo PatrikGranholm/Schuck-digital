@@ -130,8 +130,9 @@ def build_sources(vols, out):
     refreshed from this TEI as scripts/concordance.py would) and, per volume, each source citation's repository
     and rows, in document order (the reader numbers its <bibl type="source"> the same way). A row with same_as is listed under that row. Always all volumes: rows count every one."""
     recs = records()
-    rows, assign = group(citations(tei_vols()), recs)
-    file = merged(rows, recs, read_tsv())
+    old = read_tsv()
+    rows, assign = group(citations(tei_vols()), recs, old)
+    file = merged(rows, recs, old)
 
     def target(rid, seen=()):
         to = (file.get(rid) or {}).get("same_as", "").strip()

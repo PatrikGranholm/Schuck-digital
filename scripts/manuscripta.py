@@ -13,6 +13,9 @@ Also the academy's own minute books and royal letters, now in Riksantikvarieämb
 record's title in the date column ("1800-1805"). to_tei.py links Schück's "Prot. <date>" and "Kungl. brev
 <date>" in vols VI-VIII to the volume whose years cover the cited one.
 
+Riksantikvarieämbetet's other records are keyed by their whole shelfmark ("Ämbetsarkiv 1, B 1/5"): they are
+linked by URL from data/sources/concordance.tsv, where an editor identifies Schück's "V. H. A. A. sign. Aa 11".
+
 Columns: holder (KB, UUB, RAA), key (shelf_key below), shelfmark as manuscripta writes it, id, record URL,
 IIIF manifest URL (empty when not digitised), images, date, title (the record's msDesc head).
 
@@ -81,9 +84,9 @@ def main():
             continue
         holder = HOLDERS.get((mi.findtext("t:institution", namespaces=NS) or "").strip())
         sm = (mi.findtext("t:idno[@type='shelfmark']", namespaces=NS) or "").strip()
-        if holder == "RAA":
+        if holder == "RAA":             # the academy's minutes and royal letters by volume, others by shelfmark
             m = RAA_SERIES.match(sm)
-            key = m.group(1) if m else None
+            key = m.group(1) if m else sm or None
         elif holder == "KB" and sm.startswith("Isl."):
             key = isl_key(sm)
         else:
