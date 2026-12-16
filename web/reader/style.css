@@ -53,8 +53,8 @@ body.nofacs .facs, body.nofacs .divider { display: none; }
 .facs-bar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
 #pglabel { font-variant-numeric: oldstyle-nums; min-width: 9em; text-align: center; }
 .pgform { margin: 0; }
-#pggo { width: 4.5em; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-size: 13px; }
-#pggo.bad { border-color: #b3261e; }
+#pggo, #gopage { width: 4.5em; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-size: 13px; }
+#pggo.bad, #gopage.bad { border-color: #b3261e; }
 .osd { flex: 1; background: #3b3832; }
 .pgsource { padding: 5px 10px; border-top: 1px solid var(--line); }
 

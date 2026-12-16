@@ -284,6 +284,7 @@ function goTo(target, flash = true) {
   let el = null;
   if (target === "top") el = $("text").firstElementChild;
   else if (/^s\d+$/.test(target)) el = (V.pages.find((p) => p.n === target.slice(1)) || {}).el;
+  else if (/^b\d+$/.test(target)) el = (V.pages.find((p) => imageNo(p) === +target.slice(1)) || {}).el;   // an image: pages without a number
   else el = document.getElementById(target);
   if (!el) return;
   setView("read");
@@ -393,12 +394,13 @@ function onScroll() {
 
 // the page a reader asks for: a printed page number ("145", "s. 145", "xii") or an image number ("b 160",
 // "bild 160"); the index in V.pages, or -1
+const imageNo = (p) => +p.facs.split("-").pop();
 function findPage(q) {
   const V = S.cur;
   if (!V) return -1;
   q = q.trim().toLowerCase().replace(/^s(id(an?)?)?\.?\s*/, "");
   const img = q.match(/^b(ild)?\.?\s*(\d+)$/);
-  if (img) return V.pages.findIndex((p) => +p.facs.split("-").pop() === +img[2]);
+  if (img) return V.pages.findIndex((p) => imageNo(p) === +img[2]);
   return q ? V.pages.findIndex((p) => (p.n || "").toLowerCase() === q) : -1;
 }
 function showPage(i) {
@@ -1125,6 +1127,17 @@ function initUI() {
     $("pggo").value = "";
   };
   $("pggo").oninput = () => $("pggo").classList.remove("bad");
+  $("goform").onsubmit = (ev) => {                   // a page in the text, and with it the facsimile
+    ev.preventDefault();
+    const i = findPage($("gopage").value), p = S.cur && S.cur.pages[i];
+    $("gopage").classList.toggle("bad", !p);
+    if (!p) return;
+    const target = p.n ? `s${p.n}` : `b${imageNo(p)}`, hash = `#${S.cur.meta.vol}/${target}`;
+    if (location.hash === hash) goTo(target); else location.hash = hash;
+    $("gopage").value = "";
+    $("gopage").blur();
+  };
+  $("gopage").oninput = () => $("gopage").classList.remove("bad");
   $("facsbtn").onclick = () => {
     document.body.classList.toggle("nofacs");
     store.set("nofacs", document.body.classList.contains("nofacs") ? "1" : "");
