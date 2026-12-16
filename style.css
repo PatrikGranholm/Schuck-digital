@@ -53,8 +53,8 @@ body.nofacs .facs, body.nofacs .divider { display: none; }
 .facs-bar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
 #pglabel { font-variant-numeric: oldstyle-nums; min-width: 9em; text-align: center; }
 .pgform { margin: 0; }
-#pggo { width: 4.5em; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-size: 13px; }
-#pggo.bad { border-color: #b3261e; }
+#pggo, #gopage { width: 4.5em; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); font-size: 13px; }
+#pggo.bad, #gopage.bad { border-color: #b3261e; }
 .osd { flex: 1; background: #3b3832; }
 .pgsource { padding: 5px 10px; border-top: 1px solid var(--line); }
 
@@ -85,7 +85,11 @@ button.tg::before { content: "▸"; display: inline-block; transition: transform
 .chapter[data-fold="closed"] > .chrow button.tg::before { transform: none; }
 
 /* the text */
-.text { max-width: 46rem; margin: 0 auto; padding: 28px 230px 80px 40px; font: 18px/1.62 var(--serif); position: relative; }
+/* text size and column width (the Aa panel): --tscale scales the text and the margin column, --measure is the
+   width of the running text; the defaults give the former 18px text in a 46rem column with its margins */
+:root { --tscale: 1; --measure: 29rem; }
+.text { max-width: calc(var(--measure) + 40px + 230px * var(--tscale)); margin: 0 auto; padding: 28px calc(230px * var(--tscale)) 80px 40px;
+  font: calc(18px * var(--tscale))/1.62 var(--serif); position: relative; }
 .text .volume { padding-bottom: 70vh; }   /* room to scroll the last page (colophon, Rättelser) to the top */
 .text p { margin: 0 0 .2em; text-indent: 1.4em; hyphens: auto; text-align: justify; }
 .text h2 { font: 600 1.35em var(--serif); text-align: center; letter-spacing: .06em; margin: 2.4em 0 1.2em; }
@@ -103,9 +107,10 @@ button.tg::before { content: "▸"; display: inline-block; transition: transform
 .pb.gt::after { content: " ✓"; color: var(--gt); }
 .pb.textlayer { border-style: dashed; border-color: var(--warn); }
 .pb.nobreak { margin: 0 1px; }
-.sidenote { float: right; clear: right; width: 170px; margin-right: -205px; font: italic 13.5px/1.35 var(--serif); color: var(--muted);
+.sidenote { float: right; clear: right; width: calc(170px * var(--tscale)); margin-right: calc(-205px * var(--tscale));
+  font: italic calc(13.5px * var(--tscale))/1.35 var(--serif); color: var(--muted);
   text-indent: 0; text-align: left; padding-top: .25em; }
-.sidenote.addition { font-style: normal; font-size: 12.5px; }
+.sidenote.addition { font-style: normal; font-size: calc(12.5px * var(--tscale)); }
 .sidenote.year { font-style: normal; color: var(--ink); }
 .add { font-size: .84em; }
 .label { font-variant-numeric: oldstyle-nums; color: var(--muted); margin-right: .35em; }
@@ -183,7 +188,7 @@ table.conc a.mslink { margin-left: 0; }
   #view-read { flex-direction: column; }
   .divider { display: none; }
   .facs { width: auto; height: 42vh; min-width: 0; order: -1; border-bottom: 1px solid var(--line); }
-  .text { padding: 16px 16px 48px; font-size: 17px; }
+  .text { padding: 16px 16px 48px; font-size: calc(17px * var(--tscale)); }
   .text p { text-align: left; }
   #toc { max-width: 40vw; }
   .tabs button { padding: 4px 7px; }
@@ -218,3 +223,10 @@ body.marknames .name.low { outline: 1px dashed var(--muted); }
 body.mirador .mirador-host { display: block; }
 body.mirador .osd { display: none; }
 body:not(.mirador) #mirclose { display: none; }
+
+/* the Aa panel */
+.textset { font: 14px var(--sans); display: grid; gap: 10px; min-width: 15em; }
+.textset .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.textset .lbl { width: 6.5em; color: var(--muted); }
+.textset .val { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
+.textset button.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }

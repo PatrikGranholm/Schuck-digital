@@ -284,6 +284,7 @@ function goTo(target, flash = true) {
   let el = null;
   if (target === "top") el = $("text").firstElementChild;
   else if (/^s\d+$/.test(target)) el = (V.pages.find((p) => p.n === target.slice(1)) || {}).el;
+  else if (/^b\d+$/.test(target)) el = (V.pages.find((p) => imageNo(p) === +target.slice(1)) || {}).el;   // an image: pages without a number
   else el = document.getElementById(target);
   if (!el) return;
   setView("read");
@@ -393,12 +394,13 @@ function onScroll() {
 
 // the page a reader asks for: a printed page number ("145", "s. 145", "xii") or an image number ("b 160",
 // "bild 160"); the index in V.pages, or -1
+const imageNo = (p) => +p.facs.split("-").pop();
 function findPage(q) {
   const V = S.cur;
   if (!V) return -1;
   q = q.trim().toLowerCase().replace(/^s(id(an?)?)?\.?\s*/, "");
   const img = q.match(/^b(ild)?\.?\s*(\d+)$/);
-  if (img) return V.pages.findIndex((p) => +p.facs.split("-").pop() === +img[2]);
+  if (img) return V.pages.findIndex((p) => imageNo(p) === +img[2]);
   return q ? V.pages.findIndex((p) => (p.n || "").toLowerCase() === q) : -1;
 }
 function showPage(i) {
@@ -550,6 +552,52 @@ function closeMirador() {
 }
 
 // ---------------------------------------------------------------- popovers (footnotes)
+// text size and column width (the Aa button): CSS --tscale and --measure, kept in the store.
+// Changing them keeps the paragraph at the top of the text where it is
+const TSCALE = [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.6];
+const MEASURE = [["smal", "24rem"], ["normal", "29rem"], ["bred", "36rem"], ["bredast", "46rem"]];
+function textSettings() {
+  const sc = +store.get("tscale"), me = store.get("measure");
+  return { scale: TSCALE.includes(sc) ? sc : 1, measure: MEASURE.some(([k]) => k === me) ? me : "normal" };
+}
+function applyTextSettings(next) {
+  const reader = $("text").closest(".reader"), top = reader.getBoundingClientRect().top;
+  const box = $("text").getBoundingClientRect();
+  const at = document.elementFromPoint(box.left + box.width / 3, top + 8);
+  const anchor = at && $("text").contains(at) ? at.closest("p, h2, h3, figure, table, .sidenote") || at : null;
+  const before = anchor && anchor.getBoundingClientRect().top;
+  if (next) for (const [k, v] of Object.entries(next)) store.set(k === "scale" ? "tscale" : k, String(v));
+  const t = textSettings(), root = document.documentElement.style;
+  root.setProperty("--tscale", t.scale);
+  root.setProperty("--measure", MEASURE.find(([k]) => k === t.measure)[1]);
+  if (anchor && reader.offsetParent) reader.scrollTop += anchor.getBoundingClientRect().top - before;
+}
+function textPanel() {
+  const box = h("div", "textset");
+  const draw = () => {
+    box.innerHTML = "";
+    const t = textSettings(), i = TSCALE.indexOf(t.scale);
+    const size = h("div", "row");
+    const btn = (label, title, fn, on) => {
+      const b = h("button", `ghost${on ? " on" : ""}`, label);
+      b.title = title; b.onclick = (ev) => { ev.stopPropagation(); fn(); draw(); };   // (redrawn: no outside click)
+      return b;
+    };
+    const smaller = btn("A−", "Mindre text", () => applyTextSettings({ scale: TSCALE[i - 1] }));
+    const larger = btn("A+", "Större text", () => applyTextSettings({ scale: TSCALE[i + 1] }));
+    smaller.disabled = i === 0; larger.disabled = i === TSCALE.length - 1;
+    size.append(h("span", "lbl", "Textstorlek"), smaller, h("span", "val", `${Math.round(t.scale * 100)} %`), larger,
+      btn("återställ", "Normal textstorlek", () => applyTextSettings({ scale: 1 })));
+    const width = h("div", "row");
+    width.appendChild(h("span", "lbl", "Spaltbredd"));
+    for (const [k] of MEASURE) width.appendChild(btn(k, `Spaltbredd: ${k}`, () => applyTextSettings({ measure: k }), k === t.measure));
+    box.append(size, width);
+    if (!document.body.classList.contains("nofacs"))
+      box.appendChild(h("div", "muted small", "Med faksimilet framme sätter textrutan gränsen: dra i avgränsaren för att ge texten mer plats."));
+  };
+  draw();
+  return box;
+}
 function showPopover(anchor, content, foot) {
   const pop = $("popover");
   pop.innerHTML = "";
@@ -1125,6 +1173,17 @@ function initUI() {
     $("pggo").value = "";
   };
   $("pggo").oninput = () => $("pggo").classList.remove("bad");
+  $("goform").onsubmit = (ev) => {                   // a page in the text, and with it the facsimile
+    ev.preventDefault();
+    const i = findPage($("gopage").value), p = S.cur && S.cur.pages[i];
+    $("gopage").classList.toggle("bad", !p);
+    if (!p) return;
+    const target = p.n ? `s${p.n}` : `b${imageNo(p)}`, hash = `#${S.cur.meta.vol}/${target}`;
+    if (location.hash === hash) goTo(target); else location.hash = hash;
+    $("gopage").value = "";
+    $("gopage").blur();
+  };
+  $("gopage").oninput = () => $("gopage").classList.remove("bad");
   $("facsbtn").onclick = () => {
     document.body.classList.toggle("nofacs");
     store.set("nofacs", document.body.classList.contains("nofacs") ? "1" : "");
@@ -1152,6 +1211,8 @@ function initUI() {
     store.set("theme", document.documentElement.dataset.theme);
     if (S.mir) S.mir.viewer.store.dispatch(S.mir.M.updateConfig({ selectedTheme: dark ? "light" : "dark" }));
   };
+  applyTextSettings();
+  $("textbtn").onclick = (ev) => { ev.stopPropagation(); showPopover($("textbtn"), textPanel()); };
   $("mirclose").onclick = () => closeMirador();
   // resizable facsimile pane
   const div = $("divider"), view = $("view-read");
