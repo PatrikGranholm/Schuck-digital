@@ -379,9 +379,10 @@ OPEN = {"italic": '<hi rend="italic">', "spaced": '<hi rend="spaced">', "bibl": 
         "labelyear": '<label type="year" place="margin">'}
 CLOSE = {"italic": "</hi>", "spaced": "</hi>", "bibl": "</bibl>", "orgName": "</orgName>", "idno": "</idno>",
          "quote": "</quote>", "persName": "</persName>", "placeName": "</placeName>",
-         "add": "</add>", "addm": "</add>", "label": "</label>", "labelyear": "</label>", "errata": "</corr></choice>"}
+         "add": "</add>", "addm": "</add>", "label": "</label>", "labelyear": "</label>", "errata": "</corr></choice>",
+         "ref": "</ref>"}
 RANK = {"quote": 0, "errata": 0.2, "label": 0.5, "labelyear": 0.5, "add": 0.5, "addm": 0.5, "bibl": 1, "orgName": 2, "idno": 2,
-        "persName": 2.5, "placeName": 2.5, "italic": 3, "spaced": 3}
+        "persName": 2.5, "placeName": 2.5, "ref": 2.5, "italic": 3, "spaced": 3}
 
 # named entities from scripts/link.py: plain-text hash of a text unit -> [(start, end, type, attrs)]
 NER = {}
@@ -479,6 +480,8 @@ def open_tag(s, continued=False):
         return '<bibl type="source"' + "".join(f' {k}="{escape(v)}"' for k, v in s[3].items()) + ">"
     if s[2] == "idno" and len(s) > 3 and s[3]:          # a shelfmark linked to manuscripta.se
         return '<idno type="shelfmark"' + "".join(f' {k}="{escape(v)}"' for k, v in s[3].items()) + ">"
+    if s[2] == "ref":                                   # a reference within the work: the page's surface
+        return "<ref" + "".join(f' {k}="{escape(v)}"' for k, v in s[3].items()) + ">"
     if s[2] == "errata":                                # a printed erratum (Rättelser): misprint, then the correction
         return f'<choice><sic>{escape(s[3]["sic"] if not continued else "")}</sic><corr resp="#errata" source="#corrigenda">'
     if s[2] == "quote":
@@ -582,7 +585,70 @@ def inline(text, ph, extra_spans=(), footnote=False):
     plain, spans, points = parse_markup(text)
     bs, corr = corrected_shelves(bibl_spans(plain, footnote))
     repl = [(a, b, choice_xml(plain, a, b, c, at, t)) for a, b, c, at, t in corr]
-    return serialize(plain, spans + list(extra_spans) + bs + ner_spans(plain), points, ph, repl)
+    refs = page_refs(plain, bs + [s[:2] for s in quote_spans(plain, False)[0]] + [r[:2] for r in repl]) if footnote else []
+    return serialize(plain, spans + list(extra_spans) + bs + refs + ner_spans(plain), points, ph, repl)
+
+
+# ---------------------------------------------------------------- references within the work
+# "se förut sid. 40", "se förut II sid. 103", "(I, sid. 224)", "Såsom vi sett (sid. 153)": <ref type="page">
+# to the page's surface, in this volume ("#f1935-0023") or another ("schuck-1932.xml#f1932-0071"). Only where
+# the wording says it is this work: a volume number in brackets or after se/förut, "se"/"förut"/"ovan"/"nedan"
+# before the page, or "(sid. N)" right after "förut", "vi sett", "vi minnas". Not a page of a work just named
+# ("Stiernman II s. 845", "Gödel (sid. 281)"). The page must exist in data/pagemap/<vol>.json.
+PART_VOL = {m["part"]: v for v, m in VOLUMES.items()}
+PAGE_REF = re.compile(r"(?<![\w.])(?:(?P<vol>[IVX]{1,4})(?:,\s?|\.?\s)(?=(?:sid\.|s\.)\s?\d))?(?:sid\.|s\.)\s?(?P<n>\d{1,3})"
+                      r"(?![\d/])(?:\s?f{1,2}\.)?(?:\s?[—–-]\s?\d{1,3}(?!\d))?")
+BACK_CUE = re.compile(r"\b(?:förut|vi (?:sett|minnas|sågo|funnit)|ovan|nedan|tidigare|redan)\b[^.;»]{0,40}$", re.I)
+_page_facs = {}
+
+
+def page_facs(vol):
+    """Printed page -> surface id, from data/pagemap/<vol>.json."""
+    if vol not in _page_facs:
+        f = ROOT / "data" / "pagemap" / f"{vol}.json"
+        pm = json.loads(f.read_text()) if f.exists() else []
+        _page_facs[vol] = {str(r["page"]): f"f{vol}-{r['index']:04d}" for r in pm if r.get("page")}
+    return _page_facs[vol]
+
+
+def page_refs(plain, avoid=()):
+    """Spans (a, b, "ref", attrs) of the references within the work in a paragraph or footnote; not inside the
+    spans in avoid (citations, quotations)."""
+    vol = CURRENT["vol"]
+    part = VOLUMES[vol]["part"]
+    order = list(PART_VOL)
+    out = []
+    for m in PAGE_REF.finditer(plain):
+        a, b = m.span()
+        if any(x[0] <= a < x[1] for x in avoid):
+            continue
+        before = plain[max(0, a - 70):a]
+        tail = before.rstrip()
+        vr = m.group("vol")
+        if vr == "I" and (not tail or tail[-1] in ".!?:") and not before.endswith("(") \
+                and re.match(r"\s+[a-zåäö]", plain[b:]):
+            vr = None                                  # "I sid. 278 citerade brevet": the preposition
+            ok = True                                  # (not "Atlant. I sid. 244)": Atlantica I)
+        elif vr:                                       # "(II, sid. 103)", "se förut VII, sid. 12", "del I sid. 121"
+            ok = bool(re.search(r"(?:\(|\b(?:[Ss]e|[Jj]fr|förut|ovan|del|och|samt))\s*$", before))
+            if vr == part and not re.search(r"\b(?:förut|[Ss]e)\b[^.;]{0,20}$", before):
+                ok = False                             # his own volume only with se/förut: "i sin historia (I sid. 18)",
+                                                       # "Rudbecks Atland (III sid. 5)" are those works' volumes
+        else:                                          # "se sid. 204", "förut sid. 143", "Såsom vi sett (sid. 153)"
+            ok = bool(re.search(r"\b(?:[Ss]e|[Jj]fr)(?:\s+här)?(?:\s+förut)?\s*$", before)
+                      or re.search(r"\b(?:förut|ovan|nedan|härovan|härnedan)\s*\(?\s*$", before)
+                      or before.endswith("(") and BACK_CUE.search(before[:-1]))
+        if not ok:
+            continue
+        if vr and (vr not in PART_VOL or order.index(vr) > order.index(part)):
+            continue                                   # not a volume, or one not yet printed
+        tv = PART_VOL[vr] if vr else vol
+        surf = page_facs(tv).get(m.group("n"))
+        if not surf:
+            continue
+        target = f"#{surf}" if tv == vol else f"schuck-{tv}.xml#{surf}"
+        out.append((a, b, "ref", {"type": "page", "target": target}))
+    return out
 
 
 # ---------------------------------------------------------------- pages
@@ -1218,7 +1284,7 @@ def build(vol):
     edit = load_edit(vol)
     n_links = load_ner(vol)
     qn = [0]
-    stats = {"pages": 0, "gt": 0, "dots": 0, "textlayer": 0, "foot": 0, "foot_unanchored": 0, "margin": 0,
+    stats = {"pages": 0, "pagerefs": 0, "gt": 0, "dots": 0, "textlayer": 0, "foot": 0, "foot_unanchored": 0, "margin": 0,
              "quotes": 0, "bibl": 0, "paragraphs": 0, "margin_rescued": 0, "margin_toc": 0, "margin_inserted": 0, "manuscripta": 0, "riksarkivet": 0, "academy": 0, "errata": 0,
              "names": 0, "spelling": 0, "edit": 0, "captions": 0, "corrected": 0, "foot_continued": 0}
     spell = {}              # placeholder -> (dots word, text-layer word, page): old-spelling candidates
@@ -1314,7 +1380,9 @@ def build(vol):
             else:                       # another element inside the shelfmark or holder: keep it as printed, unlinked
                 bs.append((a, b, t, {}) if t == "idno" else (a, b, t))
         names = [n for n in names if not any(a < n[0] < b or a < n[1] < b for a, b, _ in repl)]
-        xml = serialize(plain, spans + qspans + bs + names, points, ph.xml, repl)
+        refs = page_refs(plain, bs + qspans + [r[:2] for r in repl])
+        stats["pagerefs"] += len(refs)
+        xml = serialize(plain, spans + qspans + bs + names + refs, points, ph.xml, repl)
         cur_div.append(f"<{el}>{xml}</{el.split()[0]}>")
         stats["paragraphs"] += 1
 

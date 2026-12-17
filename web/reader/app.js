@@ -165,6 +165,19 @@ function render(node, parent, ctx) {
       break;
     }
     case "hi": e = h(a("rend") === "italic" ? "em" : "span", a("rend") === "spaced" ? "spaced" : ""); renderKids(node, e, ctx); break;
+    case "ref": {
+      // a reference within the work ("se förut sid. 40", "I sid. 224"): @target is the page's surface, in this
+      // volume ("#f1935-0023") or another ("schuck-1932.xml#f1932-0071"); the link goes to that image (#<vol>/b<n>)
+      const m = a("type") === "page" && (a("target") || "").match(/#f([\w]+)-(\d+)$/);
+      if (m) {
+        e = h("a", "pageref");
+        e.href = `#${m[1]}/b${+m[2]}`;
+        const other = m[1] !== V.meta.vol && S.vols.find((x) => x.vol === m[1]);
+        e.title = other ? `Gå till sidan i ${partLabel(other)}` : "Gå till sidan";
+      } else e = h("span");
+      renderKids(node, e, ctx);
+      break;
+    }
     case "bibl": {
       e = h("span", "source");
       e.id = `src${V.sources.length}`;
@@ -1103,6 +1116,7 @@ async function toggleMentions(it, e) {
 
 // ---------------------------------------------------------------- routing + UI
 async function route() {
+  $("popover").hidden = true;                      // a link in a footnote or card leads away from it
   const em = location.hash.slice(1).match(/^(person|place)\/(.+)$/);
   if (em) {
     if (!S.cur) await openVol(S.vols[0].vol);

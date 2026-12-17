@@ -224,6 +224,10 @@ body.mirador .mirador-host { display: block; }
 body.mirador .osd { display: none; }
 body:not(.mirador) #mirclose { display: none; }
 
+/* a reference within the work: a link to the page */
+a.pageref { color: inherit; text-decoration: underline dotted var(--accent); text-underline-offset: 3px; }
+a.pageref:hover { color: var(--accent); }
+
 /* the Aa panel */
 .textset { font: 14px var(--sans); display: grid; gap: 10px; min-width: 15em; }
 .textset .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
