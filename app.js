@@ -2,7 +2,7 @@
 // Schück digital: static reader for the TEI volumes in data/ (built by scripts/build_site.py).
 const TEI = "http://www.tei-c.org/ns/1.0";
 const $ = (id) => document.getElementById(id);
-const S = { vols: [], cache: {}, tokens: {}, cur: null, osd: null, page: -1, view: "read", reg: { persons: [], places: [] }, entry: {}, mss: {}, src: { rows: {}, cites: {} } };
+const S = { vols: [], cache: {}, tokens: {}, cur: null, osd: null, page: -1, view: "read", reg: { persons: [], places: [], lit: [] }, entry: {}, mss: {}, src: { rows: {}, cites: {} } };
 
 // ---------------------------------------------------------------- helpers
 function h(tag, cls, text) {
@@ -165,7 +165,32 @@ function render(node, parent, ctx) {
       break;
     }
     case "hi": e = h(a("rend") === "italic" ? "em" : "span", a("rend") === "spaced" ? "spaced" : ""); renderKids(node, e, ctx); break;
+    case "ref": {
+      // a reference within the work ("se förut sid. 40", "I sid. 224"): @target is the page's surface, in this
+      // volume ("#f1935-0023") or another ("schuck-1932.xml#f1932-0071"); the link goes to that image (#<vol>/b<n>)
+      const m = a("type") === "page" && (a("target") || "").match(/#f([\w]+)-(\d+)$/);
+      if (m) {
+        e = h("a", "pageref");
+        e.href = `#${m[1]}/b${+m[2]}`;
+        const other = m[1] !== V.meta.vol && S.vols.find((x) => x.vol === m[1]);
+        e.title = other ? `Gå till sidan i ${partLabel(other)}` : "Gå till sidan";
+      } else e = h("span");
+      renderKids(node, e, ctx);
+      break;
+    }
     case "bibl": {
+      if (a("type") === "literature") {
+        // a printed work cited: @corresp is its entry in literature.xml. Its places are kept with the names'
+        // (V.names, by the work's id), so Litteratur lists them as Personer lists a person's
+        const id = (a("corresp") || "").split("#").pop();
+        e = h("span", "lit");
+        e.id = `lt${V.nameN++}`;
+        e.dataset.lit = id;
+        e.title = "Tryckt verk: klicka för uppgifter";
+        (V.names[id] = V.names[id] || []).push({ id: e.id, page: ctx.page, chapter: ctx.chapter, note: ctx.note });
+        renderKids(node, e, ctx);
+        break;
+      }
       e = h("span", "source");
       e.id = `src${V.sources.length}`;
       renderKids(node, e, ctx);
@@ -622,6 +647,12 @@ document.addEventListener("click", (e) => {
     e.stopPropagation();
     return;
   }
+  const lt = e.target.closest(".lit[data-lit]");
+  if (lt) {
+    showPopover(lt, litCard(lt.dataset.lit));
+    e.stopPropagation();
+    return;
+  }
   const ms = e.target.closest("#text [data-ms]");
   if (ms) {
     e.preventDefault();
@@ -647,6 +678,7 @@ function setView(v) {
   if (v === "about") renderAbout();
   if (v === "persons") renderEntries("persons");
   if (v === "places") renderEntries("places");
+  if (v === "lit") renderEntries("lit");
   if (v === "read") onScroll();
 }
 
@@ -955,6 +987,20 @@ function renderAbout() {
     li.appendChild(document.createTextNode(` (EPUB, ${v.epub_mb} MB)`));
     ul.appendChild(li);
   }
+  const r = S.release, rel = $("release");     // data/release.json: the version this site is (scripts/release.py)
+  if (r && r.version) {
+    const months = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+    const [y, mo, d] = r.date.split("-").map(Number);
+    rel.innerHTML = "";
+    rel.append(`Version ${r.version}, ${d} ${months[mo - 1]} ${y}. Hänvisa till versionen: `,
+      h("i", "", `Schück digital, version ${r.version} (${r.date})`), `, ${r.site}. `);
+    const dl = h("a", "", "TEI, e-böcker och källtabeller");
+    dl.href = r.url;
+    const ch = h("a", "", "ändringar");
+    ch.href = r.changelog;
+    rel.append(dl, " för versionen finns på GitHub, liksom en förteckning över ", ch, ".");
+    rel.hidden = false;
+  }
   $("volstats").textContent = S.vols.map((v) => `${partLabel(v)}: ${v.pages} sidor, ${v.verified_pages} granskade`).join(" · ");
 }
 
@@ -1031,21 +1077,50 @@ function entryCard(id, low) {
   box.appendChild(act);
   return box;
 }
+// a printed work cited (data/literature.json, from scripts/build_site.py)
+function litCard(id) {
+  const w = S.entry[id], box = h("div");
+  if (!w) { box.appendChild(h("div", "muted", "Verket saknas i litteraturlistan.")); return box; }
+  box.appendChild(h("h4", "", w.name));
+  if (w.desc) box.appendChild(h("div", "", w.desc));
+  if (w.note) box.appendChild(h("div", "", w.note));
+  const here = (S.cur.names[id] || []).length, total = Object.values(w.counts).reduce((x, y) => x + y, 0);
+  const nh = (n) => `${n} ${n === 1 ? "hänvisning" : "hänvisningar"}`;
+  box.appendChild(h("div", "muted", `${nh(here)} i ${partLabel(S.cur.meta)}${total > here ? `, ${nh(total)} i alla delar` : ""}`));
+  if (w.low) box.appendChild(h("div", "muted", "Ännu inte identifierat: författare och titel som Schück anger dem. Vilket verk hänvisningen gäller är bestämt automatiskt."));
+  box.appendChild(idLinks(w));
+  const act = h("div", "actions"), b = h("button", "ghost", "Alla hänvisningar");
+  b.onclick = () => { $("popover").hidden = true; location.hash = `lit/${id}`; };
+  act.appendChild(b);
+  box.appendChild(act);
+  return box;
+}
+// a work's heading: "Gödel: Fornnorsk-isländsk litteratur", "Bref af Olof Rudbeck D. Ä (utg. Annerstedt)", "Dals biografi"
+function litName(w) {
+  const a = w.author || "", t = w.title || "";
+  if (!t) return a;
+  if (!a || fold(t).includes(fold(a.split(" ").pop()))) return t;
+  return a.startsWith("utg.") ? `${t} (${a})` : `${a}: ${t}`;
+}
+// Personer, Orter and Litteratur: their filter, sort, list and count elements, and what they count
+const ENTRY_UI = { persons: ["pfilter", "psort", "plist", "pcount", "personer"], places: ["lfilter", "lsort", "llist", "lcount", "orter"],
+  lit: ["wfilter", "wsort", "wlist", "wcount", "verk"] };
 function renderEntries(kind) {
-  const isP = kind === "persons";
-  const f = fold($(isP ? "pfilter" : "lfilter").value), sort = $(isP ? "psort" : "lsort").value;
-  const list = $(isP ? "plist" : "llist");
+  const [fid, sid, lid, cid, noun] = ENTRY_UI[kind];
+  const f = fold($(fid).value), sort = $(sid).value;
+  const list = $(lid);
   const total = (e) => Object.values(e.counts).reduce((x, y) => x + y, 0);
   let items = S.reg[kind].filter((e) => !f || fold(e.name).includes(f) || fold(e.desc || "").includes(f));
   items.sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name, "sv") : (a, b) => total(b) - total(a));
-  $(isP ? "pcount" : "lcount").textContent = `${items.length} av ${S.reg[kind].length} ${isP ? "personer" : "orter"}`;
+  $(cid).textContent = `${items.length} av ${S.reg[kind].length} ${noun}`;
   list.innerHTML = "";
   let target = null;
   for (const e of items.slice(0, 400)) {
     const it = h("li"), head = h("div", "ent-head");
     head.appendChild(h("span", "ent-name", e.name));
     head.appendChild(h("span", "ent-meta", [lifespan(e), e.desc].filter(Boolean).join(" · ")));
-    head.appendChild(h("span", "ent-count", Object.entries(e.counts).map(([v, n]) => `${partLabel(S.vols.find((x) => x.vol === v) || { part: v, year: "" }).replace(/ \(.*\)/, "")}: ${n}`).join(" · ")));
+    // in volume order (a JavaScript object lists keys like "1932" first, "1933a" after)
+    head.appendChild(h("span", "ent-count", S.vols.filter((m) => e.counts[m.vol]).map((m) => `Del ${m.part}: ${e.counts[m.vol]}`).join(" · ")));
     it.appendChild(head);
     it.appendChild(idLinks(e));
     it.onclick = (ev) => { if (!ev.target.closest("a, .mentions")) toggleMentions(it, e); };
@@ -1088,7 +1163,7 @@ async function toggleMentions(it, e) {
   if (old) { old.remove(); return; }
   const ol = h("ol", "mentions");
   it.appendChild(ol);
-  for (const vol of Object.keys(e.counts)) {
+  for (const vol of S.vols.map((m) => m.vol).filter((v) => e.counts[v])) {
     const V = await loadVol(vol);
     for (const m of V.names[e.id] || []) {
       const sn = snippetFor(V, m);
@@ -1103,12 +1178,13 @@ async function toggleMentions(it, e) {
 
 // ---------------------------------------------------------------- routing + UI
 async function route() {
-  const em = location.hash.slice(1).match(/^(person|place)\/(.+)$/);
+  $("popover").hidden = true;                      // a link in a footnote or card leads away from it
+  const em = location.hash.slice(1).match(/^(person|place|lit)\/(.+)$/);
   if (em) {
     if (!S.cur) await openVol(S.vols[0].vol);
-    const kind = em[1] === "person" ? "persons" : "places";
+    const kind = { person: "persons", place: "places", lit: "lit" }[em[1]];
     S.open = decodeURIComponent(em[2]);
-    $(kind === "persons" ? "pfilter" : "lfilter").value = "";
+    $(ENTRY_UI[kind][0]).value = "";
     setView(kind);
     return;
   }
@@ -1150,6 +1226,8 @@ function initUI() {
   $("lfilter").oninput = () => renderEntries("places");
   $("psort").onchange = () => renderEntries("persons");
   $("lsort").onchange = () => renderEntries("places");
+  $("wfilter").oninput = () => renderEntries("lit");
+  $("wsort").onchange = () => renderEntries("lit");
   $("namesbtn").onclick = () => {
     const on = !document.body.classList.contains("marknames");
     document.body.classList.toggle("marknames", on);
@@ -1240,6 +1318,15 @@ function initUI() {
     S.reg = await (await fetch("data/register.json")).json();
     for (const k of ["persons", "places"]) for (const e of S.reg[k]) S.entry[e.id] = { ...e, kind: k };
   } catch { /* no register yet: the name views stay empty */ }
+  S.reg.lit = [];
+  try {
+    S.reg.lit = (await (await fetch("data/literature.json")).json()).map((w) => ({ ...w, name: litName(w),
+      desc: [w.place, w.year].filter(Boolean).join(" ") }));
+    for (const w of S.reg.lit) S.entry[w.id] = { ...w, kind: "lit" };
+  } catch { /* no list of works yet: Litteratur stays empty, the citations open no card */ }
+  try {
+    S.release = await (await fetch("data/release.json")).json();
+  } catch { /* a build without a release: no version on the Om page */ }
   try {
     S.mss = await (await fetch("data/manuscripts.json")).json();
   } catch { /* the manuscript cards show only what the TEI has */ }

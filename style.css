@@ -1,7 +1,7 @@
 :root {
   --bg: #f7f4ec; --paper: #fffdf7; --ink: #23201b; --muted: #77705f; --line: #e0d9c8;
   --accent: #7a3b2e; --accent-soft: rgba(122, 59, 46, .1); --quote: rgba(176, 132, 52, .13);
-  --source: #2f5d8a; --gt: #2e7d4f; --warn: #a86a00; --flash: rgba(255, 196, 0, .45);
+  --source: #2f5d8a; --lit: #6d4d8f; --gt: #2e7d4f; --warn: #a86a00; --flash: rgba(255, 196, 0, .45);
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
@@ -10,14 +10,14 @@
   :root:not([data-theme="light"]) {
     --bg: #18171a; --paper: #211f22; --ink: #e9e4d8; --muted: #a39c8b; --line: #3a3638;
     --accent: #e09a7f; --accent-soft: rgba(224, 154, 127, .14); --quote: rgba(214, 170, 90, .14);
-    --source: #8ab8e6; --gt: #6cc08f; --warn: #e0a64a; --flash: rgba(255, 196, 0, .3);
+    --source: #8ab8e6; --lit: #c2a5e3; --gt: #6cc08f; --warn: #e0a64a; --flash: rgba(255, 196, 0, .3);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #18171a; --paper: #211f22; --ink: #e9e4d8; --muted: #a39c8b; --line: #3a3638;
   --accent: #e09a7f; --accent-soft: rgba(224, 154, 127, .14); --quote: rgba(214, 170, 90, .14);
-  --source: #8ab8e6; --gt: #6cc08f; --warn: #e0a64a; --flash: rgba(255, 196, 0, .3);
+  --source: #8ab8e6; --lit: #c2a5e3; --gt: #6cc08f; --warn: #e0a64a; --flash: rgba(255, 196, 0, .3);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -122,6 +122,11 @@ button.tg::before { content: "▸"; display: inline-block; transition: transform
 .source { border-bottom: 1.5px dotted var(--source); cursor: help; }
 .source .shelfmark { color: var(--source); }
 a.shelfmark.ms { text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+/* a printed work cited (bibl type="literature"): opens the work's card */
+.lit { border-bottom: 1.5px dotted var(--lit); cursor: pointer; }
+.lit:hover { color: var(--lit); }
+.about .release { font: 14px/1.5 var(--sans); color: var(--muted); }
+.lit-intro { margin: 0 0 10px; font: 13.5px/1.45 var(--sans); max-width: 60rem; }
 .mscite { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px; }
 a.mslink { font: 12px var(--sans); margin-left: 4px; white-space: nowrap; }
 .choice { border-bottom: 1.5px solid var(--gt); cursor: help; }
@@ -223,6 +228,10 @@ body.marknames .name.low { outline: 1px dashed var(--muted); }
 body.mirador .mirador-host { display: block; }
 body.mirador .osd { display: none; }
 body:not(.mirador) #mirclose { display: none; }
+
+/* a reference within the work: a link to the page */
+a.pageref { color: inherit; text-decoration: underline dotted var(--accent); text-underline-offset: 3px; }
+a.pageref:hover { color: var(--accent); }
 
 /* the Aa panel */
 .textset { font: 14px var(--sans); display: grid; gap: 10px; min-width: 15em; }

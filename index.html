@@ -18,6 +18,7 @@
     <button data-view="read" class="on" role="tab">Läs</button>
     <button data-view="quotes" role="tab">Citat</button>
     <button data-view="sources" role="tab">Källor</button>
+    <button data-view="lit" role="tab">Litteratur</button>
     <button data-view="persons" role="tab">Personer</button>
     <button data-view="places" role="tab">Orter</button>
     <button data-view="search" role="tab">Sök</button>
@@ -64,6 +65,16 @@
     <div id="slist" class="groups"></div>
   </section>
 
+  <section id="view-lit" class="view list-view">
+    <div class="list-head">
+      <input id="wfilter" type="search" placeholder="Filtrera litteratur…" aria-label="Filtrera litteratur">
+      <select id="wsort" aria-label="Sortering"><option value="count">flest hänvisningar</option><option value="name">A–Ö</option></select>
+      <span id="wcount" class="muted"></span>
+    </div>
+    <p class="lit-intro muted">Tryckta verk som Schück hänvisar till som källor. Hänvisningarna är funna och samlade under sina verk automatiskt; författare och titel står som Schück anger dem, tills verket har identifierats. Klicka på ett verk för att se hänvisningarna.</p>
+    <ol id="wlist" class="items entries"></ol>
+  </section>
+
   <section id="view-persons" class="view list-view">
     <div class="list-head">
       <input id="pfilter" type="search" placeholder="Filtrera personer…" aria-label="Filtrera personer">
@@ -100,6 +111,7 @@
 
   <section id="view-about" class="view list-view about">
     <h1>Schück digital</h1>
+    <p id="release" class="release" hidden></p>
     <p>Digital utgåva av Henrik Schück, <i>Kgl. Vitterhets historie och antikvitets akademien. Dess förhistoria och historia</i>, I–VIII (Stockholm 1932–1944). Verket är fritt från upphovsrätt (Schück dog 1947).</p>
     <h2>Maskinellt, AI-assisterat och manuellt</h2>
     <p><b>Utgåvan är till största delen maskinellt framställd och har inte korrekturlästs.</b> Den är ett läs- och sökverktyg, inte en textkritisk utgåva. Fel förekommer i texten, i uppmärkningen och i registret. Kontrollera därför alltid ett citat mot faksimilet och hänvisa till den tryckta utgåvan med sidnummer.</p>
@@ -107,6 +119,7 @@
     <ul>
       <li>Texten: OCR med dots.mocr eller, där den misslyckades, PDF-filens äldre textlager. Hit hör också borttagna avstavningar, sammanfogade fotnoter och ersättningen av oläsbara ord.</li>
       <li>Sidornas indelning i brödtext, marginalrubriker, fotnoter och sidhuvuden. Marginalrubriker som OCR-läsningen tappat har hämtats ur innehållsförteckningen.</li>
+      <li>Hänvisningarna till tryckta verk (under <b>Litteratur</b>) och vilket verk var och en gäller.</li>
       <li>Uppmärkningen av citat och källhänvisningar, och länkarna från signum till manuscripta.se och Riksarkivet. Länkarna bygger på mönster i hänvisningarna och kan peka fel eller saknas.</li>
       <li>Återställningen av historisk stavning i citaten (se nedan).</li>
       <li>Person- och ortnamnen: igenkänningen (KB-BERT), kopplingen till Wikidata och tolkningen av tvetydiga efternamn (t.ex. <i>Verelius</i> eller <i>Peringskiöld</i>). Den görs med regler och kan välja fel person. Bara ett fåtal registerposter har granskats manuellt.</li>
@@ -130,6 +143,7 @@
       <li>Marginalrubriker visas i marginalen, fotnoter som upphöjda siffror (klicka).</li>
       <li><b>Innehåll</b> visar tryckets innehållsförteckning bredvid texten: kapitlen med sina marginalrubriker, där det avsnitt man läser är markerat. Rubriker i kursiv saknas i den OCR-lästa texten och leder till sidan.</li>
       <li>Sökningen omfattar brödtexten, marginalrubrikerna och fotnoterna, och kan begränsas till citat eller till texten utanför citaten. Citat (»…») och källhänvisningar (K. B., R. A., U. B. …) är uppmärkta och listas under <b>Citat</b> och <b>Källor</b>, för den del man läser eller (<b>alla delar</b>) för hela verket. Under <b>Källor</b> visar <b>konkordans</b> en rad per signum: Schücks hänvisningar (feltryck markerade [sic]) bredvid dagens förvaring, signum och post, med antalet hänvisningar, som leder till dem. Konkordansen kan begränsas till en institution (dagens förvaring, och där den inte är känd den institution Schück anger) och laddas ner som tabbseparerad fil. Handskrifter i Kungl. biblioteket och Uppsala universitetsbibliotek som finns digitaliserade på <a href="https://www.manuscripta.se" target="_blank" rel="noopener">manuscripta.se</a> har signum som länk. Klicka på signum för uppgifter om handskriften (titel, datering, antal hänvisningar), länk till posten på manuscripta.se och till alla hänvisningar under <b>Källor</b>. På en bred skärm kan handskriften visas i bildvisaren Mirador bredvid Schücks sida, som fortsätter att följa texten. Flera handskrifter kan vara öppna samtidigt; <b>Enkel vy</b> stänger dem. Kanslikollegiets volymer (R. A. Kanslikoll. Inkomna skrivelser, sign. E IV. 9 …) länkar till Riksarkivets katalog; de flesta som Schück citerar är digitaliserade där och öppnas på samma sätt i bildvisaren. Brev till M. G. De la Gardie länkar till volymen i De la Gardieska samlingen där hänvisningen anger den (Antikvitetskollegiets skrivelser; Hadorph, Axehiälm); dessa är inte digitaliserade. I band VI–VIII länkar hänvisningar till akademiens protokoll (Prot. 15 dec. 1835) och till kungliga brev till akademien till den volym som omfattar året; de finns i Riksantikvarieämbetets arkiv (Ämbetsarkiv 2) och är digitaliserade på manuscripta.se.
+      <li>Hänvisningar till tryckta verk (<i>Gödel: Fornnorsk-isländsk litteratur sid. 123</i>, <i>Samlaren 1888</i>) är prickat understrukna; klicka för uppgifter om verket. <b>Litteratur</b> listar verken med alla hänvisningar till dem. Verken är ännu inte identifierade: författare och titel står som Schück anger dem, och en kort hänvisning (<i>Gödel sid. 270</i>) är förd till det verk av samma författare som citerats närmast före. Hänvisningar inom verket (<i>se förut sid. 40</i>, <i>I sid. 224</i>) leder till sidan.</li>
       <li>Rättelser ur trycket (Rättelser) är införda; den tryckta läsarten visas när man pekar på ordet.</li>
       <li>I citaten har OCR-modellen ibland moderniserat stavningen (<i>vårt</i> för <i>wårt</i>). Där PDF-textlagret och en andra OCR-motor (Kraken) båda har den gamla formen och skillnaden bara gäller w/v, j/i eller dubbla bokstäver, återges den gamla formen. Sådana ord är prickat understrukna; OCR-modellens läsart visas när man pekar på ordet.</li>
       <li>Person- och ortnamn är uppmärkta automatiskt (namnigenkänning) och kopplade till ett register med länkar till Wikidata, Svenskt biografiskt lexikon och manuscripta.se. Klicka på ett namn för uppgifter; knappen <b>Namn</b> markerar alla. Identifieringar med streckad understrykning är osäkra och ännu inte granskade.</li>
