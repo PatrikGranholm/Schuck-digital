@@ -7,6 +7,8 @@ release is tagged `vX.Y.Z`; its TEI, EPUBs and source tables are attached to the
 
 ## [Unreleased]
 
+## [1.0.0] – 2026-12-17
+
 The first release: all eight volumes of Henrik Schück, *Kgl. Vitterhets historie och antikvitets akademien. Dess
 förhistoria och historia* (Stockholm 1932–1944), as TEI, EPUB and an online reader with the facsimile.
 
