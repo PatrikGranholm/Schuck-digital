@@ -125,6 +125,7 @@ a.shelfmark.ms { text-decoration: underline; text-underline-offset: 2px; cursor:
 /* a printed work cited (bibl type="literature"): opens the work's card */
 .lit { border-bottom: 1.5px dotted var(--lit); cursor: pointer; }
 .lit:hover { color: var(--lit); }
+.about .release { font: 14px/1.5 var(--sans); color: var(--muted); }
 .lit-intro { margin: 0 0 10px; font: 13.5px/1.45 var(--sans); max-width: 60rem; }
 .mscite { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 2px; }
 a.mslink { font: 12px var(--sans); margin-left: 4px; white-space: nowrap; }

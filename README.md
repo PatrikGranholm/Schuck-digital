@@ -4,6 +4,8 @@ A digital edition of Henrik Schück, *Kgl. Vitterhets historie och antikvitets a
 
 **Read it online:** https://patrikgranholm.github.io/Schuck-digital/
 
+**Releases:** the TEI, the EPUBs and the source tables of each version are attached to its [GitHub release](https://github.com/PatrikGranholm/Schuck-digital/releases); the changes are in [CHANGELOG.md](CHANGELOG.md). Cite by version, as each TEI header says.
+
 License: code (`scripts/`, `web/`) MIT; edition data (transcriptions, TEI, register) CC0 1.0. See [LICENSE](LICENSE).
 
 Scripts run in a project venv, `.venv/` (gitignored): Python 3.12 with lxml, rapidfuzz, edlib, Pillow, and torch + transformers for `ner.py`:
@@ -64,3 +66,13 @@ scripts/deploy_pages.sh                   # publish site/ to the gh-pages branch
 - **Sök:** full-text search, with optional folding of historical spelling and search across all volumes.
 
 Links: `#1932/s52` (page), `#1932/ch2` (chapter), `#1932/q-1932-00010` (quotation).
+
+## Releases
+
+```bash
+$P scripts/release.py 1.1.0 --dry-run   # checks, version stamp, build and packages; then the files are put back
+$P scripts/release.py 1.1.0             # commit "Release 1.1.0", tag v1.1.0; asks, then pushes, makes the GitHub release, deploys the site
+```
+
+List the changes under `## [Unreleased]` in `CHANGELOG.md` and commit the release's inputs (TEI, `data/`, `web/`, the build scripts) first. Uncommitted notes or ground truth in progress are not part of a release, and the release commit leaves them alone. The release does not regenerate the TEI. It writes the version into each file's header (`editionStmt`, `publicationStmt`) and into `VERSION`, which the generators, the EPUBs and the reader's Om page read. The files go to `dist/<version>/` (gitignored): a TEI zip, a zip of the source tables, the eight EPUBs and `SHA256SUMS`. The docstring of `scripts/release.py` explains when to bump the major, minor or patch number.
+

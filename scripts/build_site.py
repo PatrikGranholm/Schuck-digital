@@ -8,7 +8,7 @@ For every volume with a tei/schuck-<vol>.xml:
   site/img/<vol>/pNNNN.webp    the page images referenced by a <pb> (binding/scan images are
                                left out), 1200 px wide, WebP q70 (~150 KB; the whole edition
                                must stay under GitHub Pages' 1 GB site limit)
-plus site/data/volumes.json, site/data/manuscripts.json (the cited manuscripts and archive volumes),
+plus site/data/volumes.json, site/data/release.json (the version, from VERSION), site/data/manuscripts.json (the cited manuscripts and archive volumes),
 site/data/literature.json (the printed works cited, from tei/literature.xml), site/epub/schuck-<vol>.epub (scripts/to_epub.py, rebuilt when
 the TEI is newer) and the app files from web/reader/. Images are only rebuilt
 when missing. In the site TEI the margin notes get xml:id sn<k> (document order); volumes.json
@@ -24,7 +24,7 @@ import shutil
 from lxml import etree
 from PIL import Image
 
-from common import ROOT, VOLUMES, img_path
+from common import REPO_URL, ROOT, SITE_URL, VOLUMES, img_path, release
 from concordance import citations, group, merged, read_tsv, records, tei_vols
 
 TEI = "{http://www.tei-c.org/ns/1.0}"
@@ -229,6 +229,10 @@ def main():
         m["epub"] = f"epub/{ep.name}"
         m["epub_mb"] = round(ep.stat().st_size / 1e6, 1)
     (out / "data" / "volumes.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
+    version, vdate = release()                     # the Om page: the release this build is, with its downloads
+    (out / "data" / "release.json").write_text(json.dumps(
+        {"version": version, "date": vdate, "site": SITE_URL, "url": f"{REPO_URL}/releases/tag/v{version}" if version else None,
+         "changelog": f"{REPO_URL}/blob/main/CHANGELOG.md"}, ensure_ascii=False))
     reg = build_register(vols, out)
     if reg:
         print(f"register: {len(reg['persons'])} persons, {len(reg['places'])} places")

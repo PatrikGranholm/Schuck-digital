@@ -31,7 +31,7 @@ from pathlib import Path
 from lxml import etree
 from PIL import Image
 
-from common import LIBRIS, ROOT, VOLUMES, img_path
+from common import LIBRIS, ROOT, VOLUMES, img_path, SITE_URL, release
 
 T = "{http://www.tei-c.org/ns/1.0}"
 XHTML = "http://www.w3.org/1999/xhtml"
@@ -339,7 +339,9 @@ class Book:
                             sec.append(p)
                 self.doc(f"{t}.xhtml", label, t, fill_back)
         resp = [pb.get("resp") for pb in self.tei.iter(f"{T}pb")]
-        today = datetime.date.today().isoformat()
+        version, vdate = release()
+        stamp = (f"Schück digital, version {version} ({vdate}), {SITE_URL}" if version
+                 else f"Schück digital, arbetsversion {datetime.date.today().isoformat()}")
 
         def fill_about(sec, ctx):
             sec.append(h("h1", None, "Om denna utgåva"))
@@ -351,7 +353,7 @@ class Book:
                 "Stavningen i citerade källor återges som i trycket. Rättelser ur trycket (Rättelser) är införda.",
                 "Marginalrubrikerna återges som kursiva mellanrubriker, fotnoterna som noter. Trycksidornas "
                 "nummer finns som sidmarkeringar och kan användas för hänvisningar.",
-                f"Schück digital, version {today}. Källa: {LIBRIS}",
+                f"{stamp}. Källa: {LIBRIS}",
             ):
                 sec.append(h("p", None, s))
         self.doc("about.xhtml", "Om denna utgåva", "about", fill_about)

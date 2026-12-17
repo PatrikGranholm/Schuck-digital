@@ -987,6 +987,20 @@ function renderAbout() {
     li.appendChild(document.createTextNode(` (EPUB, ${v.epub_mb} MB)`));
     ul.appendChild(li);
   }
+  const r = S.release, rel = $("release");     // data/release.json: the version this site is (scripts/release.py)
+  if (r && r.version) {
+    const months = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+    const [y, mo, d] = r.date.split("-").map(Number);
+    rel.innerHTML = "";
+    rel.append(`Version ${r.version}, ${d} ${months[mo - 1]} ${y}. Hänvisa till versionen: `,
+      h("i", "", `Schück digital, version ${r.version} (${r.date})`), `, ${r.site}. `);
+    const dl = h("a", "", "TEI, e-böcker och källtabeller");
+    dl.href = r.url;
+    const ch = h("a", "", "ändringar");
+    ch.href = r.changelog;
+    rel.append(dl, " för versionen finns på GitHub, liksom en förteckning över ", ch, ".");
+    rel.hidden = false;
+  }
   $("volstats").textContent = S.vols.map((v) => `${partLabel(v)}: ${v.pages} sidor, ${v.verified_pages} granskade`).join(" · ");
 }
 
@@ -1310,6 +1324,9 @@ function initUI() {
       desc: [w.place, w.year].filter(Boolean).join(" ") }));
     for (const w of S.reg.lit) S.entry[w.id] = { ...w, kind: "lit" };
   } catch { /* no list of works yet: Litteratur stays empty, the citations open no card */ }
+  try {
+    S.release = await (await fetch("data/release.json")).json();
+  } catch { /* a build without a release: no version on the Om page */ }
   try {
     S.mss = await (await fetch("data/manuscripts.json")).json();
   } catch { /* the manuscript cards show only what the TEI has */ }
