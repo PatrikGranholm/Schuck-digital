@@ -8,6 +8,8 @@
 | `corrections.tsv` | by hand | misprinted shelfmarks, linked in their corrected form (TEI `choice/sic/corr`, `resp="#editor"`); a row whose printed text opens with a holder (`K. B. Gahm sign. U 112`) corrects that citation's holder |
 | `manual.tsv` | by hand | citations the rules in `to_tei.py` miss or get wrong |
 | `concordance.tsv` | `scripts/concordance.py`, then by hand | one row per shelfmark: Schück's references beside today's holder, shelfmark and record; the reader's Källor (list and concordance) is built from it |
+| `literature-<vol>.tsv` | `scripts/literature.py`, then by hand | candidates for the printed works Schück cites as sources, per volume: literature, references within the work, untagged archival citations |
+| `literature.tsv` | `scripts/literature.py`, then by hand | one row per printed work cited, from the literature candidates of all volumes; not yet used by the TEI or the reader |
 
 ## manual.tsv
 
@@ -57,3 +59,25 @@ After editing: `scripts/build_site.py` (and a rerun of `scripts/concordance.py` 
 or changing a `url`: first `scripts/to_tei.py --vol <vol>` for each volume in the row's `volumes`, so the text links
 it too. A row linked this way keeps its `id` and Schück's shelfmark. A manuscripta.se record must be in
 `manuscripta.tsv` for its manifest to be found (all KB, UUB and RAA records are; `scripts/manuscripta.py` refreshes it).
+
+## literature.tsv and the candidate files (literature-<vol>.tsv)
+
+The printed works Schück cites as his sources (not the works he discusses as part of the history).
+`scripts/literature.py` finds the candidates in the TEI by their cues (`Author: Title`, a year in brackets with a
+page, `sid. 12`, `utg. av`, `tryckt i`, a journal with its volume or year) and writes one file per volume; how the
+cues and classes work is described at the top of the script. Nothing is written to the TEI yet.
+
+In a candidate file the editor fills in `verdict` (`nej`: not a citation of a printed work; `ja`: a citation,
+also where the candidate is classified otherwise), `work` (the `id` of the
+right row in `literature.tsv`, where `auto_work` is wrong) and `note`. A rerun keeps them for candidates whose text
+and place are unchanged.
+
+`literature.tsv` has one row per work: `id`, `label` (the work as the reader names it until it is identified:
+its fullest citation without pages, volume or year, or the journal's name), `author`, `title`, `forms` (Schück's
+references with their count), `citations` and `volumes` are rewritten by every run; `xml_id` (the work's id in
+the TEI) is given once and kept; `author_full`, `title_full`, `year`, `place`, `libris`,
+`same_as` (the `id` of another row, for variants the rules keep apart) and `note` are the editor's and kept, also
+when no citation is left for the row. A candidate with only an author (`Gödel sid. 268`) is counted under the work
+by that author cited last before it; a journal (`Samlaren 1884 sid. 5`) under the journal.
+
+After editing: `scripts/literature.py` (all volumes).
