@@ -9,7 +9,7 @@
 | `manual.tsv` | by hand | citations the rules in `to_tei.py` miss or get wrong |
 | `concordance.tsv` | `scripts/concordance.py`, then by hand | one row per shelfmark: Schück's references beside today's holder, shelfmark and record; the reader's Källor (list and concordance) is built from it |
 | `literature-<vol>.tsv` | `scripts/literature.py`, then by hand | candidates for the printed works Schück cites as sources, per volume: literature, references within the work, untagged archival citations |
-| `literature.tsv` | `scripts/literature.py`, then by hand | one row per printed work cited, from the literature candidates of all volumes; not yet used by the TEI or the reader |
+| `literature.tsv` | `scripts/literature.py`, then by hand | one row per printed work cited, from the literature candidates of all volumes; `tei/literature.xml` and the citations' `<bibl type="literature">` in the TEI are made from it |
 
 ## manual.tsv
 
@@ -65,7 +65,14 @@ it too. A row linked this way keeps its `id` and Schück's shelfmark. A manuscri
 The printed works Schück cites as his sources (not the works he discusses as part of the history).
 `scripts/literature.py` finds the candidates in the TEI by their cues (`Author: Title`, a year in brackets with a
 page, `sid. 12`, `utg. av`, `tryckt i`, a journal with its volume or year) and writes one file per volume; how the
-cues and classes work is described at the top of the script. Nothing is written to the TEI yet.
+cues and classes work is described at the top of the script.
+
+Each citation (a `literature` candidate the editor has not rejected, or one with verdict `ja`) is marked up by
+`scripts/to_tei.py` as `<bibl type="literature" corresp="literature.xml#<xml_id>">` around the citation itself:
+the candidate's text without the words around it (`Brevet är avtryckt av Gödel i Fornnorsk-isländsk litteratur,
+sid. 123` → `Gödel i Fornnorsk-isländsk litteratur, sid. 123`; `cite_text()` in the script). The candidate is
+found in the TEI by its whole text, so a bare `Gödel` is marked only where it was found. `tei/literature.xml`
+lists the works; the reader shows them under Litteratur.
 
 In a candidate file the editor fills in `verdict` (`nej`: not a citation of a printed work; `ja`: a citation,
 also where the candidate is classified otherwise), `work` (the `id` of the
@@ -80,4 +87,8 @@ the TEI) is given once and kept; `author_full`, `title_full`, `year`, `place`, `
 when no citation is left for the row. A candidate with only an author (`Gödel sid. 268`) is counted under the work
 by that author cited last before it; a journal (`Samlaren 1884 sid. 5`) under the journal.
 
-After editing: `scripts/literature.py` (all volumes).
+In `tei/literature.xml` a work the editor has not identified (no `author_full` or `title_full`) is its label,
+with `cert="low"`; an identified one has `<author>`, `<title>`, `<pubPlace>`, `<date>` and `<idno>` (from `libris`).
+
+After editing: `scripts/literature.py` (all volumes), then `scripts/to_tei.py --vol <vol>` for the volumes whose
+citations changed (not needed when only the columns of `literature.tsv` changed), then `scripts/build_site.py`.

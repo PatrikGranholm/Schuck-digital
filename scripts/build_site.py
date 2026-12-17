@@ -8,7 +8,8 @@ For every volume with a tei/schuck-<vol>.xml:
   site/img/<vol>/pNNNN.webp    the page images referenced by a <pb> (binding/scan images are
                                left out), 1200 px wide, WebP q70 (~150 KB; the whole edition
                                must stay under GitHub Pages' 1 GB site limit)
-plus site/data/volumes.json, site/data/manuscripts.json (the cited manuscripts and archive volumes), site/epub/schuck-<vol>.epub (scripts/to_epub.py, rebuilt when
+plus site/data/volumes.json, site/data/manuscripts.json (the cited manuscripts and archive volumes),
+site/data/literature.json (the printed works cited, from tei/literature.xml), site/epub/schuck-<vol>.epub (scripts/to_epub.py, rebuilt when
 the TEI is newer) and the app files from web/reader/. Images are only rebuilt
 when missing. In the site TEI the margin notes get xml:id sn<k> (document order); volumes.json
 lists each chapter's printed TOC topics from data/structure/<vol>-toc.json (scripts/toc.py),
@@ -125,6 +126,42 @@ def build_register(vols, out):
     return res
 
 
+def build_literature(vols, out):
+    """site/data/literature.json for Litteratur: the works of tei/literature.xml (scripts/literature.py) cited in
+    these volumes, with the number of citations per volume; the TEI list goes to site/data/ too."""
+    src = ROOT / "tei" / "literature.xml"
+    if not src.exists():
+        return None
+    shutil.copy2(src, out / "data" / "literature.xml")
+    counts = {}
+    for v in vols:
+        t = etree.parse(str(ROOT / "tei" / f"schuck-{v}.xml"))
+        for e in t.iter(f"{TEI}bibl"):
+            if e.get("type") == "literature" and e.get("corresp"):
+                c = counts.setdefault(e.get("corresp").split("#")[-1], {})
+                c[v] = c.get(v, 0) + 1
+    res = []
+    for b in etree.parse(str(src)).iter(f"{TEI}bibl"):
+        wid = b.get(XML_ID)
+        if wid not in counts:
+            continue
+        item = {"id": wid, "counts": counts[wid]}
+        for k, tag in (("author", "author"), ("title", "title"), ("place", "pubPlace"), ("year", "date"), ("note", "note")):
+            e = b.find(f"{TEI}{tag}")
+            if e is not None and e.text:
+                item[k] = e.text
+        if "author" not in item and "title" not in item:       # not identified: the work as Schück cites it
+            item["title"] = re.sub(r"\s+", " ", b.text or "").strip()
+        if b.get("cert") == "low":
+            item["low"] = True
+        ids = {"Libris" if i.get("type") == "libris" else "Länk": i.text for i in b.iter(f"{TEI}idno")}
+        if ids:
+            item["ids"] = ids
+        res.append(item)
+    (out / "data" / "literature.json").write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")))
+    return res
+
+
 def build_sources(vols, out):
     """site/data/sources.json for Källor: the concordance's rows (data/sources/concordance.tsv, the editor's file,
     refreshed from this TEI as scripts/concordance.py would) and, per volume, each source citation's repository
@@ -157,7 +194,7 @@ def build_manuscripts(vols, out):
         t = etree.parse(str(ROOT / "tei" / f"schuck-{v}.xml"))
         for tag in ("bibl", "idno"):
             for e in t.iter(f"{TEI}{tag}"):
-                if e.get("corresp"):
+                if e.get("corresp") and e.get("type") != "literature":
                     counts.setdefault(e.get("corresp"), {}).setdefault(v, 0)
                     counts[e.get("corresp")][v] += 1
     recs = records()
@@ -195,6 +232,9 @@ def main():
     reg = build_register(vols, out)
     if reg:
         print(f"register: {len(reg['persons'])} persons, {len(reg['places'])} places")
+    lit = build_literature(vols, out)
+    if lit is not None:
+        print(f"literature: {len(lit)} works, {sum(sum(w['counts'].values()) for w in lit)} citations")
     mss = build_manuscripts(vols, out)
     conc = build_sources(vols, out)
     print(f"manuscripts: {len(mss)} records cited, {sum(1 for m in mss.values() if 'holder' not in m)} without metadata")

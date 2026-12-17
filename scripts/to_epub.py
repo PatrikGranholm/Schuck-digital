@@ -149,8 +149,8 @@ class Book:
         elif tag == "quote":
             e = h("span", {"class": "quote"})
         elif tag == "bibl":
-            e = h("span", {"class": "source"})
-            if c.get("corresp"):                       # a cited volume without shelfmark: a link after it
+            e = h("span", {"class": "source" if c.get("type") != "literature" else "literature"})
+            if c.get("corresp") and c.get("type") != "literature":                       # a cited volume without shelfmark: a link after it
                 self.inline(c, e, ctx)
                 out.append(e)
                 append_text(out, " ")

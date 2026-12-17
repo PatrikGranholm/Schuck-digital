@@ -43,6 +43,7 @@ from rapidfuzz import fuzz
 
 from common import GT, LIBRIS, OCR, ROOT, VOLUMES, img_path
 from concordance import editor_links, row_key
+from literature import marked
 from manuscripta import isl_key, shelf_key
 from riksarkivet import KANSLI, dlg_key, ra_key
 from regions import _textlayer_paragraphs, dehyphenate, dots_blocks, from_textlayer, keep_hyphen, read_gt
@@ -380,8 +381,8 @@ OPEN = {"italic": '<hi rend="italic">', "spaced": '<hi rend="spaced">', "bibl": 
 CLOSE = {"italic": "</hi>", "spaced": "</hi>", "bibl": "</bibl>", "orgName": "</orgName>", "idno": "</idno>",
          "quote": "</quote>", "persName": "</persName>", "placeName": "</placeName>",
          "add": "</add>", "addm": "</add>", "label": "</label>", "labelyear": "</label>", "errata": "</corr></choice>",
-         "ref": "</ref>"}
-RANK = {"quote": 0, "errata": 0.2, "label": 0.5, "labelyear": 0.5, "add": 0.5, "addm": 0.5, "bibl": 1, "orgName": 2, "idno": 2,
+         "ref": "</ref>", "lit": "</bibl>"}
+RANK = {"quote": 0, "errata": 0.2, "label": 0.5, "labelyear": 0.5, "add": 0.5, "addm": 0.5, "bibl": 1, "lit": 1, "orgName": 2, "idno": 2,
         "persName": 2.5, "placeName": 2.5, "ref": 2.5, "italic": 3, "spaced": 3}
 
 # named entities from scripts/link.py: plain-text hash of a text unit -> [(start, end, type, attrs)]
@@ -480,6 +481,8 @@ def open_tag(s, continued=False):
         return '<bibl type="source"' + "".join(f' {k}="{escape(v)}"' for k, v in s[3].items()) + ">"
     if s[2] == "idno" and len(s) > 3 and s[3]:          # a shelfmark linked to manuscripta.se
         return '<idno type="shelfmark"' + "".join(f' {k}="{escape(v)}"' for k, v in s[3].items()) + ">"
+    if s[2] == "lit":                                   # a printed work cited: its entry in tei/literature.xml
+        return f'<bibl type="literature" corresp="literature.xml#{s[3]}">'
     if s[2] == "ref":                                   # a reference within the work: the page's surface
         return "<ref" + "".join(f' {k}="{escape(v)}"' for k, v in s[3].items()) + ">"
     if s[2] == "errata":                                # a printed erratum (Rättelser): misprint, then the correction
@@ -585,8 +588,63 @@ def inline(text, ph, extra_spans=(), footnote=False):
     plain, spans, points = parse_markup(text)
     bs, corr = corrected_shelves(bibl_spans(plain, footnote))
     repl = [(a, b, choice_xml(plain, a, b, c, at, t)) for a, b, c, at, t in corr]
-    refs = page_refs(plain, bs + [s[:2] for s in quote_spans(plain, False)[0]] + [r[:2] for r in repl]) if footnote else []
-    return serialize(plain, spans + list(extra_spans) + bs + refs + ner_spans(plain), points, ph, repl)
+    avoid = bs + [s[:2] for s in quote_spans(plain, False)[0]] + [r[:2] for r in repl] if footnote else []
+    # a footnote's quotations are not elements, and the candidates were found in their text too
+    lits = lit_spans(plain, bs + [r[:2] for r in repl]) if footnote else []
+    refs = page_refs(plain, avoid + lits) if footnote else []
+    return serialize(plain, spans + list(extra_spans) + bs + lits + refs + ner_spans(plain), points, ph, repl)
+
+
+# ---------------------------------------------------------------- printed works cited
+# The citations scripts/literature.py found and the editor has not rejected (data/sources/literature-<vol>.tsv),
+# each as <bibl type="literature" corresp="literature.xml#<work>">: found by the candidate's whole text in a
+# paragraph or footnote (so "Gödel" is marked where it was found, not at every mention), the element around the
+# citation in it; not inside a quotation or an archival citation.
+_lit_rx = {}
+
+
+def _lit_pattern(s):
+    out = []
+    for part in re.split(r"(»…«|⟨arkiv⟩)", s):
+        if part == "»…«":
+            out.append(r"».{0,3000}?[«»]")             # a quotation (its text left out in the candidate)
+        elif part == "⟨arkiv⟩":
+            out.append(r".{1,400}?")                   # an archival citation
+        elif part.strip():
+            out.append((r"\s*" if part[0].isspace() else "") + r"\s+".join(map(re.escape, part.split()))
+                       + (r"\s*" if part[-1].isspace() else ""))
+        elif part:
+            out.append(r"\s*")
+    return "".join(out)
+
+
+def lit_spans(plain, avoid=()):
+    vol = CURRENT["vol"]
+    if vol not in _lit_rx:
+        rx = []
+        for text, cite, xid in marked(vol):
+            i = text.index(cite)
+            head, tail = text[:i], text[i + len(cite):]
+            # a quotation at either end may be a block of its own, outside the paragraph
+            head, tail = re.sub(r"^\W*»…«", "", head), re.sub(r"»…«\W*$", "", tail)
+            src = (r"(?<![\w.])" + _lit_pattern(head) + (r"\s*" if head.endswith(" ") else "") + "(" + _lit_pattern(cite) + ")"
+                   + (r"\s*" if tail.startswith(" ") else "") + _lit_pattern(tail) + (r"(?!\w)" if text[-1].isalnum() else ""))
+            rx.append((re.compile(src, re.S), xid, text))
+        _lit_rx[vol] = rx
+    out = []
+    for rx, xid, text in _lit_rx[vol]:                 # longest first
+        for m in rx.finditer(plain):
+            a, b = m.span(1)
+            if any(x[0] < b and a < x[1] for x in list(avoid) + out):
+                continue
+            out.append((a, b, "lit", xid))
+            LIT_FOUND.add(text)
+    stats_lit[0] += len(out)
+    return out
+
+
+stats_lit = [0]
+LIT_FOUND = set()       # the candidates' texts found, to report the others
 
 
 # ---------------------------------------------------------------- references within the work
@@ -1284,6 +1342,7 @@ def build(vol):
     edit = load_edit(vol)
     n_links = load_ner(vol)
     qn = [0]
+    stats_lit[0] = 0
     stats = {"pages": 0, "pagerefs": 0, "gt": 0, "dots": 0, "textlayer": 0, "foot": 0, "foot_unanchored": 0, "margin": 0,
              "quotes": 0, "bibl": 0, "paragraphs": 0, "margin_rescued": 0, "margin_toc": 0, "margin_inserted": 0, "manuscripta": 0, "riksarkivet": 0, "academy": 0, "errata": 0,
              "names": 0, "spelling": 0, "edit": 0, "captions": 0, "corrected": 0, "foot_continued": 0}
@@ -1380,9 +1439,10 @@ def build(vol):
             else:                       # another element inside the shelfmark or holder: keep it as printed, unlinked
                 bs.append((a, b, t, {}) if t == "idno" else (a, b, t))
         names = [n for n in names if not any(a < n[0] < b or a < n[1] < b for a, b, _ in repl)]
-        refs = page_refs(plain, bs + qspans + [r[:2] for r in repl])
+        lits = lit_spans(plain, bs + qspans + [r[:2] for r in repl])
+        refs = page_refs(plain, bs + qspans + [r[:2] for r in repl] + lits)
         stats["pagerefs"] += len(refs)
-        xml = serialize(plain, spans + qspans + bs + names + refs, points, ph.xml, repl)
+        xml = serialize(plain, spans + qspans + bs + names + lits + refs, points, ph.xml, repl)
         cur_div.append(f"<{el}>{xml}</{el.split()[0]}>")
         stats["paragraphs"] += 1
 
@@ -1882,6 +1942,10 @@ def main():
         bad.write_text(xml, encoding="utf-8")
         raise SystemExit(f"not well-formed: {e}; written to {bad}")
     out.write_text(xml, encoding="utf-8")
+    stats["literature"] = stats_lit[0]
+    for text, cite, xid in marked(a.vol):
+        if text not in LIT_FOUND:
+            print(f"literature-{a.vol}.tsv: not marked up: {cite!r} in {text!r}")
     print(f"-> {out}  {stats}")
     rep = ROOT / "report" / f"spelling-{a.vol}.md"
     rows = [f"| {p or ''} | {escape(d)} | {escape(t)} | {c.replace('|', '/')} |" for p, d, t, c in spell_log]
